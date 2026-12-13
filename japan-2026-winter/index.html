@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>겨울 일본 여행</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5f8b'/%3E%3Ccircle cx='47' cy='17' r='7' fill='%23e8483b'/%3E%3Cpath d='M4 56 L26 20 L38 20 L60 56 Z' fill='%238fc1e3'/%3E%3Cpath d='M26 20 L38 20 L44.7 31 L41 28.5 L37 32.5 L32 28.5 L27 32.5 L23 28.5 L19.3 31 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root {
   --bg: #f6f5f2; --surface: #ffffff; --surface-2: #f0eee9; --line: #e2dfd8;
@@ -215,6 +216,52 @@ table.legs td { font-size: 13px; }
   .mini .row { grid-template-columns: 58px 1fr; }
   .mini .s { grid-column: 2; white-space: normal; }
 }
+/* 2026-12-13 새 디자인: 카드(시안1) + 밑줄 탭(시안2) + Pretendard · 다크 모드는 기기 설정 따라 */
+:root {
+  --bg: #f2f4f6; --surface: #ffffff; --surface-2: #f2f4f6; --line: #e5e8eb;
+  --text: #191f28; --muted: #6b7684; --accent: #3182f6; --accent-soft: #e8f3ff;
+  --ok: #0f9d58; --ok-soft: #e6f6ee; --warn: #e2760b; --warn-soft: #fff3e3;
+  --gig: #7a4cf0; --gig-soft: #f1ebff; --pass: #d39b00; --pass-soft: #fff7d6;
+  --r: 16px; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101113; --surface: #1b1d21; --surface-2: #24272c; --line: #2c3036;
+    --text: #f2f4f6; --muted: #9ea4ad; --accent: #4c9bff; --accent-soft: #15284a;
+    --ok: #3ecf8e; --ok-soft: #10291e; --warn: #ffab4c; --warn-soft: #33230f;
+    --gig: #a98bff; --gig-soft: #261d45; --pass: #f5c542; --pass-soft: #33290d;
+    --shadow: 0 1px 2px rgba(0,0,0,.4);
+  }
+}
+body { font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; font-size: 15.5px; }
+header.hero { padding-top: 32px; padding-bottom: 12px; }
+.hero h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hero p { margin-top: 6px; }
+.dday { font-size: 14px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 5px 10px; border-radius: 999px; letter-spacing: 0; }
+.dday:empty { display: none; }
+nav.tabs { background: color-mix(in srgb, var(--bg) 88%, transparent); }
+nav.tabs .wrap { gap: 0; padding-top: 0; padding-bottom: 0; }
+nav.tabs button { border-radius: 0; padding: 13px 14px 11px; color: var(--muted); font-weight: 600; border-bottom: 2px solid transparent; }
+nav.tabs button:hover { background: none; color: var(--text); }
+nav.tabs button[aria-selected="true"] { background: none; color: var(--accent); border-bottom-color: var(--accent); }
+h2 { font-size: 19px; font-weight: 750; margin: 30px 0 12px; }
+.card, .scroll, .mini, .todo .item, .day2, .spot, .artist, .maps figure { border: 0; border-radius: var(--r); box-shadow: var(--shadow); }
+.todo .item { padding: 14px 18px; }
+.mini .row { padding: 11px 16px; border-bottom-color: var(--surface-2); }
+.mini .row.passday { box-shadow: inset 5px 0 0 var(--pass); }
+.mini .row.today { background: var(--accent-soft); }
+.mini .row.today .d::after { content: "오늘"; margin-left: 6px; font-size: 11px; color: var(--accent); }
+th { background: transparent; border-bottom: 1px solid var(--line); }
+th, td { padding: 11px 14px; }
+td { border-bottom-color: var(--surface-2); }
+.chip { padding: 5px 9px; font-weight: 600; border-radius: 8px; }
+.cand { border: 0; background: var(--surface-2); border-radius: 14px; }
+.subnav button, .daynav button, .cdj-tools button, .pick-btn { border: 0; background: var(--surface); box-shadow: var(--shadow); border-radius: 12px; }
+.subnav button[aria-selected="true"], .cdj-tools button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.jump { display: flex; gap: 6px; margin-bottom: 6px; }
+.jump a { font-size: 13px; font-weight: 600; text-decoration: none; color: var(--muted); background: var(--surface); box-shadow: var(--shadow); padding: 6px 12px; border-radius: 999px; }
+.jump a:hover { color: var(--accent); }
+.panel.on + .panel.on { padding-top: 36px; border-top: 1px solid var(--line); margin-top: 28px; }
 </style>
 </head>
 <body>
@@ -243,38 +290,24 @@ table.legs td { font-size: 13px; }
 })();
 </script>
 <!-- TRIP-SWITCH:END -->
-  <h1>겨울 일본 여행 · 12/19 ~ 1/1</h1>
-  <p>김해 ↔ 나리타 (A는 청주 ↔ 나리타) · 12/19~22 suis·A·B 3인 · 12/28까지 A와 2인 · 이후 혼자 · 마지막 정리 2026-12-09</p>
+  <h1>겨울 일본 여행 <span class="dday" id="dday"></span></h1>
+  <p>12/19 ~ 1/1 · 12/22까지 셋 · 12/28까지 A와 · 이후 혼자 · 정리 12/13</p>
 </header>
 
 <nav class="tabs" aria-label="보드 메뉴"><div class="wrap" role="tablist">
   <button role="tab" data-tab="home">한눈에</button>
-  <button role="tab" data-tab="settle">정산</button>
   <button role="tab" data-tab="todo">할 일</button>
   <button role="tab" data-tab="plan">일정</button>
-  <button role="tab" data-tab="spots">관광</button>
-  <button role="tab" data-tab="stay">숙소</button>
-  <button role="tab" data-tab="flight">항공</button>
-  <button role="tab" data-tab="move">교통</button>
+  <button role="tab" data-tab="stay">예약</button>
   <button role="tab" data-tab="gigs">공연</button>
-  <button role="tab" data-tab="cdj">CDJ</button>
+  <button role="tab" data-tab="settle">정산</button>
+  <button role="tab" data-tab="spots">관광</button>
 </div></nav>
 
 <main class="wrap">
 
 <!-- ===== 한눈에 ===== -->
 <section class="panel" id="home" role="tabpanel">
-  <h2>확정된 것</h2>
-  <div class="scroll"><table>
-    <tbody>
-      <tr><td class="num"><a href="#flight">항공</a></td><td>suis 에어부산 김해 ↔ 나리타 12/19 → 1/1 <span class="chip ok">발권 완료</span> · B 에어부산 12/19 → 12/22 <span class="chip ok">발권 완료</span> · A 청주 ↔ 나리타 왕복 <span class="chip ok">예약함</span><div class="note">suis·B 시각은 조사 때 기준 08:20 → 10:25 · 귀국 11:25 → 13:55 (확인 필요) · A: 12/19 청주 09:45 → 나리타 11:55</div></td></tr>
-      <tr><td class="num"><a href="#stay">숙소</a></td><td>12/19 사쿠라기초 캡슐 · 12/20 신요코하마 · 12/21~26 센다이·우쓰노미야 <b>둘 다 5박 예약된 상태</b> <span class="chip warn">아직 안 나눔</span> (예정: 12/21~22 우쓰노미야 → 12/23~25 센다이) · 12/26~27 선루트 지바 · 12/28 지바 에키마에 · 12/29~31 도다코엔</td></tr>
-      <tr><td class="num"><a href="#gigs">공연</a></td><td>12/20 tuki.×스이세이 · 12/26 CDJ Day1 · 12/27 ロクデナシ · 12/29 CDJ Day3 <span class="chip ok">결제함</span></td></tr>
-      <tr><td class="num"><a href="#settle">정산</a></td><td>suis 몫 <b id="home-settle"></b> <span class="note">(예정 포함, 식비 제외)</span></td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">아직 안 산 것: JR EAST PASS 10일권 2장 (suis 12/22~31 · A 12/19~28) · 12/19 Mrs. GREEN APPLE (공식 트레이드 신청 ~12/16 11:59) · 12/22 tayori</p>
-
   <h2>다음 할 일</h2>
   <div class="todo" id="home-todo"></div>
   <a class="more" href="#todo">할 일 전체 보기 →</a>
@@ -298,6 +331,17 @@ table.legs td { font-size: 13px; }
   </div>
   <p class="note">노란 줄 = suis JR EAST PASS 쓸 날 (예정 12/22~31 · A는 12/19~28 · 아직 안 삼). 자세한 이동·대안은 <a href="#plan">일정</a> 탭.</p>
 
+  <h2>예약 현황</h2>
+  <div class="scroll"><table>
+    <tbody>
+      <tr><td class="num"><a href="#flight">항공</a></td><td>suis 에어부산 김해 ↔ 나리타 12/19 → 1/1 <span class="chip ok">발권 완료</span> · B 에어부산 12/19 → 12/22 <span class="chip ok">발권 완료</span> · A 청주 ↔ 나리타 왕복 <span class="chip ok">예약함</span><div class="note">suis·B 시각은 조사 때 기준 08:20 → 10:25 · 귀국 11:25 → 13:55 (확인 필요) · A: 12/19 청주 09:45 → 나리타 11:55</div></td></tr>
+      <tr><td class="num"><a href="#stay">숙소</a></td><td>12/19 사쿠라기초 캡슐 · 12/20 신요코하마 · 12/21~26 센다이·우쓰노미야 <b>둘 다 5박 예약된 상태</b> <span class="chip warn">아직 안 나눔</span> (12/21 12:00까지 · ① 12/23부터 센다이 · ② 12/24부터 센다이) · 12/26~27 선루트 지바 · 12/28 지바 에키마에 · 12/29~31 도다코엔</td></tr>
+      <tr><td class="num"><a href="#gigs">공연</a></td><td>12/20 tuki.×스이세이 · 12/26 CDJ Day1 · 12/27 ロクデナシ · 12/29 CDJ Day3 <span class="chip ok">결제함</span></td></tr>
+      <tr><td class="num"><a href="#settle">정산</a></td><td>suis 몫 <b id="home-settle"></b> <span class="note">(예정 포함, 식비 제외)</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">아직 안 산 것: JR EAST PASS 10일권 2장 (suis 12/22~31 · A 12/19~28) · 12/19 Mrs. GREEN APPLE (공식 트레이드 신청 ~12/16 11:59) · 12/22 tayori</p>
+
   <h2>내가 고른 곳 <span class="note" id="picked-count"></span></h2>
   <div id="picked-box" class="picked"></div>
   <div class="cdj-tools"><button type="button" id="picked-copy">고른 목록 복사 (Claude·친구에게 보내기)</button><span class="note" id="picked-msg" style="align-self:center"></span></div>
@@ -316,31 +360,34 @@ table.legs td { font-size: 13px; }
   <h2>할 일 <span class="note">위에서부터 순서대로 · 끝나면 체크 (이 기기에 저장)</span></h2>
   <div class="todo-sec"><h3>출발 전</h3><div class="todo" id="todo-pre"></div></div>
   <div class="todo-sec"><h3>여행 중</h3><div class="todo" id="todo-trip"></div></div>
-  <details class="fold"><summary>코스 정하면 (선택)</summary><div class="todo" id="todo-opt"></div></details>
+  <details class="fold"><summary>선택</summary><div class="todo" id="todo-opt"></div></details>
   <details class="fold"><summary>끝난 것</summary><div class="todo" id="todo-done"></div></details>
   <div class="todo" id="todo-list" hidden>
     <!-- 출발 전: 이 순서가 우선순위 (마감 가까운 순) -->
     <div class="item" data-key="tayori-gen" data-due="2026-12-13"><div class="when">12/13 (일)<small>로손 22:00 · 피아 23:59<br>e+는 12/21 18:00</small></div><div><b>tayori 12/22 표 사기</b> · S 12,000엔 / A 8,000엔 · 선착순 판매 중<div class="note">먼저 A가 갈지 물어보고 장수 정하기 · e+로 사면 동행자·얼굴 사진 먼저 등록 · <a href="https://w.pia.jp/t/tayori-mirage/" target="_blank" rel="noopener">피아</a> · <a href="https://eplus.jp/tayori/" target="_blank" rel="noopener">e+</a></div></div></div>
     <div class="item" data-key="mga-trade" data-due="2026-12-16"><div class="when">12/16 (수) 11:59<small>공식 트레이드 접수 중</small></div><div><b>Mrs. GREEN APPLE 12/19 공식 트레이드 신청</b> · 추첨 · 정가 15,000엔 · suis 혼자<div class="note">FC 「Ringo Jam」 월회원 유지 (12/19까지 회비 끊기지 않게) · 얼굴 사진 등록 필요 · 떨어지면 공연 당일 「기재 개방 당일 교환권」(선착, 다른 도시는 당일 14:00쯤 판매) · <a href="https://mrsgreenapple.com/feature/ringojamtour_shadows" target="_blank" rel="noopener">공식</a></div></div></div>
+    <div class="item" data-key="jrpass"><div class="when">지금 바로<small>숙소 나누기와 상관없음 · 연말 좌석 빨리 참</small></div><div><b>JR EAST PASS 10일권 2장 사고 좌석 예약</b> · 각 50,000엔 · suis 12/22~31 · A 12/19~28<div class="note">JR-EAST Train Reservation · A 여권 영문 이름·번호·국적 필요 · 꼭 잡을 좌석: 12/22 도쿄 22:00 → 우쓰노미야 「なすの277」 · 12/24 아오모리 · 12/26 아침 센다이 → 도쿄 (CDJ) · 12/30 니가타 · 12/31 나가노</div></div></div>
     <div class="item" data-key="stay-split" data-due="2026-12-21"><div class="when">12/21 (월) 12:00<small>놓치면 1박 약 9,000~11,000엔 손해 (추정)</small></div><div><b>우쓰노미야·센다이 숙소 나누기</b> · 지금은 둘 다 12/21~26 5박<div class="note">① 우쓰노미야 2박(21~23) + 센다이 3박(23~26) → 12/23 짐 들고 센다이 북쪽 다녀와 센다이 · 약 51,200엔<br>② 우쓰노미야 3박(21~24) + 센다이 2박(24~26) → 12/23 센다이 북쪽을 우쓰노미야에서 왕복 (길어짐) · 약 49,700엔<br>도요코인 사이트 「예약 변경/확인」에서 날짜만 바꾸기 (취소 후 다시 예약 금지 · 바꾸기 전에 금액 확인)</div></div></div>
-    <div class="item" data-key="jrpass"><div class="when">숙소 정한 뒤 바로<small>연말이라 자리 빨리 참</small></div><div><b>JR EAST PASS 10일권 2장 사고 좌석 예약</b> · 각 50,000엔 · suis 12/22~31 · A 12/19~28<div class="note">JR-EAST Train Reservation · A 여권 영문 이름·번호·국적 필요 · 꼭 잡을 좌석: 12/22 도쿄 22:00 → 우쓰노미야 「なすの277」 · 12/24 아오모리 · 12/26 아침 센다이 → 도쿄 (CDJ) · 12/30 니가타 · 12/31 나가노</div></div></div>
     <div class="item" data-key="sakurai"><div class="when">갈 날 정하면<small>12/19 (토) · 12/20 (일)</small></div><div><b>Sakurai Japanese Tea Experience 예약</b> (A가 가고 싶은 곳) · 차 코스 5,950엔~ / 차+화과자 2,500엔~<div class="note">카운터 8석 · TableCheck · 1팀 최대 4명 · 90분 · 주말 11:00~20:00 (L.O. 19:00) · 예약 18시간 전부터 취소하면 1인 2,500엔 · <a href="https://sakurai-tea.jp/en/access" target="_blank" rel="noopener">공식</a></div></div></div>
     <div class="item" data-key="course"><div class="when">출발 전<small>일정 탭 후보 보고</small></div><div><b>남은 날 코스 정하기</b><div class="note">12/22 낮 (tayori 전) · 12/23·25 센다이 북쪽 · 12/27 낮 (ロクデナシ 전) · 12/28 도호쿠 남쪽 · 12/30 니가타 · 12/31 나가노</div></div></div>
     <div class="item" data-key="cancel1217" data-due="2026-12-17"><div class="when">12/17 (목)<small>일정 그대로면 할 일 없음</small></div><div><b>12/19~20 숙소 무료 취소 마감</b> (바꿀 때만)<div class="note">사쿠라기초 캡슐 12/17 12:00 (현지) · 신요코하마 고쿠사이 12/17 23:59 (취소하면 KB 쿠폰은 사라짐)</div></div></div>
     <div class="item" data-key="sunroute-pay" data-due="2026-12-23"><div class="when">12/23 (수)<small>아고다 자동 결제</small></div><div><b>선루트 지바 약 31만 원 결제</b> · 12/26~28 2인실 · 카드 잔액·한도 확인</div></div>
     <div class="item" data-key="flight-info"><div class="when">e티켓 보고</div><div><b>항공 시각 확인</b> · suis·B 에어부산 출발·도착 시각 (조사 때 08:20 → 10:25 / 귀국 11:25 → 13:55) · A 귀국 날짜</div></div>
+    <div class="item" data-key="prep"><div class="when">12/18까지<small>출발 준비</small></div><div><b>출발 준비물</b><div class="note">Visit Japan Web 등록 · eSIM 또는 로밍 · 여행자보험 · 엔화 현금 (시골 버스·온천은 현금만인 곳 많음) · 입국 심사 때 상륙허가 스티커 받기 (패스 기계 수령용) · CDJ 입장용 여권</div></div></div>
     <!-- 여행 중 -->
     <div class="item" data-group="trip" data-key="t-pass"><div class="when">12/19 (토)<small>나리타</small></div><div><b>JR EAST PASS 받기</b> · 나리타공항역 지정석 발매기 · 여권 + 예약 QR · A는 이날부터 사용 (N'EX도 패스)</div></div>
     <div class="item" data-group="trip" data-key="t-roastery"><div class="when">12/19·20 아침 7:00<small>갈 날만</small></div><div><b>스타벅스 리저브 로스터리 정리권</b> · 토·일은 당일 7:00부터 시간대 정리권 (Airウェイト, 이메일) · 미리 예약은 안 됨 · 8:00~22:00</div></div>
     <div class="item" data-group="trip" data-key="t-21"><div class="when">12/21 (월)</div><div><b>우쓰노미야 가는 표</b> · suis는 패스 전이라 따로 (약 5,500엔, 추정) · A는 패스 · B는 패스 없이 왕복, 밤에 신요코하마 숙소로</div></div>
     <div class="item" data-group="trip" data-key="t-22"><div class="when">12/22 (화) 아침</div><div><b>B 귀국</b> · 나리타 11:25 에어부산 (시각 확인 필요) · 신요코하마에서 일찍 출발</div></div>
     <div class="item" data-group="trip" data-key="t-26"><div class="when">12/26 (토)</div><div><b>센다이 아침 출발 → 선루트 지바에 캐리어 → CDJ</b> · 스이세이 13:10 · 체크인 전 짐 보관 되는지 확인</div></div>
-    <div class="item" data-group="trip" data-key="t-29"><div class="when">12/29 (화)</div><div><b>지바 에키마에 체크아웃 때 캐리어 맡기기</b> · 「夜9時頃に荷物を取りに来ます」 → CDJ → 지바에서 찾아 도다코엔 (23시쯤)</div></div>
-    <div class="item" data-group="trip" data-key="t-11"><div class="when">1/1 (금)</div><div><b>귀국</b> · 도다코엔 07:50 → 닛포리 스카이라이너 08:25 → 09:09 나리타 · 11:25 출발</div></div>
+    <div class="item" data-group="trip" data-key="t-29"><div class="when">12/29 (화)</div><div><b>지바 에키마에 체크아웃 때 캐리어 맡기기</b> · 「夜9時頃に荷物を取りに来ます」 → CDJ → 지바에서 찾아 도다코엔 (23시쯤) · 도다코엔 도요코인에 늦게 도착한다고 미리 알리기</div></div>
+    <div class="item" data-group="trip" data-key="t-11"><div class="when">1/1 (금)</div><div><b>귀국</b> · 도다코엔 07:50 → 닛포리 스카이라이너 08:25 → 09:09 나리타 · 11:25 출발 · 닛포리 환승 9분이라 짐 있으면 한 편 일찍</div></div>
     <!-- 코스 정하면 (선택) -->
+    <div class="item" data-group="opt" data-key="cdj-goods"><div class="when">12/14 (월) 16:00<small>카드·PayPay는 12/15 16:00</small></div><div><b>CDJ 굿즈 미리 주문 (살 거면)</b> · Jフェス 앱 · 당일 현장 수령 · 취소 불가<div class="note">공식 리세일도 12/14 16:00 마감 (다른 날 표가 필요할 때만)</div></div></div>
     <div class="item" data-group="opt" data-key="c1"><div class="when">전화 확인<small>12/25 뇨토 갈 거면</small></div><div><b>쓰루노유</b> 0187-46-2139 · 당일 입욕 손님도 アルパこまくさ 정류장 마중(送迎)이 되는지, 당일 입욕 시간 · 「日帰り入浴で伺いたいです。アルパこまくさ着のバスですが、送迎はお願いできますか？日帰り入浴は何時から何時までですか？」</div></div>
     <div class="item" data-group="opt" data-key="c2"><div class="when">전화 확인<small>12/25 모가미강 갈 거면</small></div><div><b>모가미쿄 바쇼 라인</b> 0233-72-2001 (<a href="https://www.blf.co.jp/" target="_blank" rel="noopener">공식</a>) · 12:50 배를 탄 뒤 草薙에서 후루쿠치역으로 돌아가는 버스 시간, 고타쓰 배인지</div></div>
     <!-- 끝난 것 -->
+    <div class="item" data-done="1" data-key="plan-1212"><div class="when">12/12 결정</div><div>12/23 니가타 → 센다이 북쪽 · 12/30 니가타 · 12/31 나가노 당일치기</div></div>
     <div class="item" data-done="1" data-key="plan-1210"><div class="when">12/10 결정</div><div>일정 뼈대 (12/23 니가타 · 12/24 아오모리) · 패스 A 12/19~28 · suis 12/22~31</div></div>
     <div class="item" data-done="1" data-key="nrm-buy"><div class="when">12/9 결정</div><div>12/25 なるみや → <b>안 감</b></div></div>
     <div class="item" data-done="1" data-key="c6"><div class="when">12/9 결정</div><div>12/27 시부야 스카이 → <b>안 갈 듯</b> (가게 되면 다시 넣기)</div></div>
@@ -394,6 +441,7 @@ table.legs td { font-size: 13px; }
 
 <!-- ===== 숙소 ===== -->
 <section class="panel" id="stay" role="tabpanel">
+  <div class="jump"><a href="#stay">숙소</a><a href="#flight">항공</a><a href="#move">교통</a></div>
   <h2>밤마다 누가 어디서 자나 <span class="note">금액 = 그 사람 몫 (1달러 1,348원 · 100엔 854원)</span></h2>
   <div class="scroll"><table class="who-stay">
     <thead><tr><th>밤</th><th>suis</th><th>A</th><th>B</th></tr></thead>
@@ -417,16 +465,16 @@ table.legs td { font-size: 13px; }
       <tr><td class="num">12/19~21<br><span class="note">2박 · 트윈</span></td><td><a href="https://hotel.travel.rakuten.co.jp/hotelinfo/plan/921" target="_blank" rel="noopener">新横浜国際ホテル</a> 금연 트윈<div class="note">12/19 B·A · 12/20 suis·A · 신요코하마역 도보 1~3분</div></td><td><span class="chip ok">결제함</span></td><td class="price">약 292,500원<div class="note">US$217 · suis · 라쿠텐 KB 쿠폰</div></td><td>확인 메일 참고<div class="note">취소하면 쿠폰은 사용 처리</div></td></tr>
       <tr><td class="num">12/19~20<br><span class="note">1박</span></td><td>リゾートカプセル桜木町 (리조트 캡슐 사쿠라기초)<div class="note">suis · 트립닷컴 예약번호 1400830490818348 · JR 사쿠라기초역 3분</div></td><td><span class="chip ok">결제함</span></td><td class="price">76,977원<div class="note">suis · 특별 할인 -1,671원</div></td><td>12/17 12:00 (현지)</td></tr>
       <tr><td class="num">12/20~22<br><span class="note">2박</span></td><td>R&amp;B ホテル新横浜駅前<div class="note">B · 12/22 귀국</div></td><td><span class="chip ok">예약함</span></td><td class="price">128,000원<div class="note">B</div></td><td>확인 메일 참고</td></tr>
-      <tr><td class="num">12/21~26<br><span class="note">5박 · 트윈</span></td><td>東横INN 仙台西口広瀬通 금연 트윈 110cm×2<div class="note">suis·A · 예약번호 6387253 · 역 4분 · 24시간 세탁 · 조식 · <b>예정: 체크인 12/23으로 바꿔 3박 (아직 안 함)</b></div></td><td><span class="chip ok">예약함 5박</span></td><td class="price">약 462,000원<div class="note">54,100엔 · 현장 결제 · 반씩 · 3박이면 약 277,200원 (추정)</div></td><td>체크인 당일 12:00<div class="note">2박째부터 그날 10:00</div></td></tr>
-      <tr><td class="num">12/21~26<br><span class="note">5박 · 트윈</span></td><td><a href="https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00056&amp;start=2026-12-21&amp;end=2026-12-26&amp;room=1&amp;people=2&amp;smoking=noSmoking&amp;tab=roomType&amp;sort=recommend" target="_blank" rel="noopener">東横INN 宇都宮駅前1</a> 트윈 110cm×2<div class="note">suis·A · 도쿄 50분 · <b>예정: 체크아웃 12/23으로 바꿔 2박 (아직 안 함)</b></div></td><td><span class="chip ok">예약함 5박</span></td><td class="price">약 399,200원<div class="note">46,750엔 · 2박이면 약 159,700원 (추정)</div></td><td>체크인 당일 12:00<div class="note">12/21 12:00까지 하나 취소</div></td></tr>
+      <tr><td class="num">12/21~26<br><span class="note">5박 · 트윈</span></td><td>東横INN 仙台西口広瀬通 금연 트윈 110cm×2<div class="note">suis·A · 예약번호 6387253 · 역 4분 · 24시간 세탁 · 조식 · <b>나누기 미정: ① 체크인 12/23 (3박) · ② 12/24 (2박) · 아직 안 바꿈</b></div></td><td><span class="chip ok">예약함 5박</span></td><td class="price">약 462,000원<div class="note">54,100엔 · 현장 결제 · 반씩 · 3박이면 약 277,200원 (추정)</div></td><td>체크인 당일 12:00<div class="note">2박째부터 그날 10:00</div></td></tr>
+      <tr><td class="num">12/21~26<br><span class="note">5박 · 트윈</span></td><td><a href="https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00056&amp;start=2026-12-21&amp;end=2026-12-26&amp;room=1&amp;people=2&amp;smoking=noSmoking&amp;tab=roomType&amp;sort=recommend" target="_blank" rel="noopener">東横INN 宇都宮駅前1</a> 트윈 110cm×2<div class="note">suis·A · 도쿄 50분 · <b>나누기 미정: ① 체크아웃 12/23 (2박) · ② 12/24 (3박) · 아직 안 바꿈</b></div></td><td><span class="chip ok">예약함 5박</span></td><td class="price">약 399,200원<div class="note">46,750엔 · 2박이면 약 159,700원 (추정)</div></td><td>체크인 당일 12:00<div class="note">12/21 12:00까지 날짜 바꾸기 (취소 후 재예약 금지)</div></td></tr>
       <tr class="dim" hidden><td class="num">12/22<br><span class="note">1박 · 2인</span></td><td><a href="https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00176&amp;start=2026-12-22&amp;end=2026-12-23&amp;room=1&amp;people=2&amp;smoking=noSmoking&amp;tab=roomType&amp;sort=recommend" target="_blank" rel="noopener">東横INN 東京駅新大橋前</a><div class="note">tayori 볼 때만 · 센다이 거점일 때</div></td><td><span class="chip warn">후보</span></td><td class="price">약 92,200원<div class="note">10,800엔</div></td><td>체크인 당일 12:00</td></tr>
       <tr><td class="num">12/26~28<br><span class="note">2박</span></td><td>ホテルサンルート千葉 (호텔 선루트 지바) 이코노미 더블 금연 15㎡<div class="note">suis·A · 신치바 · 마쿠하리 메세 가까움 · 아고다 예약번호 1794882386 (참조 6874543856)</div></td><td><span class="chip ok">예약함</span></td><td class="price">약 310,000원<div class="note">12/23 자동 결제 · 반씩</div></td><td>아고다 예약 페이지 참고</td></tr>
       <tr><td class="num">12/28~29<br><span class="note">1박</span></td><td>東横INN 千葉駅前 (도요코인 지바 에키마에)<div class="note">suis</div></td><td><span class="chip ok">예약함</span></td><td class="price">약 51,700원<div class="note">6,056엔 · suis</div></td><td>체크인 당일 12:00</td></tr>
       <tr><td class="num">12/29~1/1<br><span class="note">3박 · 싱글</span></td><td>東横INN 埼玉戸田公園駅西口 금연 싱글<div class="note">suis · 예약번호 5377603 (12/29~31) · 5378093 (12/31) · 12/29~31 2박(연말연시 얼리버드 세일, 12/8 날짜 변경) + 12/31 1박 따로 · 시부야 30분 · 나리타 1시간 45분</div></td><td><span class="chip ok">예약함</span></td><td class="price">약 213,300원<div class="note">현장 결제 · 금액은 확인 메일 기준으로 고치기</div></td><td>체크인 당일 12:00</td></tr>
     </tbody>
   </table></div>
-  <div class="callout" style="margin-top:10px"><b>남은 일</b> · tayori 표 산 뒤 숙소 나누기: 우쓰노미야 체크아웃 12/23 · 센다이 체크인 12/23 (12/21 12:00 전, 금액 확인) · 12/23 아고다 약 31만 원 결제</div>
-  <p class="note">12/8 결정: 12/21~22 우쓰노미야 (tayori) → 12/23~25 센다이. 참고: 우쓰노미야는 도쿄 공연(12/22·12/25)에 가깝고 더 싸지만, 하야부사·고마치가 서지 않아 도호쿠 당일치기가 편도 40~60분 길어짐.</p>
+  <div class="callout" style="margin-top:10px"><b>남은 일</b> · 12/21 12:00 전에 우쓰노미야·센다이 날짜 바꾸기 (① 12/23 기준 · ② 12/24 기준 · 바꾸기 전 금액 확인) · 12/23 아고다 약 31만 원 결제</div>
+  <p class="note">12/8 결정: 12/21~22 우쓰노미야 (tayori) → 센다이. 12/12에 12/23 니가타가 빠져 ①(12/23부터 센다이)이 동선상 자연스러움. 참고: 우쓰노미야는 도쿄 공연(12/22·12/25)에 가깝고 더 싸지만, 하야부사·고마치가 서지 않아 도호쿠 당일치기가 편도 40~60분 길어짐.</p>
 
   <details class="fold" style="margin-top:18px"><summary>지난 조사: 12/19~22 3인 숙소 비교 (11/3~11/6)</summary>
   <h2 style="font-size:16px">친구 2 합류 · 3인 숙소 <span class="note">11/3 조회 · 11/4 저녁 다시 확인 (후지뷰·고쿠사이·3인실 값 그대로) · 숙박 전체 합계 · 세금 포함 · 숙박세 별도</span></h2>
@@ -536,7 +584,7 @@ table.legs td { font-size: 13px; }
       <li><b>5일권 35,000엔 · 10일권 50,000엔</b> · 연속 · 일본 외 여권만 · suis 12/22~31 · A 12/19~28 둘 다 10일권 (12/9, 아직 안 삼) · 니가타(조에쓰 신칸센)·나가노(호쿠리쿠 신칸센)·아오모리도 패스 범위</li>
       <li>2인분 필요 (친구도 같은 기간이면)</li>
       <li>신칸센 좌석 지정 무료 · 승차 1개월 전 10:00(일본 시간)부터</li>
-      <li>패스 없이 타면 이 5일에 약 7만 엔 이상 (추정)</li></ul></div>
+</ul></div>
     <div class="card"><h3>이번 일정에서 포함</h3><ul class="tight">
       <li>도쿄 ↔ 오미야 ↔ 우쓰노미야 ↔ 센다이</li>
       <li>아키타·야마가타 신칸센 (다자와코, 자오 쪽)</li>
@@ -545,8 +593,8 @@ table.legs td { font-size: 13px; }
     <div class="card"><h3>포함 안 됨 (따로 냄)</h3><ul class="tight">
       <li>도카이도 신칸센 (신요코하마 ↔ 도쿄)</li>
       <li>뇨토 온천 버스 · 자오 버스·로프웨이</li>
-      <li>도쿄메트로·도에이 (도요스, 신코엔지)</li>
-      <li>패스 기간 밖: 12/19·12/20·12/26~1/1</li></ul></div>
+      <li>도쿄메트로·도에이·도큐 등 JR 아닌 노선 (도요스 등)</li>
+      <li>패스 기간 밖: suis 12/19~21 · 1/1 · A 12/29 이후 (12/28 귀국 예정)</li></ul></div>
   </div>
   <div class="maps" style="margin-top:10px">
     <figure><img src="https://www.jreast.co.jp/multi/pass/img/eastpass/map_available-area_en.png" alt="JR EAST PASS 무제한 이용 구역 지도"><figcaption>무제한 이용 구역 (초록) · 신칸센은 색으로 구분 · 출처 JR동일본</figcaption></figure>
@@ -554,14 +602,15 @@ table.legs td { font-size: 13px; }
   </div>
   <p class="note">지도는 공식 사이트 이미지를 불러옴 (인터넷 필요). <a href="https://www.jreast.co.jp/en/multi/pass/eastpass.html" target="_blank" rel="noopener">공식 안내</a></p>
 
-  <h2>패스 밖 이동 (추정)</h2>
+  <h2>suis 패스 밖 이동 (추정)</h2>
   <div class="scroll"><table>
     <thead><tr><th>날짜</th><th>구간</th><th class="price">비용</th><th>메모</th></tr></thead>
     <tbody>
-      <tr><td class="num">12/19</td><td>나리타 → 신요코하마</td><td class="price">약 2,000~4,400엔</td><td>게이세이+JR / N'EX</td></tr>
-      <tr><td class="num">12/26</td><td>센다이 (우쓰노미야) → 도쿄 → 가이힌마쿠하리</td><td class="price">약 12,000 (5,600)엔</td><td>신칸센 + 게이요선</td></tr>
+      <tr><td class="num">12/19</td><td>나리타 → 요코하마</td><td class="price">약 2,000~4,400엔</td><td>게이세이+JR / N'EX · A는 패스</td></tr>
+      <tr><td class="num">12/20</td><td>신요코하마 ↔ 나카메구로·오모테산도</td><td class="price">약 1,000엔</td><td>도큐·메트로</td></tr>
+      <tr><td class="num">12/21</td><td>신요코하마 → 우쓰노미야</td><td class="price">약 5,500엔</td><td>suis 패스 시작 전 · A는 패스</td></tr>
       <tr><td class="num">12/22</td><td>도쿄역 ↔ 도요스</td><td class="price">약 400엔</td><td>유라쿠초선</td></tr>
-      <tr><td class="num">12/27~30</td><td>도다코엔 ↔ 시부야·마쿠하리 등</td><td class="price">약 3,000~4,000엔</td><td>마쿠하리는 린카이선 경유 시 일부 비JR</td></tr>
+      <tr><td class="num">12/27~31</td><td>지하철 등 JR 아닌 구간</td><td class="price">약 1,000~2,000엔</td><td>JR은 전부 패스</td></tr>
       <tr><td class="num">1/1</td><td>도다코엔 → 나리타</td><td class="price">약 1,500~3,500엔</td><td>N'EX 약 3,000 / 게이세이가 쌈</td></tr>
     </tbody>
   </table></div>
@@ -577,6 +626,7 @@ table.legs td { font-size: 13px; }
 
 <!-- ===== 공연 ===== -->
 <section class="panel" id="gigs" role="tabpanel">
+  <div class="jump"><a href="#gigs">공연</a><a href="#cdj">CDJ</a></div>
   <h2>결제한 공연</h2>
   <div class="scroll"><table>
     <thead><tr><th>날짜</th><th>공연</th><th>장소 · 개장/시작</th><th class="price">금액</th></tr></thead>
@@ -622,7 +672,7 @@ table.legs td { font-size: 13px; }
         <li>마쿠하리 멧세 (가이힌마쿠하리역 도보 약 10분) · 4스테이지 · 5일 179팀 예정</li>
         <li><b>내 날: 12/26 (토) · 12/29 (화)</b> <span class="chip ok">결제함 28,550엔</span></li>
         <li>입장 9:30 / 시작 12:00 · 끝 약 20:40 (Day1 기준)</li>
-        <li><b>타임테이블 발표됨</b> <span class="chip warn">11/11</span> — <a href="https://countdownjapan.jp/2627/timetable/" target="_blank" rel="noopener">공식 타임테이블</a> · 12/26: 스이세이 13:10 GALAXY · Creepy Nuts 18:40 EARTH · ヨルシカ 19:45 EARTH · NOMELON NOLEMON 20:00 COSMO · 12/29: tuki. 12:10 EARTH · amazarashi 13:10 GALAXY · Eve 14:20 EARTH · TAKU INOUE 16:25 GALAXY</li>
+        <li><b>타임테이블 발표됨</b> <span class="chip warn">11/11</span> — <a href="https://countdownjapan.jp/2627/timetable/" target="_blank" rel="noopener">공식 타임테이블</a> · 12/26: 스이세이 13:10 GALAXY · Creepy Nuts 18:40 EARTH · ヨルシカ 19:45 EARTH · NOMELON NOLEMON 20:00 COSMO · MAISONdes 16:00 COSMO (asmi·花譜·ツミキ·PORIN·みきまりあ·meiyo·『ユイカ』, 12/11 발표 · 안 겹침) · 12/29: tuki. 12:10 EARTH · amazarashi 13:10 GALAXY · Eve 14:20 EARTH · TAKU INOUE 16:25 GALAXY</li>
         <li><b>출연자 179팀 전부 발표됨</b> (2차 82팀 <span class="chip warn">NEW</span>, 10/29 확인)</li>
         <li>입장 시 얼굴 인증·사진 신분증 필요하다는 정보 → 여권 지참</li>
       </ul>
@@ -641,18 +691,22 @@ table.legs td { font-size: 13px; }
 </main><script>
 (function () {
   const tabs = [...document.querySelectorAll('nav.tabs button')];
-  const ids = tabs.map(b => b.dataset.tab);
+  // 예약 탭 = 숙소·항공·교통, 공연 탭 = 공연·CDJ (한 화면에 이어서)
+  const GROUP = { flight: 'stay', move: 'stay', cdj: 'gigs' };
+  const ids = [...document.querySelectorAll('.panel')].map(p => p.id);
   function show(id) {
     let sub = null;
     if (id === 'budget') id = 'settle';
     if (id.startsWith('settle-')) { sub = id.slice(7); id = 'settle'; }
     if (!ids.includes(id)) id = 'home';
-    tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
-    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === id));
+    const tab = GROUP[id] || id;
+    tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', (GROUP[p.id] || p.id) === tab));
     if (id === 'settle' && window.setSettleWho) window.setSettleWho(sub);
     const want = sub && id === 'settle' ? 'settle-' + sub : id;
     if (location.hash.slice(1) !== want) history.replaceState(null, '', '#' + want);
-    window.scrollTo(0, 0);
+    if (id !== tab) window.scrollTo(0, document.getElementById(id).getBoundingClientRect().top + window.scrollY - document.querySelector('nav.tabs').offsetHeight - 8);
+    else window.scrollTo(0, 0);
   }
   tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
   document.addEventListener('click', e => {
@@ -686,7 +740,7 @@ table.legs td { font-size: 13px; }
     { cat: '숙박', what: '東横INN 戸田公園 12/31 1박 추가', cur: 'JPY', amt: 9500, payer: null, for: { suis: 1 }, st: 'plan', note: '예약함 · 현장 결제 · 1/1 귀국 확정' },
     { cat: '패스', what: 'JR EAST PASS 10일권 (suis · 12/22~31 예정)', cur: 'JPY', amt: 50000, payer: null, for: { suis: 1 }, st: 'plan', note: '12/8 사용자: 22일부터 31일까지 쓸 듯 · 아직 안 삼' },
     { cat: '패스', what: 'JR EAST PASS 10일권 (A · 12/19~28 예정)', cur: 'JPY', amt: 50000, payer: null, for: { front: 1 }, st: 'plan', note: '12/9 사용자: A는 19일부터 28일까지 · 아직 안 삼' },
-    { cat: '교통', what: '패스 밖 교통 (나리타→신요코하마, 12/26 이후 시내·마쿠하리·나리타 등) · 추정', cur: 'JPY', amt: 22500, payer: null, for: { suis: 1 }, st: 'plan', note: '2만~2.5만 엔 중간값' },
+    { cat: '교통', what: '패스 밖 교통 (12/19~21 공항·요코하마·우쓰노미야, 지하철, 1/1 나리타) · 추정', cur: 'JPY', amt: 15000, payer: null, for: { suis: 1 }, st: 'plan', note: '교통 탭 표 합계 약 1.1만~1.8만 엔의 중간쯤' },
     { cat: '공연', what: 'COUNTDOWN JAPAN 12/26 + 12/29', cur: 'JPY', amt: 28550, payer: 'suis', for: { suis: 1 }, st: 'paid' },
     { cat: '공연', what: 'tuki.×星街すいせい', cur: 'JPY', amt: 9900, payer: 'suis', for: { suis: 1 }, st: 'paid' },
     { cat: '공연', what: 'ロクデナシ', cur: 'JPY', amt: 9380, payer: 'suis', for: { suis: 1 }, st: 'paid' }
@@ -702,13 +756,13 @@ table.legs td { font-size: 13px; }
   const won = v => (Math.round(v / 100) * 100).toLocaleString('ko-KR') + '원';
   const wonOf = (cur, v) => cur === 'KRW' ? Math.round(v).toLocaleString('ko-KR') + '원' : '약 ' + won(v * RATE[cur]);
   const fmtSums = s => Object.keys(s).length ? '약 ' + won(Object.entries(s).reduce((t, [c, v]) => t + v * RATE[c], 0)) : '0원';
-  function transfers() {
+  function transfers(paidOnly) {
     const out = [];
     const curs = [...new Set(EXP.map(e => e.cur))];
     curs.forEach(c => {
       const bal = {};
       PEOPLE.forEach(p => bal[p.k] = 0);
-      EXP.filter(e => e.cur === c && counted(e) && e.payer).forEach(e => {
+      EXP.filter(e => e.cur === c && counted(e) && e.payer && (!paidOnly || e.st === 'paid')).forEach(e => {
         bal[e.payer] += e.amt;
         PEOPLE.forEach(p => bal[p.k] -= shareOf(e, p.k));
       });
@@ -730,7 +784,11 @@ table.legs td { font-size: 13px; }
         return `<a class="card stat" href="#settle-${p.k}"><div class="k">${p.name} 낼 돈</div><div class="v">${fmtSums(mine)}</div><div class="s">${p.when}</div></a>`;
       }).join('');
       const rows = EXP.map(e => `<tr class="${e.st === 'maybe' ? 'dim' : ''}"><td class="num">${e.cat}</td><td>${e.what}${e.note ? `<div class="note">${e.note}</div>` : ''}</td>${PEOPLE.map(p => `<td class="price">${amtOf(e, p.k)}</td>`).join('')}<td>${ST[e.st]}</td></tr>`).join('');
-      body.innerHTML = `<div class="grid">${cards}</div>
+      const pairs = {};
+      transfers(true).forEach(t => { (pairs[t.from + '>' + t.to] = pairs[t.from + '>' + t.to] || []).push(t); });
+      const sendCards = Object.entries(pairs).map(([k, list]) => { const [f, to] = k.split('>'); const w = list.reduce((a, t) => a + t.v * RATE[t.cur], 0); return `<div class="card stat"><div class="k">${nm(f)} → ${nm(to)}</div><div class="v">약 ${won(w)}</div><div class="s">${list.map(t => CUR[t.cur](t.v)).join(' + ')}</div></div>`; }).join('');
+      body.innerHTML = `<h2 style="margin-top:4px">지금 보낼 돈 <span class="note">결제 끝난 것만 · 선루트 지바는 12/23 결제 뒤 더해짐</span></h2><div class="grid">${sendCards || '<p class="note">없음</p>'}</div>
+        <h2>각자 낼 돈 (예정 포함)</h2><div class="grid">${cards}</div>
         <h2>항목별 각자 낼 돈</h2><div class="scroll"><table><thead><tr><th>항목</th><th>내용</th>${PEOPLE.map(p => `<th class="price">${p.name}</th>`).join('')}<th>상태</th></tr></thead><tbody>${rows}</tbody></table></div>`;
       return;
     }
@@ -914,7 +972,7 @@ table.legs td { font-size: 13px; }
   "cost": "약 1시간(배) · 겨울 요금 대인 3,200엔(2025-26 겨울 개정가, 패스 밖) + 연계 버스 수백 엔(추정)",
   "how": "센다이→(센잔선)야마가타→(야마가타 신칸센)신조→(리쿠사이선)고구치역, 편도 약 2시간 40분~3시간(환승 대기 포함 추정). 또는 고고타·나루코 경유 리쿠토선. 철도 전 구간 패스 적용.",
   "memo": "공식 사이트: 12/1~3/31 겨울 요금, 겨울은 '설견선(雪見舟)' 운항, 코타츠 좌석은 '특별 대절선'으로 안내되는 부분이 있어 정기편 코타츠 여부는 전화 확인 필요(0233-72-2001). 12~3월 영업 9:00~16:30, 날씨로 운휴 가능. 2026-27 시간표 미확인(2025 기준). 리쿠사이선 열차가 하루 수 편뿐이라 시간 맞추기 중요.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://www.blf.co.jp/"
@@ -931,8 +989,8 @@ table.legs td { font-size: 13px; }
   "todo": "로프웨이 왕복, 산정역 주변 수빙·전망, 내려와서 자오온천 공동탕(노천) 들르기. 라이트업 날이면 17~21시 야간 수빙.",
   "cost": "반나절~하루 · 로프웨이 왕복 산로쿠선 2,200엔 + 산초선 4,200엔(2025-26, 패스 밖), 야마가타역→자오온천 버스 왕복 약 2,000엔(추정, 패스 밖)",
   "how": "센다이→센잔선 야마가타역(약 1시간 10분, 패스)→야마코 버스 자오온천행 약 40~50분(패스 밖). 편도 약 2시간 10분.",
-  "memo": "12월 하순은 수빙이 아직 덜 자란 시기(절정 1~2월), 눈 상태에 따라 '눈 덮인 나무' 수준일 수 있음. 라이트업은 2025-26 시즌 12/27~2/22 중 지정일(17~21시)이어서 패스 기간(12/21~25)과 안 겹칠 가능성 큼. 2026-27 일정은 10월 초 기준 미발표. 야마가타 시내는 가 봤지만 자오 수빙은 새 체험. 강풍 시 산초선 운휴 잦음. 영하 10도 이하 방한 필수.",
-  "days": "12/21~25 패스 기간",
+  "memo": "12월 하순은 수빙이 아직 덜 자란 시기(절정 1~2월), 눈 상태에 따라 '눈 덮인 나무' 수준일 수 있음. 라이트업은 2025-26 시즌 12/27~2/22 중 지정일(17~21시)이라 패스 기간(suis 12/22~31) 중 12/27 이후와 겹칠 수 있음 (확인 필요). 2026-27 일정은 10월 초 기준 미발표. 야마가타 시내는 가 봤지만 자오 수빙은 새 체험. 강풍 시 산초선 운휴 잦음. 영하 10도 이하 방한 필수.",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": true,
   "link": "https://zao-ropeway.co.jp/"
@@ -950,7 +1008,7 @@ table.legs td { font-size: 13px; }
   "cost": "약 2시간(투어) · 투어 요금 약 7,000~8,000엔(추정, 패스 밖), 버스 별도(패스 밖)",
   "how": "센다이→도호쿠 신칸센 시로이시자오역(약 15분, 패스)→버스 약 80분(패스 밖, 시즌 운행·예약제 가능성). 과거 시즌엔 센다이역 직행 버스(약 125분, 예약제)도 있었음.",
   "memo": "2025-26 시즌 운행 12/20~3/8, 예약 11/1 개시(완전 예약제로 안내됨). 2026-27 일정·버스는 11월 발표 예정. 12월 하순은 수빙이 덜 자란 시기라 '설원 드라이브' 성격일 수 있음. 날씨로 운휴 가능.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://zao-sumikawa.jp/"
@@ -968,7 +1026,7 @@ table.legs td { font-size: 13px; }
   "cost": "반나절 · 입욕 400~500엔, 신조역↔히지오리 버스 왕복 약 1,200~2,000엔(추정, 패스 밖)",
   "how": "센다이→야마가타→야마가타 신칸센 신조역(약 2시간, 패스)→오쿠라무라 촌영버스 약 55분(패스 밖). 편도 약 3시간. 모가미강 뱃놀이와 같은 날 묶기는 빡빡함.",
   "memo": "촌영버스는 폭설에도 운행한 이력 있음, 평일 6왕복·주말 4왕복(2018년 기사 기준, 최신 시간표 확인 필요). 칼데라 온천관 12~3월 10:00~16:00. 아침시장은 12/10쯤 종료. 노천탕 여부는 시설별 확인 필요.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": ""
@@ -986,7 +1044,7 @@ table.legs td { font-size: 13px; }
   "cost": "하루 종일 · 추가 비용 없음(전 구간 패스), 식사는 미리 준비(차내 판매 없음)",
   "how": "센다이→고리야마(신칸센)→반에쓰사이선 아이즈와카마쓰(약 2시간)→다다미선 고이데(약 4시간 40분)→우라사/나가오카에서 신칸센→오미야→센다이. 전부 패스. 총 10시간 이상 소요되는 '열차 자체가 목적'인 날.",
   "memo": "전 구간 직통은 하루 3왕복(아이즈와카마쓰 06:08·13:05·17:00발 / 2022 재개통 후 시간표, 2026년 8월 시간표 페이지도 같은 시각). 13:05발은 고이데 17:47 도착이라 후반부가 어두움 → 오전편 위해 새벽 출발 필요. 난로·코타츠 등 특별 설비 없는 일반 열차. 폭설 시 운휴 가능. 아이즈와카마쓰 시내는 가 봤음.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "패스 범위",
   "visited": false,
   "link": ""
@@ -1004,7 +1062,7 @@ table.legs td { font-size: 13px; }
   "cost": "반나절 · 입욕 약 250~500엔(추정), 후쿠시마역↔다카유 버스 왕복 약 1,800엔(추정, 패스 밖)",
   "how": "센다이→도호쿠 신칸센 후쿠시마역(약 25분, 패스)→후쿠시마교통 버스 다카유온천행 약 40분(패스 밖). 편도 약 1시간 20분.",
   "memo": "버스 겨울 운행 여부·편수 미확인(통년 운행으로 알려졌으나 확인 필요). 앗타카유 휴관일·연말 영업 미확인. 후쿠시마 시내는 가 봤음(온천은 새 체험).",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": true,
   "link": ""
@@ -1022,7 +1080,7 @@ table.legs td { font-size: 13px; }
   "cost": "반나절 · 당일 입욕 약 800~1,000엔(추정), 요네자와역↔시라부 버스 왕복 약 2,000엔(추정, 패스 밖), 덴겐다이 로프웨이 별도",
   "how": "센다이→후쿠시마→야마가타 신칸센 요네자와역(약 1시간 10분, 패스)→야마코 버스 약 40~45분(패스 밖). 편도 약 2시간.",
   "memo": "겨울 버스 운행·당일 입욕 접수 여부는 각 료칸(니시야·히가시야 등) 확인 필요. 요네자와 시내는 가 봤음. 덴겐다이 로프웨이는 겨울 스키장 영업(개장일 적설 의존).",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": true,
   "link": ""
@@ -1040,7 +1098,7 @@ table.legs td { font-size: 13px; }
   "cost": "2~3시간 · 당일 입욕 약 1,500~2,000엔(추정, 패스 밖), 사쿠나미역↔온천 시영버스 약 200엔대(추정)",
   "how": "센다이→센잔선 사쿠나미역(약 40분, 패스)→센다이 시영버스 약 10분(패스 밖). 편도 약 1시간.",
   "memo": "2025/4 리뉴얼 오픈 시설, 당일 입욕 7:00~10:00, 15:00~24:00(최종 접수 22:00)로 안내 — 휴무일 불명확하니 확인 필요. 이치노보는 당일 입욕 불가(숙박 전용)로 나옴. 짧은 반나절용이라 빛의 페이젠트와 같은 날 묶기 좋음.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": ""
@@ -1058,7 +1116,7 @@ table.legs td { font-size: 13px; }
   "cost": "2~3시간 · 입욕 300엔(다키노유)",
   "how": "센다이→도호쿠 신칸센 후루카와역(약 15분)→리쿠토선 나루코온천역(약 45분). 편도 약 1시간 10분, 전부 패스.",
   "memo": "다키노유 통년 영업 7:30~20:30(연말 시간 변동 가능). 나루코 협곡 산책로는 11월 하순~4월 중순 동계 폐쇄 — 협곡 단풍 명소는 겨울엔 기대 X. 공동탕은 노천이 아닌 실내탕.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "패스 범위",
   "visited": false,
   "link": "https://www.naruko.gr.jp/"
@@ -1076,7 +1134,7 @@ table.legs td { font-size: 13px; }
   "cost": "반나절~하루 · 배 편도 1,250엔(현금만, 패스 밖)",
   "how": "센다이→센세키·도호쿠라인(직통) 이시노마키역(약 1시간, 패스)→도보 약 15분 이시노마키 중앙 발착소→배. 편도 약 2시간.",
   "memo": "12월 시간표는 2026-10 기준 공식 사이트 미게시(전화 0225-93-6125). 겨울엔 하루 왕복 편수 적고 강풍 결항 잦음. 섬에 상점·식당 거의 없음(먹을 것 준비). 오래 걷지 않으려면 니토다항 하선이 편함.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://ajishimaline.com/"
@@ -1094,7 +1152,7 @@ table.legs td { font-size: 13px; }
   "cost": "반나절 · 온천 500엔(2025-03 정보)",
   "how": "센다이→센세키·도호쿠라인 이시노마키→이시노마키선 오나가와(약 1시간 30분~2시간). 전부 패스. 다시로지마와 같은 날 묶을 수 있음(시간 빠듯).",
   "memo": "유폿포 9:00~21:00, 제3수요일 휴관(12/16 해당 → 패스 기간엔 영향 없음, 연말 휴무 확인 필요). 이시노마키선 열차 시간당 1편 이하.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "패스 범위",
   "visited": false,
   "link": ""
@@ -1112,7 +1170,7 @@ table.legs td { font-size: 13px; }
   "cost": "2~3시간 · 참관 기부금 300엔, 이와키역↔등대 버스 왕복 약 1,000~1,400엔(추정, 패스 밖)",
   "how": "센다이→(도호쿠 신칸센 후쿠시마/고리야마 경유 또는 조반선 직통 특급 히타치)이와키역(약 2시간~2시간 30분, 패스)→버스 약 30분+도보(패스 밖). 편도 약 3시간.",
   "memo": "10~2월 9:00~16:00(최종 입장 15:30), 무휴(강풍 시 휴관). 등대 내부 계단 있음(높이 약 27m). 12월 일몰 16:20쯤이라 등대 위 일몰은 불가 — 곶에서 바라보는 정도. 우쓰노미야 예비 거점에서도 가능.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://www.tokokai.org/"
@@ -1130,7 +1188,7 @@ table.legs td { font-size: 13px; }
   "cost": "1~2시간 · 무료",
   "how": "센다이 숙소에서 지하철 난보쿠선 고토다이코엔역 하차 바로(패스 밖, 지하철 약 210엔) 또는 센다이역에서 도보 약 20분.",
   "memo": "2026 공식: 12/4(금)~12/27(일), 일~목 18:00~21:00, 금·토 및 12/24 18:00~22:00. 스타라이트 윙크 시간은 '조정 중'. 패스 기간 매일 밤 가능, 주말·이브 혼잡. 센다이는 가 봤지만 겨울 행사는 새 체험.",
-  "days": "12/21~25 저녁 (센다이 거점)",
+  "days": "12/23~25 저녁 (센다이 거점)",
   "pass": "패스 밖",
   "visited": true,
   "link": "https://sendaihikape.jp/"
@@ -1148,7 +1206,7 @@ table.legs td { font-size: 13px; }
   "cost": "하루 · 수족관 약 1,500엔(추정, 패스 밖), 쓰루오카역 버스 왕복 약 1,800엔(추정, 패스 밖)",
   "how": "센다이→야마가타→신조→리쿠사이선 아마루메→우에쓰선 쓰루오카(약 3시간 30분, 패스)→쇼나이교통 버스 약 30~40분(패스 밖). 편도 약 4시간+ — 당일치기로는 무거움.",
   "memo": "2025/11~2026/3 리뉴얼 휴관 후 재개관(2026-10 공식 홈페이지 영업 표시 확인). 연말연시 영업 미확인. 홈페이지에 산사태 도로 통행금지 공지 있음 — 버스 경로 영향 확인 필요. 겨울 일본해는 흐림·눈이 많아 일몰 볼 확률 낮음. 수족관(전시시설) 성격이라 조건부.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://kamo-kurage.jp/"
@@ -1166,7 +1224,7 @@ table.legs td { font-size: 13px; }
   "cost": "저녁 2시간 · 무료",
   "how": "센다이→도호쿠 신칸센 이치노세키→오후나토선 게센누마(약 2시간 30분, 패스)→역에서 해안까지 도보 약 20~25분 또는 버스. 막차 시간 주의.",
   "memo": "2025 시즌은 '12월 하순~1월 중순(예정)' 17:00~24:00 — 시작일이 12/25 이후면 패스 기간과 안 겹침. 2026 일정 미확인. 센다이 복귀 막차(오후나토선 저녁 편수 적음) 확인 필수.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": ""
@@ -1184,7 +1242,7 @@ table.legs td { font-size: 13px; }
   "cost": "하루 · 아이즈철도 왕복 약 1,000~1,500엔(추정, 패스 밖), 역↔오우치주쿠 버스/택시(패스 밖)",
   "how": "센다이→고리야마→아이즈와카마쓰(약 2시간, 패스)→아이즈철도 유노카미온센(약 40분, 패스 밖)→버스 약 20분. 편도 약 3시간 30분.",
   "memo": "레트로 버스 '사루유호'의 겨울 운행 미확인(겨울 운휴 가능성 → 택시 필요할 수 있음). 경관 위주 마을이라 취향상 백업. 오우치주쿠 눈축제는 2월이라 해당 없음.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "패스 밖",
   "visited": false,
   "link": "https://ouchi-juku.com/"
@@ -1202,7 +1260,7 @@ table.legs td { font-size: 13px; }
   "cost": "반나절 · 무료, 쓰루오카역 버스 왕복 약 1,700엔(추정, 패스 밖)",
   "how": "센다이→쓰루오카(약 3시간 30분, 패스)→쇼나이교통 버스 하구로센터 약 40분(패스 밖)+도보. 가모 수족관과 같은 날 묶는 경우만.",
   "memo": "경내 자유·통년이나 눈길 돌계단 미끄러움, 겨울 버스 편수 미확인. 신사·탑 유형이라 백업.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://www.dewasanzan.jp/"
@@ -1219,8 +1277,8 @@ table.legs td { font-size: 13px; }
   "todo": "폭포 전망대(주차장에서 몇 분), 아키우 온천 당일 입욕.",
   "cost": "반나절 · 무료(폭포), 버스 왕복 약 1,800엔(추정, 패스 밖), 입욕 약 1,000~1,500엔(추정)",
   "how": "센다이역 니시구치에서 미야기교통 버스 아키우 대폭포행(토·일·공휴일만) 약 1시간 10~20분, 평일은 JR 센잔선 아야시역에서 시영버스 약 40분(패스 일부).",
-  "memo": "센다이역 직행 버스는 주말·공휴일만(12/21~25는 평일 → 아야시역 경유). 겨울 폭포 아래 산책로(계단) 통행 여부 미확인. 할 일이 적어 백업.",
-  "days": "12/21~25 패스 기간",
+  "memo": "센다이역 직행 버스는 주말·공휴일만(12/22~25는 평일 → 아야시역 경유). 겨울 폭포 아래 산책로(계단) 통행 여부 미확인. 할 일이 적어 백업.",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": ""
@@ -1238,7 +1296,7 @@ table.legs td { font-size: 13px; }
   "cost": "열차 왕복 약 2시간(가나기 왕복이면 약 1시간). 패스 밖: 운임(고쇼가와라~나카사토 편도 약 900엔(추정)) + 스토브 열차권 1,000엔(2024-12-01 개정, 공식).",
   "how": "센다이 → 신아오모리(하야부사 약 1시간 30분) → 오우선 가와베 → 고노선 고쇼가와라(약 1시간 10~20분), 편도 약 3시간~3시간 20분. 고쇼가와라까지 패스 적용, 쓰가루 철도는 패스 밖.",
   "memo": "공식: 매년 12/1~3/31, 하루 3왕복(낮만). 2025-12-29 연결부 분리 사고로 운휴했다가 2026-04 재개, 공식 사이트에 '2026년 12월 1일 스토브 열차 재시동' 배너(2026-10 확인). 츠가루 프리패스로는 스토브 열차 이용 불가. 정확한 시각은 공식 시각표 확인 필요.",
-  "days": "12/21~25 패스 기간 (히로사키 일루미와 같은 날)",
+  "days": "패스 기간 (suis 12/22~31) (히로사키 일루미와 같은 날)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://tsutetsu.com/stove"
@@ -1274,7 +1332,7 @@ table.legs td { font-size: 13px; }
   "cost": "반나절. 패스 밖: 입욕 약 600엔, 하나마키역 버스 편도 약 800엔(추정).",
   "how": "센다이 → 신하나마키(야마비코 약 1시간) → 가마이시선 하나마키역(약 10분) → 이와테현교통 버스 약 30분. 편도 약 1시간 50분~2시간. JR 패스 적용, 버스 패스 밖.",
   "memo": "통년 영업, 당일 입욕 7:00~20:30 정도(안내 사이트, 2025 기준·최신 확인 필요). 오사와노유는 혼욕(여성 전용 시간대 있는지 확인), 산스이카쿠의 반노천탕은 겨울에 실내탕으로 바뀜. 하나마키역 버스 편수 적음.",
-  "days": "12/21~25 패스 기간 (반나절이라 다른 곳과 묶기 쉬움)",
+  "days": "패스 기간 (suis 12/22~31) (반나절이라 다른 곳과 묶기 쉬움)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://www.oosawaonsen.com/"
@@ -1310,7 +1368,7 @@ table.legs td { font-size: 13px; }
   "cost": "약 1시간. 무료.",
   "how": "센다이 → 신아오모리(약 1시간 30분) → 오우선 히로사키(약 35분), 편도 약 2시간 10분. 역에서 공원까지 버스 약 15분(패스 밖, 약 100~200엔 추정) 또는 도보 약 25~30분. JR 패스 적용.",
   "memo": "2025-26 시즌: 12/1~2/28, 일몰~21:30, 무료(12/1~7은 조정으로 소등 가능). 2026-27 일정은 아직 미발표(2026-10 기준). 스토브 열차 → 저녁 히로사키 → 신아오모리 귀환 코스로 묶기 좋음. 눈길이라 방한화 필요.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://www.hirosakipark.jp/"
@@ -1328,7 +1386,7 @@ table.legs td { font-size: 13px; }
   "cost": "1~2시간. 패스 밖: 입욕 약 800엔(안내 사이트, 최신 확인 필요), 버스는 오사와 온천보다 약간 더.",
   "how": "오사와 온천과 같은 버스(하나마키역발 신나마리 온천행) 약 40분. 센다이에서 편도 약 2시간. JR 패스 적용, 버스 패스 밖.",
   "memo": "당일 입욕 10:00~20:00 정도(안내 사이트, 확인 필요), 부정기 휴무. 시로자루노유는 혼욕이며 하루 3번 여성 전용 시간 있음. 겨울 영업 자체는 통년.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://www.namari-onsen.co.jp/"
@@ -1364,7 +1422,7 @@ table.legs td { font-size: 13px; }
   "cost": "하루 꼬박(이동 약 8~9시간). 버스(미야코역↔조도가하마) 패스 밖 수백 엔.",
   "how": "센다이 → 모리오카(40분) → JR 야마다선 미야코(약 2시간 10분~2시간 30분, 하루 몇 편) → 버스 약 20분. 귀로: 산리쿠 철도 미야코→구지(약 1시간 40분) → JR 하치노헤선 구지→하치노헤(약 1시간 50분) → 하야부사 센다이(약 1시간 10분). 산리쿠 철도는 NEW JR EAST PASS 대상(공식 페이지 검색 발췌 기준, 확인 필요).",
   "memo": "삿파선(푸른 동굴)은 12~2월 운휴로 확인(안내 사이트). 유람선도 겨울 운항 확인 안 됨(보통 봄~가을). 배 없이 '해안 경치 + 열차'로 즐기는 날. 해안이 동쪽이라 일몰은 바다 쪽이 아님. 야마다선 편수가 매우 적어 시각표 맞추기 필수. 가미시 이남·BRT 구간은 취향 대비 효율 낮아 제외.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://www.sanrikutetsudou.com/"
@@ -1418,7 +1476,7 @@ table.legs td { font-size: 13px; }
   "cost": "1~2시간. 입욕 360엔(안내 사이트).",
   "how": "아오모리역에서 아오이모리 철도 약 20분(NEW JR EAST PASS 대상, 확인 필요). 센다이에서 편도 약 2시간 10분.",
   "memo": "7:00~20:30 정도, 2월 초 점검 휴무만 있음(12월 영업). 노천탕이 아니라 실내 전망탕일 가능성(정보 엇갈림). 아오모리시라 '가 본 도시 안 새 체험'.",
-  "days": "12/21~25 패스 기간 (다른 아오모리 일정 보조)",
+  "days": "패스 기간 (suis 12/22~31) (다른 아오모리 일정 보조)",
   "pass": "패스 범위",
   "visited": true,
   "link": ""
@@ -1436,7 +1494,7 @@ table.legs td { font-size: 13px; }
   "cost": "반나절~하루. 패스 밖: 곤돌라 도보 승차권 약 1,500~2,500엔(추정).",
   "how": "센다이 → 모리오카(40분) → IGR·하나와선 안비고원역(약 1시간~1시간 20분, 편수 적음) → 리조트 셔틀. 편도 약 2시간 30분. 신칸센·JR 패스 적용.",
   "memo": "스키장은 12월 초~5월 영업(안내 사이트). 스키 안 타는 사람 곤돌라 승차 가능 여부·요금 미확인. 정상 수빙(스노 몬스터)은 보통 1~2월이 제대로라 12월 하순엔 덜 자랐을 수 있음. 정상은 강풍·한파.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://www.appi.co.jp/"
@@ -1453,7 +1511,7 @@ table.legs td { font-size: 13px; }
   "todo": "코타츠에 앉아 산리쿠 해안 보기, 차내 도시락(해산물 도시락이 많아 메뉴 확인 필요).",
   "cost": "약 1시간 40분. 지정석 요금 약 500~1,000엔(추정) + 운임.",
   "how": "센다이 → 하치노헤 → 하치노헤선 구지(약 1시간 50분) 출발. 조도가하마 일주 코스에 넣는 형태.",
-  "memo": "2025-26 시즌: 2025-12-06~2026-03-08 토·휴일만 운행. 패스 기간 12/21~25는 모두 평일이라 운행 안 할 가능성 큼. 2026-27 운행일은 미발표(2026-10 기준). 평일에도 일반 열차로 같은 해안 경치는 볼 수 있음. 미야코~가마이시 '양식 고타츠 열차'도 토·휴일만.",
+  "memo": "2025-26 시즌: 2025-12-06~2026-03-08 토·휴일만 운행. 패스 기간 중 토·휴일은 12/26·27뿐인데 CDJ·공연 날이라 타기 어려움. 2026-27 운행일은 미발표(2026-10 기준). 평일에도 일반 열차로 같은 해안 경치는 볼 수 있음. 미야코~가마이시 '양식 고타츠 열차'도 토·휴일만.",
   "days": "토·휴일 한정 → 이번 일정엔 사실상 어려움",
   "pass": "일부 패스 밖",
   "visited": false,
@@ -1472,7 +1530,7 @@ table.legs td { font-size: 13px; }
   "cost": "편도 약 2시간. 식사 포함 여행상품 형태라 1인 1만 수천 엔 이상(추정, 패스 밖).",
   "how": "센다이 → 하치노헤(하야부사 약 1시간 10분) 11시경 출발편. 신칸센 패스 적용.",
   "memo": "2026년 12월 운행일 미확인(주로 주말 중심 운행). 예약은 JR 예약 사이트·여행사 상품. 메뉴에 조개·오징어가 들어갈 수 있어 사전 확인 필요. 하치노헤는 가 본 도시지만 열차 자체는 새 체험.",
-  "days": "12/21~25 중 운행일이 있으면",
+  "days": "12/22~31 중 운행일이 있으면",
   "pass": "패스 밖",
   "visited": false,
   "link": "https://www.jreast.co.jp/tohokuemotion/"
@@ -1490,7 +1548,7 @@ table.legs td { font-size: 13px; }
   "cost": "하루 꼬박. 패스 밖: 대행버스·초에이 버스 운임 수백~1,000엔대(추정).",
   "how": "센다이 → 신아오모리 → 아오모리 → 쓰가루선 가니타(약 40분) → 대행버스로 민마야 → 소토가하마 초에이 버스 약 30~40분. 편도 약 4시간 30분(추정).",
   "memo": "쓰가루선 가니타~민마야 구간은 재해로 불통·폐지 예정이라 버스 연결(2025 기준 다쓰비 방면 하루 약 6왕복). '계단 국도'는 겨울 폐쇄 정보 있음. 겨울 강풍·지후부키로 서 있기 힘든 날도. 시간 대비 볼 거리 적어 백업.",
-  "days": "12/21~25 패스 기간 (날씨 좋은 날만)",
+  "days": "패스 기간 (suis 12/22~31) (날씨 좋은 날만)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": ""
@@ -1508,7 +1566,7 @@ table.legs td { font-size: 13px; }
   "cost": "가쿠노다테~다카노스 약 2시간 30분. 패스 밖: 전 구간 약 1,700~2,000엔(추정).",
   "how": "센다이 → 가쿠노다테(고마치 약 1시간 40분) → 내륙선 → 다카노스 → 오우선 → 오다테/히로사키 쪽으로 빠지거나 왕복. 신칸센·JR 패스 적용.",
   "memo": "통년 운행이지만 폭설 시 운휴 가능. 해설·식사 붙는 관광열차가 아니라 '경치만' 보는 열차라 백업. 가쿠노다테는 가 본 곳(열차는 새 체험). 12월 운행 상황 2026년 정보 미확인.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://www.akita-nairiku.com/"
@@ -1544,7 +1602,7 @@ table.legs td { font-size: 13px; }
   "cost": "입장 성인 1,500엔(2026-27 시즌, 전년 1,400엔에서 인상) · 체류 1~2시간",
   "how": "센다이→오야마(도호쿠 신칸센 약 1시간 40분)→JR 료모선 '아시카가 플라워파크역'(약 25분, 역 바로 앞). 편도 약 2시간 15분, 패스 적용. 우쓰노미야 거점이면 오야마까지 15분. 도다코엔에서는 아카바네→우쓰노미야선 오야마→료모선으로 약 1시간 50분, 약 1,700엔(추정, 패스 밖 기간).",
   "memo": "2026.10.17~2027.2.14 개최(2026-10-14 보도자료). 15:30~20:30, 11/7~1/3은 평일 21:00·주말 21:30까지 연장. 휴원일은 12/31 하루뿐. 크리스마스 주간·주말은 매우 혼잡하니 평일(12/21~24) 추천.",
-  "days": "12/21~25 패스 기간(평일 추천) / 12/27~30 도쿄 거점도 가능(12/31 휴원)",
+  "days": "패스 기간 (suis 12/22~31)(평일 추천) / 12/27~30 도쿄 거점도 가능(12/31 휴원)",
   "pass": "패스 범위",
   "visited": false,
   "link": "https://www.ashikaga.co.jp/"
@@ -1562,7 +1620,7 @@ table.legs td { font-size: 13px; }
   "cost": "당일 입욕 성인 약 1,500엔(루루부 게재값, 최신 확인 필요) · 10:00~16:00(15시 전 입관 권장) · 미나카미역 버스 편도 약 1,150엔(패스 밖)",
   "how": "센다이→오미야→다카사키(신칸센)→JR 조에쓰선 미나카미역 → 간에쓰 교통 버스 '宝川温泉' 행 약 35분(또는 '湯の小屋' 행 '宝川入口' 하차 후 전화 송영). 센다이에서 편도 약 4시간(JR 구간 패스 적용, 버스는 패스 밖). 도다코엔에서는 사이쿄선 오미야→다카사키선·조에쓰선 보통열차로 미나카미 약 2시간 40분, 약 2,700엔(추정) + 버스.",
   "memo": "통년 영업으로 알려져 있으나 겨울 버스 시간표·송영 시각(12/1~3/31 숙소 출발 9:15)은 매년 바뀜. 버스 편수가 적어 시간표 확인 필수. 2026년 겨울 운영 공식 확인 못 함(2025년 기준 정보). 문의 宝川山荘 0278-75-2614.",
-  "days": "12/27~31 도쿄 거점(보통열차로 저렴) / 12/21~25 패스 기간도 가능하나 센다이 출발은 김",
+  "days": "12/27~31 도쿄 거점(보통열차로 저렴) / 패스 기간 (suis 12/22~31)도 가능하나 센다이 출발은 김",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://www.takaragawa.com/"
@@ -1580,7 +1638,7 @@ table.legs td { font-size: 13px; }
   "cost": "로프웨이 왕복 약 3,000엔(복수 사이트 기준, 일부 2,100엔 표기는 구정보로 보임) · 정상 체류 1시간 · 미나카미역~로프웨이 버스 약 25분(요금 약 700~800엔 추정, 패스 밖)",
   "how": "미나카미역 또는 조모코겐역(조에쓰 신칸센)에서 간에쓰 교통 버스로 '谷川岳ロープウェイ' 하차. 센다이 출발 편도 약 3시간 30분~4시간(JR 패스 적용, 버스는 패스 밖). 도다코엔에서 보통열차로 미나카미까지 약 2시간 40분 + 버스.",
   "memo": "겨울(12~3월) 8:30~16:30 운행, 연간 휴업은 대체로 4월 중순~11월 중순 점검 기간(2025년 기준 정보). 강풍 운휴 잦음. 2025.12.5~2026.3.31에는 버스+로프웨이 '谷川岳バスフリー乗車券'(조모코겐역 출발 2,700엔·미나카미역 1,600엔, 로프웨이 포함 여부 확인 필요) 판매. 다카라가와 온천과 같은 날 묶기 좋음.",
-  "days": "12/27~31 도쿄 거점 / 12/21~25 패스 기간",
+  "days": "12/27~31 도쿄 거점 / 패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://www.tanigawadake-rw.com/"
@@ -1598,7 +1656,7 @@ table.legs td { font-size: 13px; }
   "cost": "스키 안 하는 사람용 곤돌라 왕복 요금은 2026-27 시즌 미발표(가을·여름 시즌은 3,000엔) · 반나절",
   "how": "센다이→오미야 환승→조에쓰 신칸센 '가라유자와'(직통편, 없으면 에치고유자와 환승) 편도 약 2시간 50분, 패스 적용(가라유자와역은 JR동일본 역). 도다코엔에서는 오미야→가라유자와 약 1시간 20분, 신칸센 편도 약 6,500~7,000엔(추정).",
   "memo": "2026-27 시즌: 12/12~18 관광 영업(활강 불가), 12/19~2027.5.5 스키 영업 예정(보도 기사 기준). 이번 시즌은 남쪽 에어리어와 유자와고원 연결 로프웨이 휴지. 가라유자와역 신칸센은 겨울 한정·편수 적음. 성수기 혼잡 주의.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "패스 범위",
   "visited": false,
   "link": "https://gala.co.jp/"
@@ -1616,7 +1674,7 @@ table.legs td { font-size: 13px; }
   "cost": "겨울 로프웨이+눈놀이 파크 세트 성인 4,500엔(2025-26 시즌), 로프웨이만 왕복 성인 약 3,500엔(2026년 봄 이후 요금, 겨울 확인 필요) · 반나절",
   "how": "센다이→오미야→에치고유자와(조에쓰 신칸센) 편도 약 2시간 40분, 역에서 도보 약 7분. 패스 적용(로프웨이는 별도 요금). 도다코엔에서는 오미야→에치고유자와 약 1시간 15분, 신칸센 약 6,500엔(추정).",
   "memo": "2025-26 시즌은 2025.12.13~2026.4.5 영업, 로프웨이 8:40~16:40 무렵(출처마다 다름). 2026-27 시즌 일정은 아직 미확인 → 예년대로면 12월 중순 개장. 이번 시즌은 가라유자와와의 연결 로프웨이가 휴지라 두 곳을 오가려면 셔틀버스.",
-  "days": "12/21~25 패스 기간 / 12/27~31 도쿄 거점",
+  "days": "패스 기간 (suis 12/22~31) / 12/27~31 도쿄 거점",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://www.yuzawakogen.com/"
@@ -1634,7 +1692,7 @@ table.legs td { font-size: 13px; }
   "cost": "소토유 무료(기부) · 버스 편도 600엔(패스 밖) · 반나절~하루",
   "how": "센다이→오미야→이이야마(호쿠리쿠 신칸센) 편도 약 3시간, 패스 적용. 이이야마역에서 직통버스 '野沢温泉ライナー' 약 25분, 600엔. 도다코엔에서는 오미야→이이야마 약 1시간 30분, 신칸센 약 8,000엔(추정).",
   "memo": "확인한 버스 시간표는 2026.3.30~11.30 기간분뿐 → 겨울 시간표 별도 확인 필요(2023-24 겨울에도 운행 기록 있음). 소토유는 주민 관리 탕이라 매우 뜨겁고 비누 사용 금지. 유명 불축제(도소진 마쓰리)는 1/15라 기간 밖.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://nozawakanko.jp/"
@@ -1652,7 +1710,7 @@ table.legs td { font-size: 13px; }
   "cost": "관폭 터널 성인 500엔 · 체류 1.5시간 · 버스 편도 약 200엔(추정, 패스 밖)",
   "how": "센다이→고리야마(신칸센 약 40분)→JR 수군선 '후쿠로다'역(약 2시간)→버스 약 7분+도보 10분. 편도 약 3시간, JR 패스 적용. 도다코엔에서는 우에노→미토(특급 약 1시간 20분)→수군선 약 1시간 20분, 약 4,000~5,000엔(추정).",
   "memo": "2025-26 다이고라이트는 2025.11.1~2026.1.12, 12~1월 폭포 라이트업 일몰~19:00. 2026-27 일정은 아직 미발표(예년 패턴이면 12월 하순 포함). 12월 하순엔 결빙은 거의 기대 어려움(1월 하순~2월이 성수). 수군선은 편수가 적어 귀가 열차 확인 필수.",
-  "days": "12/21~25 패스 기간 / 12/27~31 도쿄 거점",
+  "days": "패스 기간 (suis 12/22~31) / 12/27~31 도쿄 거점",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://www.daigo-kanko.jp/fukuroda-falls/daigolight.html"
@@ -1670,7 +1728,7 @@ table.legs td { font-size: 13px; }
   "cost": "라이트업 무료, 캔들 나이트 무료(일부 날 추첨 예약제) · 톤보노유 약 1,500엔(추정) · 반나절~저녁",
   "how": "센다이→오미야→가루이자와(호쿠리쿠 신칸센) 편도 약 2시간 15분, 패스 적용. 가루이자와역 북쪽 출구에서 세이부 관광버스 약 20분 '星野温泉 トンボの湯'(패스 밖, 약 500엔 추정). 도다코엔에서는 오미야→가루이자와 약 1시간, 약 5,500엔(추정).",
   "memo": "2025년 기준: 하루니레 테라스 11/22~12/25 16:00~22:00, 고원교회 캔들 11/30~12/25 19:30~21:30, 12/21~25와 토요일은 추첨 예약제. 2026년 일정은 미발표지만 같은 패턴이면 12/25에 끝나므로 패스 기간에 맞춰야 함. 캔들 나이트 후 귀가가 늦어 센다이 귀착 약 23~24시.",
-  "days": "12/21~25 패스 기간 (12/25 종료 예상)",
+  "days": "패스 기간 (suis 12/22~31) (12/25 종료 예상)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://candle.karuizawachurch.org/christmas/"
@@ -1688,7 +1746,7 @@ table.legs td { font-size: 13px; }
   "cost": "입원 성인 800엔 · 왕복 도보 70분 + 관찰 1시간 · 나가노역~버스 약 40분(요금 미확인, 약 1,500엔 추정, 패스 밖)",
   "how": "센다이→오미야→나가노(호쿠리쿠 신칸센) 편도 약 2시간 50분, 패스 적용. 나가노역에서 시가고원행 급행버스 약 40분 '스노몽키파크' 하차 후 숲길 도보 약 35분. 또는 나가노 전철(사철, 패스 밖) 유다나카역(약 1,290엔)+버스. 도다코엔에서는 오미야→나가노 약 1시간 10분, 신칸센 약 8,000엔(추정).",
   "memo": "겨울(11~3월) 9:00~16:00 개원. 편도 30분 넘는 눈길 도보(미끄럼 방지 아이젠 권장)라 '오래 걷기' 조건에 걸림. 원숭이가 없는 날도 있음(공식 SNS 확인). 외국인 관광객 혼잡. 나가노시는 가 봤지만 이곳은 처음.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://jigokudani-yaenkoen.co.jp/"
@@ -1706,7 +1764,7 @@ table.legs td { font-size: 13px; }
   "cost": "타라이부네 성인 700엔 · 니가타항~료쓰 제트포일 편도 약 7,000엔·카페리 약 3,000엔(추정, 패스 밖) · 료쓰~오기 버스 약 1시간 30분(추정)",
   "how": "센다이→오미야→니가타(신칸센) 약 3시간(패스 적용) → 버스로 니가타항 → 사도기선 제트포일 약 1시간 7분(카페리 약 2시간 30분) → 료쓰항에서 오기까지 버스. 당일치기는 사실상 불가, 1박 필요. 나오에쓰~오기 항로는 겨울(11월 하순~3월) 운휴.",
   "memo": "타라이부네는 통년 운영, 11월 하순~2월 9:00~16:00(니가타 관광 공식 게재). 겨울 동해는 거칠어 결항·운휴가 잦음. 매일 숙소 이동 싫어하는 조건과 맞지 않아 '1박 여유가 있을 때만'. 니가타시는 가 봤지만 사도는 처음.",
-  "days": "12/21~25 패스 기간(1박 시)",
+  "days": "패스 기간 (suis 12/22~31)(1박 시)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://niigata-kankou.or.jp/spot/8870"
@@ -1760,7 +1818,7 @@ table.legs td { font-size: 13px; }
   "cost": "로프웨이 왕복 약 1,700엔(추정) · 반나절",
   "how": "센다이→오미야→니가타(신칸센)→JR 에치고선·야히코선 야히코역(약 1시간) 편도 약 4시간, JR 패스 적용. 역에서 로프웨이 산기슭역까지 셔틀버스(겨울 운행 여부 미확인) 또는 오르막 도보 약 30분.",
   "memo": "12월~3월 초 겨울 단축 영업 9:00~16:30, 화요일 휴무라는 게재(2025년 이전 정보, 출처 간 불일치). 12월 일몰이 16:30 무렵이라 정상 노을은 막차와 겹침. 겨울 동해는 흐린 날이 많음. 센다이에서 멀어 우선순위 낮음.",
-  "days": "12/21~25 패스 기간 (화요일 12/22 피하기)",
+  "days": "패스 기간 (suis 12/22~31) (화요일 12/22 피하기)",
   "pass": "일부 패스 밖",
   "visited": false,
   "link": "https://niigata-kankou.or.jp/spot/7484"
@@ -1778,7 +1836,7 @@ table.legs td { font-size: 13px; }
   "cost": "패스 범위 내 무료 · 이이야마~에치고가와구치 약 2시간 30분(추정)",
   "how": "센다이→오미야→이이야마(호쿠리쿠 신칸센) 후 이이야마선, 에치고가와구치→나가오카→조에쓰 신칸센으로 귀환. 전 구간 JR동일본, 패스 적용.",
   "memo": "관광열차 'Oykot'는 주로 봄~가을 주말 운행이라 12월 평일엔 일반 열차뿐(난로·해설 없음). 편수가 하루 몇 편이라 폭설·운휴 위험. 2026년 12월 시간표 미확인.",
-  "days": "12/21~25 패스 기간",
+  "days": "패스 기간 (suis 12/22~31)",
   "pass": "패스 범위",
   "visited": false,
   "link": ""
@@ -1796,7 +1854,7 @@ table.legs td { font-size: 13px; }
   "cost": "시음 코인 약 500~800엔·온천 약 900엔(추정) · 1시간",
   "how": "에치고유자와역 구내(개찰 밖 CoCoLo 유자와). 센다이 출발 약 2시간 40분, 패스 적용.",
   "memo": "통년 영업으로 알려짐, 2026년 12월 요금·시간 미확인. 독립 목적지가 아니라 가라유자와·유자와고원 로프웨이의 부속 코스.",
-  "days": "12/21~25 패스 기간 / 12/27~31 도쿄 거점",
+  "days": "패스 기간 (suis 12/22~31) / 12/27~31 도쿄 거점",
   "pass": "패스 범위",
   "visited": false,
   "link": ""
@@ -1814,7 +1872,7 @@ table.legs td { font-size: 13px; }
   "cost": "무료 · 30분",
   "how": "다카사키역(조에쓰·호쿠리쿠 신칸센) 바로 앞. 센다이에서 편도 약 2시간(패스 적용), 도다코엔에서 보통열차 약 1시간 20분(약 1,200엔 추정).",
   "memo": "2025-26은 2025.10.31~2026.3.1, 12월 중 16:00~24:00 점등. 2026-27 일정 미발표지만 매년 개최. 단독 목적지로는 약하고 환승 김에 보는 용도.",
-  "days": "12/21~25 패스 기간 / 12/27~31 도쿄 거점",
+  "days": "패스 기간 (suis 12/22~31) / 12/27~31 도쿄 거점",
   "pass": "패스 범위",
   "visited": false,
   "link": ""
@@ -2167,8 +2225,8 @@ table.legs td { font-size: 13px; }
     { d: "12/19", w: "토", h: "입국 · 셋이 시내", note: "입국일 · 셋이 시내 · A 패스 1일차", stay: "suis: リゾートカプセル桜木町 / A·B: 新横浜国際ホテル",
       fixed: [["✈","suis·B 에어부산 김해 → 나리타 (10:25 예상) · A 청주 → 나리타 11:55","발권 완료"]],
       cands: [
-        { k: "A", tag: "", title: "셋이 시내: 사쿠라이 차 + 스타벅스 리저브 로스터리 (A가 가고 싶은 곳)", steps: [["12:30","나리타 → 시부야 (약 1시간 20분, 추정 · A는 패스로 N'EX)"],["14:30","Sakurai Japanese Tea Experience (오모테산도 스파이럴 5층 · 예약 · 토 L.O. 19:00)"],["16:30","스타벅스 리저브 로스터리 도쿄 (나카메구로 · 8:00~22:00 · 토·일은 당일 7:00부터 시간대 정리권)"],["19:00","나카메구로 → 도큐선으로 요코하마 숙소 (약 30~40분, 추정)"]], spots: [], cost: "차 코스 5,950엔~ / 차+화과자 2,500엔~", note: "suis가 미세스 가면 A·B 둘이 · 12/20에 가도 됨" },
-        { k: "B", tag: "go", title: "Mrs. GREEN APPLE 17:00 (표 구하면 · suis 혼자)", steps: [["10:25","나리타 도착 → 입국·짐 (suis·B 에어부산 10:25 예상 · A는 11:55 도착이라 기다리면 출발은 12:30쯤)"],["11:30","나리타 → 요코하마 (N'EX 또는 게이세이+JR, 약 1시간 30분 · A는 패스 · suis·B는 패스 밖)"],["13:30","셋이 점심 → A·B는 신요코하마 숙소, suis는 사쿠라기초 캡슐에 짐"],["16:00","피아 아레나 MM 개장 (사쿠라기초에서 걸어서) · 17:00 공연"],["20:00","끝나면 A·B와 아카렌가 크리스마스 마켓에서 만나기 (21시 무렵까지)"]], spots: ["xmas"], cost: "티켓 15,000엔 + 교통 약 2,000~4,400엔", note: "공식 트레이드 ~12/16 11:59 · 못 구하면 셋이 시내" }
+        { k: "A", tag: "", title: "셋이 시내: 사쿠라이 차 + 스타벅스 리저브 로스터리 (A가 가고 싶은 곳)", steps: [["13:00","나리타 → 시부야 (약 1시간 20분, 추정) · A는 11:55 도착 후 입국·짐·패스 받기에 약 1시간 · A는 패스로 N'EX"],["14:30","Sakurai Japanese Tea Experience (오모테산도 스파이럴 5층 · 예약 · 토 L.O. 19:00)"],["16:30","스타벅스 리저브 로스터리 도쿄 (나카메구로 · 8:00~22:00 · 토·일은 당일 7:00부터 시간대 정리권)"],["19:00","나카메구로 → 도큐선으로 요코하마 숙소 (약 30~40분, 추정)"]], spots: [], cost: "차 코스 5,950엔~ / 차+화과자 2,500엔~", note: "suis가 미세스 가면 A·B 둘이 · 12/20에 가도 됨 · A 비행기가 늦으면 만날 곳 미리 정하기" },
+        { k: "B", tag: "go", title: "Mrs. GREEN APPLE 17:00 (표 구하면 · suis 혼자)", steps: [["10:25","나리타 도착 → 입국·짐 (suis·B 에어부산 10:25 예상 · A는 11:55 도착이라 기다리면 출발은 13:00쯤)"],["11:30","나리타 → 요코하마 (N'EX 또는 게이세이+JR, 약 1시간 30분 · A는 패스 · suis·B는 패스 밖)"],["13:30","셋이 점심 → A·B는 신요코하마 숙소, suis는 사쿠라기초 캡슐에 짐"],["16:00","피아 아레나 MM 개장 (사쿠라기초에서 걸어서) · 17:00 공연"],["20:00","끝나면 A·B와 아카렌가 크리스마스 마켓에서 만나기 (21시 무렵까지)"]], spots: ["xmas"], cost: "티켓 15,000엔 + 교통 약 2,000~4,400엔", note: "공식 트레이드 ~12/16 11:59 · 못 구하면 셋이 시내" }
       ] },
     { d: "12/20", w: "일", h: "셋이 시내", note: "셋이 시내 · A 패스 2일차", stay: "新横浜国際ホテル (2인)",
       fixed: [["🎤","tuki. × 星街すいせい · K아레나 요코하마 · 개장 16:00 / 시작 17:30","결제함 9,900엔"]],
@@ -2181,7 +2239,7 @@ table.legs td { font-size: 13px; }
         { k: "A", tag: "", title: "우쓰노미야 구경 (셋이)", steps: [["09:30","신요코하마 출발 (약 1시간 40분)"],["11:30","우쓰노미야 도착 · 숙소에 짐 · 교자 점심"],["오후","우쓰노미야 구경"],["저녁","B는 신요코하마로 (보통열차 약 2시간, 추정)"]], spots: ["ashikagaillum"], cost: "", note: "저녁에 아시카가 플라워파크 일루미네이션도 가능 (오야마 경유 약 1시간 · 입장 약 1,500엔)" }
       ] },
     { d: "12/22", w: "화", h: "B 귀국 · 낮 미정", pass: 1, note: "B 귀국 · 낮 미정 + tayori · suis 패스 1일차", stay: "東横INN 宇都宮駅前1 (예정)",
-      fixed: [["✈","B 귀국: 나리타 11:25 → 김해 (에어부산 · 시각 확인 필요) · 신요코하마에서 아침 일찍 출발","발권 완료"],["🚄","가는 길: 우쓰노미야 → 도쿄 (신칸센 약 50분, 패스) → 유라쿠초선 도요스",""],["🎤","tayori LIVE “Mirage” · 도요스 PIT · 18:00 개장 / 19:00 시작 · 끝 21:00쯤","표 아직 안 삼"],["🚄","돌아오기: 도쿄 22:00 なすの277 → 우쓰노미야 22:53 (막차 22:24 なすの279 → 23:14, 패스)","좌석 아직"]],
+      fixed: [["✈","B 귀국: 나리타 11:25 → 김해 (에어부산 · 시각 확인 필요) · 신요코하마에서 아침 일찍 출발","발권 완료"],["🚄","가는 길: 우쓰노미야 → 도쿄 (신칸센 약 50분, 패스) → 유라쿠초선 도요스",""],["🎤","tayori LIVE “Mirage” · 도요스 PIT · 18:00 개장 / 19:00 시작 · 끝 21:00쯤","표 아직 안 삼"],["🚄","돌아오기: 도쿄 22:00 なすの277 → 우쓰노미야 22:53 (막차 22:24 なすの279 → 23:14, 패스) · 막차 놓치면 도쿄 근처 1박 (약 1만 엔, 추정)","좌석 아직"]],
       cands: [] },
     { d: "12/23", w: "수", h: "센다이 북쪽 (고민 중)", pass: 1, note: "센다이 북쪽 고민 중 (12/12 니가타는 12/30으로)", stay: "① 센다이 또는 ② 우쓰노미야 (숙소 나누기 미정 · 예약은 둘 다 12/21~26)",
       fixed: [["🚄","12/25 후보 중에서 · 우쓰노미야 → 센다이 (신칸센 약 50분, 추정 · 패스) · 리조트 시라카미는 12/25만 운행",""]],
@@ -2196,14 +2254,14 @@ table.legs td { font-size: 13px; }
       cands: [
         { k: "A", tag: "", title: "리조트 시라카미 5호 (동해 노을)", steps: [["09:30","센다이 → 고마치 아키타 (약 2시간 20분)"],["14:00","리조트 시라카미 5호 (아키타 14:00 → 아오모리 19:37)"],["16:30","해안 노을"],["20:00","신아오모리 → 센다이 (밤 늦게)"]], spots: ["resort-shirakami"], cost: "패스 + 지정석 무료", note: "12/25는 1·4·5호 운행 · 강풍 운휴 잦음" },
         { k: "B", tag: "", title: "뇨토 온천 + 다자와코", steps: [["08:00","센다이 → 고마치 다자와코 (약 1시간 10분)"],["09:30","버스 약 50분 → 쓰루노유 등 설경 노천탕"],["14:00","다자와코 호반"],["17:00","센다이 복귀"],["18:00","빛의 페이젠트"]], spots: ["nyuto-onsen","lake-tazawa","sendaipageant"], cost: "버스·입욕 약 2,700엔 (추정)", note: "쓰루노유 마중 전화 확인 (할 일 · 선택)" },
-        { k: "C", tag: "", title: "모가미강 뱃놀이 + 나루코 온천", steps: [["07:30","센다이 → 후루카와 → 리쿠우토선 → 신조 (약 3시간)"],["10:50","리쿠우사이선 후루쿠치 → 설경 난방선 (약 1시간)"],["13:30","신조 → 나루코온센 공동탕"],["17:30","센다이 복귀 → 빛의 페이젠트"]], spots: ["mogamikyo","naruko"], cost: "배 3,200엔 + 입욕 약 500엔", note: "배 시간에 열차를 맞춰야 함" },
+        { k: "C", tag: "", title: "모가미강 뱃놀이 + 나루코 온천", steps: [["07:30","센다이 → 후루카와 → 리쿠우토선 → 신조 (약 3시간)"],["11:30","리쿠우사이선 → 후루쿠치"],["12:50","모가미강 고타쓰 배 (약 1시간) → 草薙에서 버스로 후루쿠치"],["15:00","신조 → 리쿠우토선 나루코온센 공동탕"],["18:30","센다이 복귀"]], spots: ["mogamikyo","naruko"], cost: "배 3,200엔 + 입욕 약 500엔", note: "배·버스 시각은 전화로 확인 (할 일 · 선택)" },
         { k: "D", tag: "", title: "하나마키 온천 (반나절)", steps: [["09:00","센다이 → 신하나마키"],["10:30","오사와 온천 강변 노천탕"],["15:00","센다이 복귀"],["18:00","빛의 페이젠트"]], spots: ["osawa-onsen","sendaipageant"], cost: "", note: "여유 있는 날" },
         { k: "E", tag: "", title: "오나가와 바다 온천", steps: [["11:30","센다이 도착 · 점심"],["13:00","센세키토호쿠 라인·이시노마키선 오나가와 (약 1시간 30분)"],["15:00","역 안 온천 + 바닷가 노을"],["18:30","센다이 복귀 → 페이젠트"]], spots: ["onagawa","sendaipageant"], cost: "온천 약 500엔", note: "" }
       ] },
     { d: "12/26", w: "토", h: "", pass: 1, note: "CDJ · A와", stay: "ホテルサンルート千葉 (A와 2인실 · 신치바)",
       fixed: [["🚄","아침 센다이 → 도쿄 (신칸센 · 패스 예정 기간이라 둘 다 패스) → 지바 선루트에 캐리어 → 가이힌마쿠하리","이동"],["🎤","COUNTDOWN JAPAN Day1 · 마쿠하리 멧세 · 입장 9:30 / 12:00~20:40 · 꼭: 星街すいせい · Creepy Nuts · NOMELON NOLEMON","결제함"]],
       cands: [
-        { k: "A", tag: "", title: "CDJ 끝까지", steps: [["07:30","센다이 출발 → 도쿄 → 지바 (캐리어를 선루트 지바에 먼저 맡기거나, CDJ 클로크)"],["09:30","입장"],["20:40","종료 → 선루트 지바 (약 30분 + 역 혼잡 20~30분, 추정)"]], spots: [], cost: "", note: "스이세이 13:10 GALAXY · Creepy Nuts 18:40 EARTH · NOMELON NOLEMON 20:00 COSMO (ヨルシカ 19:45와 겹침)" }
+        { k: "A", tag: "", title: "CDJ 끝까지", steps: [["08:00","센다이 → 도쿄 (신칸센 약 1시간 30분, 패스)"],["09:40","도쿄 → 지바 (소부선 쾌속 약 40분, 패스) · 선루트 지바에 캐리어 맡기기"],["10:40","지바 → 가이힌마쿠하리 (약 20~30분, 패스)"],["11:15","입장 · 12:00 시작 · 첫 필수 무대 13:10 스이세이"],["20:40","끝 → 선루트 지바 (약 30분 + 역 혼잡 20~30분)"]], spots: [], cost: "", note: "스이세이 13:10 GALAXY · Creepy Nuts 18:40 EARTH · NOMELON NOLEMON 20:00 COSMO (ヨルシカ 19:45와 겹침)" }
       ] },
     { d: "12/27", w: "일", h: "낮 미정", pass: 1, note: "A와 · 낮 미정", stay: "ホテルサンルート千葉 (2인실)",
       fixed: [["🎤","ロクデナシ · LINE CUBE SHIBUYA · 개장 16:00 / 시작 17:00","결제함 9,380엔"]],
@@ -2211,13 +2269,12 @@ table.legs td { font-size: 13px; }
     { d: "12/28", w: "월", h: "A 귀국 · 도호쿠 남쪽 (고민 중)", pass: 1, note: "A 귀국 (A 패스 마지막 날) · 이후 혼자 · 도호쿠 남쪽 고민 중", stay: "東横INN 千葉駅前 (혼자 · 6,056엔)",
       fixed: [],
       cands: [
-        { k: "A", tag: "", title: "다다미선 설경 열차", steps: [["07:00","지바 → 도쿄 → 고리야마 → 아이즈와카마쓰 (패스)"],["10:00","다다미선 (설국 협곡·다리)"],["18:00","지바로 (늦게)"]], spots: ["tadamiline"], cost: "패스 범위", note: "하루 몇 편 안 돼서 시간표가 핵심" },
-        { k: "B", tag: "", title: "야마데라 (눈 덮인 1,015계단)", steps: [["08:00","지바 → 도쿄 → 야마가타 신칸센 야마가타 (약 3시간, 추정 · 패스)"],["11:30","센잔선 야마데라 (약 20분, 패스)"],["12:00","야마데라 계단 · 오쿠노인"],["15:30","야마가타 → 도쿄 → 지바"]], spots: [], cost: "입산료 약 300엔 (추정)", note: "자오 수빙은 버스 별도 · 라이트업 시작일 불확실" }
+        { k: "A", tag: "", title: "다다미선 설경 열차", steps: [["07:00","지바 → 도쿄 → 고리야마 → 아이즈와카마쓰 (패스)"],["10:00","다다미선 (설국 협곡·다리)"],["18:00","지바로 (늦게)"]], spots: ["tadamiline"], cost: "패스 범위", note: "하루 몇 편 안 돼서 시간표가 핵심 · 관광 탭의 직통 시각과 맞춰 볼 것 (확인 필요)" }
       ] },
     { d: "12/29", w: "화", h: "", pass: 1, note: "CDJ · 혼자", stay: "東横INN 戸田公園 (이날부터 3박)",
       fixed: [["🎤","COUNTDOWN JAPAN Day3 · 마쿠하리 멧세 · 12:00~ · 꼭: Eve · tuki. · amazarashi · TAKU INOUE × 超かぐや姫!","결제함"]],
       cands: [
-        { k: "A", tag: "", title: "CDJ 하루 (숙소 옮기는 날)", steps: [["08:30","지바 에키마에 체크아웃 · 캐리어는 프런트에 맡김 (12/8 결정 · 도요코인은 체크아웃 당일 보관) · 밤에 찾으러 온다고 말해 두기"],["09:30","지바 → 가이힌마쿠하리 (약 20~30분) · 입장"],["20:40","종료 → 지바에서 캐리어 찾기 → 도다코엔 (약 1시간 20분, 추정) · 숙소 23시쯤"]], spots: [], cost: "", note: "클로크 안 삼 (12/8) · 지바 들러서 캐리어 찾고 도다코엔" }
+        { k: "A", tag: "", title: "CDJ 하루 (숙소 옮기는 날)", steps: [["08:30","지바 에키마에 체크아웃 · 캐리어는 프런트에 맡김 (12/8 결정 · 도요코인은 체크아웃 당일 보관) · 밤에 찾으러 온다고 말해 두기"],["09:30","지바 → 가이힌마쿠하리 (약 20~30분) · 입장"],["20:40","종료 → 지바에서 캐리어 찾기 → 도다코엔 (약 1시간 20분, 추정) · 숙소 23시쯤"]], spots: [], cost: "", note: "클로크 안 삼 (12/8) · 지바 들러서 캐리어 찾고 도다코엔 · 늦은 체크인 미리 알리기" }
       ] },
     { d: "12/30", w: "수", h: "니가타 당일치기", pass: 1, note: "혼자 · 니가타 당일치기", stay: "東横INN 戸田公園",
       fixed: [["🚄","니가타: 도다코엔 → 오미야 (사이쿄선 약 15분) → 조에쓰 신칸센 니가타 (약 1시간 40분) · 모두 추정 · 패스",""]],
@@ -2231,7 +2288,7 @@ table.legs td { font-size: 13px; }
         { k: "A", tag: "", title: "도다코엔 → 나리타공항 (스카이라이너 추천)", steps: [], spots: [], cost: "", note: "" }
       ] }
   ];
-  const TT = {"12/26|A":{"title":"센다이 → 도쿄 → 게이요선 → 가이힌마쿠하리 (CDJ 09:30 입장) / 밤 도다코엔 귀가","feasible":"가능","verdict":"09:30 전에 확실히 도착하려면 06:35 はやぶさ2号(→09:12 가이힌마쿠하리)가 정답이지만, 07:06 はやぶさ72号 + 도쿄 09:00 특급 わかしお3号로 09:24 도착도 가능(지정석 760엔 추가, 도쿄역 게이요선 환승 도보 10~15분 주의). 귀가는 20:44 게이요선 → 신키바 → 린카이선 직통(환승 1회, 22:12 도착)이 편함. 막차는 22:36 출발(00:08 도착).","steps":[["06:35","센다이 はやぶさ2号(센다이 시발, 지정석) → 08:07 도쿄"],["08:34","도쿄역 게이요선 승강장(도보 약 10~15분) → 각역정차 海浜幕張行 → 09:12 가이힌마쿠하리"],["09:15","마쿠하리멧세 CDJ 입장 (역에서 도보 약 5~10분)"],["20:44","가이힌마쿠하리 게이요선 東京行 → 21:11 신키바"],["21:20","신키바 린카이선 쾌속(川越行, 사이쿄선 직통) → 22:12 도다코엔"]],"legs":[{"from":"仙台","to":"東京","name":"はやぶさ2号","dep":"06:35","arr":"08:07","pass":"패스 밖","fare":"11,630엔(승차권 6,270+지정석 5,360, IC/통상기 기준)","prev":"06:07 やまびこ202号 → 08:14 (자유석 가능)","next":"06:41 やまびこ172号 → 08:48 / 07:06 はやぶさ72号 → 08:41 / 07:11 やまびこ122号 → 09:12","link":"https://transit.yahoo.co.jp/search/result?from=%E4%BB%99%E5%8F%B0&to=%E6%9D%B1%E4%BA%AC&y=2026&m=12&d=26&hh=06&m1=3&m2=0&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1","note":"12/26은 연말 번잡기라 지정석요금 +200엔 가능(추정). 센다이→海浜幕張 통산 승차권 6,930엔이라 합계 12,290엔"},{"from":"東京","to":"海浜幕張","name":"JR京葉線 各駅停車(海浜幕張行)","dep":"08:34","arr":"09:12","pass":"패스 밖","fare":"(통산 승차권에 포함, 단독이면 616엔)","prev":"08:21 京葉線(蘇我行) → 08:58","next":"08:41 京葉線(蘇我行) → 09:17 / 09:00 特急わかしお3号 → 09:24(+지정 760엔) / 09:03 快速 → 09:32","link":"https://transit.yahoo.co.jp/search/result?from=%E6%9D%B1%E4%BA%AC&to=%E6%B5%B7%E6%B5%9C%E5%B9%95%E5%BC%B5&y=2026&m=12&d=26&hh=08&m1=2&m2=0&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1","note":"도쿄역 신칸센 개찰 → 게이요선 승강장 환승 여유 27분(도보 10~15분). 07:06 はやぶさ72号를 타면 08:41 도착 → 09:00 わかしお3号 → 09:24 (여유 19분)"},{"from":"海浜幕張","to":"新木場","name":"JR京葉線(東京行)","dep":"20:44","arr":"21:11","pass":"패스 밖","fare":"440엔","prev":"(20:40 이전 편은 링크 참조)","next":"20:49 京葉線(海浜幕張 시발) → 東京 경유 22:12","link":"https://transit.yahoo.co.jp/search/result?from=%E6%B5%B7%E6%B5%9C%E5%B9%95%E5%BC%B5&to=%E6%88%B8%E7%94%B0%E5%85%AC%E5%9C%92&y=2026&m=12&d=26&hh=20&m1=4&m2=0&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1&via=%E6%96%B0%E6%9C%A8%E5%A0%B4","note":"CDJ 종료 직후 역이 매우 붐빔(입장 규제 가능) → 1~2편 늦게 잡을 것"},{"from":"新木場","to":"戸田公園","name":"りんかい線 快速(川越行・埼京線 직통)","dep":"21:20","arr":"22:12","pass":"패스 밖","fare":"838엔","prev":"(이전 편 링크 참조)","next":"다음 직통편 약 10~20분 뒤 (링크)","link":"https://transit.yahoo.co.jp/search/result?from=%E6%B5%B7%E6%B5%9C%E5%B9%95%E5%BC%B5&to=%E6%88%B8%E7%94%B0%E5%85%AC%E5%9C%92&y=2026&m=12&d=26&hh=20&m1=4&m2=0&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1&via=%E6%96%B0%E6%9C%A8%E5%A0%B4","note":"루트1 합계 1,278엔, 환승 1회, 앉아서 감. 대안 '도쿄·아카바네 경유'(京葉線→上野東京ライン→赤羽 埼京線) 902엔·환승 2회·22:08 도착이지만 도쿄역 게이요선 환승이 깊고 김"},{"from":"海浜幕張","to":"戸田公園","name":"[막차] 京葉線 → 新木場 23:14 りんかい線(川越行)","dep":"22:36","arr":"00:08","pass":"패스 밖","fare":"1,278엔","prev":"22:2x 이전 편","next":"22:48 京葉線 → 新木場 23:23 有楽町線 → 池袋 00:05 埼京線 → 00:20 (945엔, 최종)","link":"https://transit.yahoo.co.jp/search/result?from=%E6%B5%B7%E6%B5%9C%E5%B9%95%E5%BC%B5&to=%E6%88%B8%E7%94%B0%E5%85%AC%E5%9C%92&y=2026&m=12&d=26&hh=23&m1=0&m2=0&type=2&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1","note":"도쿄 경유 막차도 22:36 출발 → 00:08 (902엔). 여유 10~20분 원칙상 22:20 전 출발 권장"}],"costOutsidePass":"신칸센+재래선 12,290엔(번잡기면 +200 추정) + 귀가 1,278엔 = 약 13,570엔","checked":"2026-10-27 Yahoo!路線情報(2026/12/26 토 검색)"},"1/1|A":{"title":"도다코엔 → 나리타공항 (11:25 출발, 09:25 공항 도착 목표, 휴일 시각표)","feasible":"가능","verdict":"추천은 07:50 출발 → 닛포리 08:25 스카이라이너117号 → 09:09 나리타공항(2,820엔, 환승 2회). 한 편 늦은 08:10 출발 → 스카이라이너19号 09:25 도착도 가능. N'EX는 도쿄역 07:56 7号(→09:02)를 타려면 07:10 전후 출발이라 불리하고, 9号는 09:29 도착. 12/19에 N'EX 왕복권을 샀다면 N'EX 쪽이 유리.","steps":[["07:50","도다코엔 사이쿄선(新宿行) → 아카바네 환승 게이힌토호쿠선 → 08:16 닛포리"],["08:25","닛포리 게이세이 스카이라이너117号(전석 지정, 미리 예매) → 09:09 나리타공항(제1터미널)"],["09:15","에어부산 체크인 (11:25 출발)"]],"legs":[{"from":"戸田公園","to":"日暮里","name":"埼京線 → 赤羽 京浜東北線(大船行)","dep":"07:50","arr":"08:16","pass":"패스 밖","fare":"253엔","prev":"07:41 → 池袋 山手線 → 08:16","next":"08:10 → 08:36 (스카이라이너19号 연결)","link":"https://transit.yahoo.co.jp/search/result?from=%E6%88%B8%E7%94%B0%E5%85%AC%E5%9C%92&to=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%28%E9%89%84%E9%81%93%29&y=2027&m=01&d=01&hh=09&m1=2&m2=5&type=4&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1&via=%E6%97%A5%E6%9A%AE%E9%87%8C","note":"1/1 휴일 시각표. 닛포리 JR→게이세이 환승 개찰 바로 연결, 여유 9분"},{"from":"日暮里","to":"成田空港(鉄道)","name":"京成 スカイライナー117号","dep":"08:25","arr":"09:09","pass":"패스 밖","fare":"2,567엔(운임 1,267+지정 1,300)","prev":"08:05 スカイライナー15号 → 08:44","next":"08:45 スカイライナー19号 → 09:25 / 09:05 21号 → 09:44(늦음)","link":"https://transit.yahoo.co.jp/search/result?from=%E6%97%A5%E6%9A%AE%E9%87%8C&to=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%28%E9%89%84%E9%81%93%29&y=2027&m=01&d=01&hh=08&m1=0&m2=0&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1","note":"설날 아침 수요 많을 수 있어 사전 예매 권장"},{"from":"東京","to":"成田空港(鉄道)","name":"[대안] JR 特急 成田エクスプレス9号","dep":"08:30","arr":"09:29","pass":"패스 밖","fare":"3,138엔(東京 기준 운임 1,408+지정 1,730), 도다코엔부터 통산 약 3,400엔(추정)","prev":"07:56 N'EX7号 → 09:02 (도다코엔 07:10경 출발 필요)","next":"(N'EX 다음 편 약 30분 뒤, 링크)","link":"https://transit.yahoo.co.jp/search/result?from=%E6%9D%B1%E4%BA%AC&to=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%28%E9%89%84%E9%81%93%29&y=2027&m=01&d=01&hh=08&m1=3&m2=0&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1","note":"도다코엔 07:35 → 08:10 도쿄(아카바네 환승). 도쿄역 N'EX 승강장(지하 5층 소부선)까지 도보 10~15분. N'EX 왕복권 소지 시 추가요금 없음(확인 필요)"},{"from":"戸田公園","to":"成田空港(鉄道)","name":"[최저가] 埼京線 → 武蔵浦和 武蔵野線 → 東松戸 京成アクセス特急","dep":"07:19","arr":"08:59","pass":"패스 밖","fare":"1,668엔","prev":"07:15 → 日暮里 경유 アクセス特急 → 08:59(1,520엔)","next":"(링크)","link":"https://transit.yahoo.co.jp/search/result?from=%E6%88%B8%E7%94%B0%E5%85%AC%E5%9C%92&to=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%28%E9%89%84%E9%81%93%29&y=2027&m=01&d=01&hh=09&m1=2&m2=5&type=4&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=0&hb=1&lb=1&sr=1","note":"특급요금 없음, 환승 2회"}],"costOutsidePass":"스카이라이너 루트 2,820엔 (N'EX 약 3,400엔 추정 / 최저가 1,668엔)","checked":"2026-10-27 Yahoo!路線情報(2027/1/1 휴일 시각표로 검색)"}};
+  const TT = {"1/1|A":{"title":"도다코엔 → 나리타공항 (11:25 출발, 09:25 공항 도착 목표, 휴일 시각표)","feasible":"가능","verdict":"추천은 07:50 출발 → 닛포리 08:25 스카이라이너117号 → 09:09 나리타공항(2,820엔, 환승 2회). 한 편 늦은 08:10 출발 → 스카이라이너19号 09:25 도착도 가능. N'EX는 도쿄역 07:56 7号(→09:02)를 타려면 07:10 전후 출발이라 불리하고, 9号는 09:29 도착. 12/19에 N'EX 왕복권을 샀다면 N'EX 쪽이 유리.","steps":[["07:50","도다코엔 사이쿄선(新宿行) → 아카바네 환승 게이힌토호쿠선 → 08:16 닛포리"],["08:25","닛포리 게이세이 스카이라이너117号(전석 지정, 미리 예매) → 09:09 나리타공항(제1터미널)"],["09:15","에어부산 체크인 (11:25 출발)"]],"legs":[{"from":"戸田公園","to":"日暮里","name":"埼京線 → 赤羽 京浜東北線(大船行)","dep":"07:50","arr":"08:16","pass":"패스 밖","fare":"253엔","prev":"07:41 → 池袋 山手線 → 08:16","next":"08:10 → 08:36 (스카이라이너19号 연결)","link":"https://transit.yahoo.co.jp/search/result?from=%E6%88%B8%E7%94%B0%E5%85%AC%E5%9C%92&to=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%28%E9%89%84%E9%81%93%29&y=2027&m=01&d=01&hh=09&m1=2&m2=5&type=4&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1&via=%E6%97%A5%E6%9A%AE%E9%87%8C","note":"1/1 휴일 시각표. 닛포리 JR→게이세이 환승 개찰 바로 연결, 여유 9분"},{"from":"日暮里","to":"成田空港(鉄道)","name":"京成 スカイライナー117号","dep":"08:25","arr":"09:09","pass":"패스 밖","fare":"2,567엔(운임 1,267+지정 1,300)","prev":"08:05 スカイライナー15号 → 08:44","next":"08:45 スカイライナー19号 → 09:25 / 09:05 21号 → 09:44(늦음)","link":"https://transit.yahoo.co.jp/search/result?from=%E6%97%A5%E6%9A%AE%E9%87%8C&to=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%28%E9%89%84%E9%81%93%29&y=2027&m=01&d=01&hh=08&m1=0&m2=0&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1","note":"설날 아침 수요 많을 수 있어 사전 예매 권장"},{"from":"東京","to":"成田空港(鉄道)","name":"[대안] JR 特急 成田エクスプレス9号","dep":"08:30","arr":"09:29","pass":"패스 밖","fare":"3,138엔(東京 기준 운임 1,408+지정 1,730), 도다코엔부터 통산 약 3,400엔(추정)","prev":"07:56 N'EX7号 → 09:02 (도다코엔 07:10경 출발 필요)","next":"(N'EX 다음 편 약 30분 뒤, 링크)","link":"https://transit.yahoo.co.jp/search/result?from=%E6%9D%B1%E4%BA%AC&to=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%28%E9%89%84%E9%81%93%29&y=2027&m=01&d=01&hh=08&m1=3&m2=0&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1","note":"도다코엔 07:35 → 08:10 도쿄(아카바네 환승). 도쿄역 N'EX 승강장(지하 5층 소부선)까지 도보 10~15분. N'EX 왕복권 소지 시 추가요금 없음(확인 필요)"},{"from":"戸田公園","to":"成田空港(鉄道)","name":"[최저가] 埼京線 → 武蔵浦和 武蔵野線 → 東松戸 京成アクセス特急","dep":"07:19","arr":"08:59","pass":"패스 밖","fare":"1,668엔","prev":"07:15 → 日暮里 경유 アクセス特急 → 08:59(1,520엔)","next":"(링크)","link":"https://transit.yahoo.co.jp/search/result?from=%E6%88%B8%E7%94%B0%E5%85%AC%E5%9C%92&to=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%28%E9%89%84%E9%81%93%29&y=2027&m=01&d=01&hh=09&m1=2&m2=5&type=4&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=0&hb=1&lb=1&sr=1","note":"특급요금 없음, 환승 2회"}],"costOutsidePass":"스카이라이너 루트 2,820엔 (N'EX 약 3,400엔 추정 / 최저가 1,668엔)","checked":"2026-10-27 Yahoo!路線情報(2027/1/1 휴일 시각표로 검색)"}};
   // ===== 관광 렌더링 =====
   const SPOT = Object.fromEntries(SPOTS.map(s => [s.id, s]));
   const REGION = { yoko: '요코하마 (12/19~20)', south: '남부 도호쿠 · 미야기·야마가타·후쿠시마', north: '북부 도호쿠 · 이와테·아키타·아오모리', west: '니가타·나가노·북간토', kanto: '도쿄·간토 근교 (12/26~31)' };
@@ -2314,7 +2371,7 @@ table.legs td { font-size: 13px; }
   function dayHTML(x, i) {
     return `<article class="day2${x.pass ? ' passday' : ''}" data-i="${i}">
       <header><h3>${x.d} (${x.w})</h3><span class="note">${esc(x.note)}${x.pass ? ' · <span class="chip pass">패스</span>' : ''}</span></header>
-      ${x.fixed.length ? `<div class="fixed">${x.fixed.map(([ic, tx, st]) => `<div class="fx"><span class="ic">${ic}</span><span>${esc(tx)}</span>${st ? `<span class="chip ${/결제|예약함/.test(st) ? 'ok' : /예약 전/.test(st) ? 'warn' : ''}">${esc(st)}</span>` : ''}</div>`).join('')}</div>` : '<div class="fixed empty note">고정 일정 없음</div>'}
+      ${x.fixed.length ? `<div class="fixed">${x.fixed.map(([ic, tx, st]) => `<div class="fx"><span class="ic">${ic}</span><span>${esc(tx)}</span>${st ? `<span class="chip ${/아직|안 삼|확인 필요|예약 전|미정/.test(st) ? 'warn' : /결제|예약함|발권/.test(st) ? 'ok' : ''}">${esc(st)}</span>` : ''}</div>`).join('')}</div>` : '<div class="fixed empty note">고정 일정 없음</div>'}
       ${x.cands.length ? `<div class="cands-h">후보 ${x.cands.length}개</div><div class="cands">${x.cands.map(c => candHTML(c, x.d)).join('')}</div>` : ''}
       <div class="stay">숙소: ${esc(x.stay)}</div>
     </article>`;
@@ -2351,11 +2408,16 @@ table.legs td { font-size: 13px; }
     box.addEventListener('click', e => {
       const a = e.target.closest('a.mini-spot'); if (!a) return;
       e.preventDefault(); e.stopPropagation();
-      spotState.region = 'all'; spotState.passOnly = spotState.goodOnly = spotState.hideVisited = false; renderSpots();
+      spotState.region = 'all'; spotState.passOnly = spotState.goodOnly = spotState.hideVisited = spotState.pickedOnly = false; renderSpots();
       show('spots');
       const el = document.getElementById('spot-' + a.dataset.spot); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); }
     }, true);
     view(-1);
+    const now = new Date(), md = (now.getMonth() + 1) + '/' + now.getDate();
+    document.querySelectorAll('#home .mini .row, #plan-overview .mini .row').forEach((r, i) => { const x = DAYS[r.dataset.i != null ? +r.dataset.i : i]; if (x && x.d === md) r.classList.add('today'); });
+    const start = new Date(2026, 11, 19), end = new Date(2027, 0, 1), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const left = Math.round((start - t0) / 864e5);
+    document.getElementById('dday').textContent = left > 0 ? `출발 D-${left}` : t0 <= end ? `${1 - left}일째` : '여행 끝';
   })();
   // ===== 고른 곳 (한눈에) =====
   function pickedList() {
