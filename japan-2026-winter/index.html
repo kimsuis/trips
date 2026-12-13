@@ -291,6 +291,13 @@ td { border-bottom-color: var(--surface-2); }
   table.who-stay td, table.who-stay th { padding:8px 4px; overflow-wrap:anywhere; }
   table.who-stay td.num, table.who-stay th:first-child { width:57px; white-space:normal; }
 }
+.map-name { color:inherit; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:4px; overflow-wrap:anywhere; }
+.map-name:hover, .map-name:focus-visible { color:var(--accent); text-decoration-color:currentColor; }
+.mini .s { max-width:265px; white-space:normal; overflow-wrap:anywhere; }
+.spot .top h3 { overflow-wrap:anywhere; line-height:1.55; }
+.spot .jp { margin:3px 0; font-size:13px; }
+.places { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:14px; }
+.cand .places { margin:10px 0; }
 </style>
 </head>
 <body>
@@ -366,7 +373,7 @@ td { border-bottom-color: var(--surface-2); }
   <div class="scroll"><table>
     <tbody>
       <tr><td class="num"><a href="#flight">항공</a></td><td>suis 에어부산 김해 ↔ 나리타 12/19 → 1/1 <span class="chip ok">발권 완료</span> · B 에어부산 12/19 → 12/22 <span class="chip ok">발권 완료</span> · A 청주 ↔ 나리타 왕복 <span class="chip ok">예약함</span><div class="note">suis·B 시각은 조사 때 기준 08:20 → 10:25 · 귀국 11:25 → 13:55 (확인 필요) · A: 12/19 청주 09:45 → 나리타 11:55</div></td></tr>
-      <tr><td class="num"><a href="#stay">숙소</a></td><td>12/19 사쿠라기초 캡슐 · 12/20 신요코하마 · 12/21~26 센다이·우쓰노미야 <b>둘 다 5박 예약된 상태</b> <span class="chip warn">아직 안 나눔</span> (12/21 12:00까지 · ① 12/23부터 센다이 · ② 12/24부터 센다이) · 12/26~27 선루트 지바 · 12/28 지바 에키마에 · 12/29~31 도다코엔</td></tr>
+      <tr><td class="num"><a href="#stay">숙소</a></td><td>12/19 리조트 캡슐 사쿠라기초 · 12/20 신 요코하마 고쿠사이 호텔 · 12/21~26 토요코인 우쓰노미야 에키마에1·토요코인 센다이 니시구치 히로세 도오리 <b>둘 다 5박 예약된 상태</b> <span class="chip warn">아직 안 나눔</span> (12/21 12:00까지 · ① 12/23부터 센다이 · ② 12/24부터 센다이) · 12/26~27 호텔 선루트 지바 · 12/28 토요코 인 지바에키마에 · 12/29~31 토요코인 사이타마 토다코엔 에키 니시구치</td></tr>
       <tr><td class="num"><a href="#gigs">공연</a></td><td>12/20 tuki.×스이세이 · 12/26 CDJ Day1 · 12/27 ロクデナシ · 12/29 CDJ Day3 <span class="chip ok">결제함</span></td></tr>
       <tr><td class="num"><a href="#settle">정산</a></td><td>suis 몫 <b id="home-settle"></b> <span class="note">(예정 포함, 식비 제외)</span></td></tr>
     </tbody>
@@ -401,17 +408,17 @@ td { border-bottom-color: var(--surface-2); }
     <div class="item" data-key="stay-split" data-due="2026-12-21"><div class="when">12/21 (월) 12:00<small>놓치면 1박 약 9,000~11,000엔 손해 (추정)</small></div><div><b>우쓰노미야·센다이 숙소 나누기</b> · 지금은 둘 다 12/21~26 5박<div class="note">① 우쓰노미야 2박(21~23) + 센다이 3박(23~26) → 12/23 짐 들고 센다이 북쪽 다녀와 센다이 · 약 51,200엔<br>② 우쓰노미야 3박(21~24) + 센다이 2박(24~26) → 12/23 센다이 북쪽을 우쓰노미야에서 왕복 (길어짐) · 약 49,700엔<br>도요코인 사이트 「예약 변경/확인」에서 날짜만 바꾸기 (취소 후 다시 예약 금지 · 바꾸기 전에 금액 확인)</div></div></div>
     <div class="item" data-key="sakurai"><div class="when">갈 날 정하면<small>12/19 (토) · 12/20 (일)</small></div><div><b>Sakurai Japanese Tea Experience 예약</b> (A가 가고 싶은 곳) · 차 코스 5,950엔~ / 차+화과자 2,500엔~<div class="note">카운터 8석 · TableCheck · 1팀 최대 4명 · 90분 · 주말 11:00~20:00 (L.O. 19:00) · 예약 18시간 전부터 취소하면 1인 2,500엔 · <a href="https://sakurai-tea.jp/en/access" target="_blank" rel="noopener">공식</a></div></div></div>
     <div class="item" data-key="course"><div class="when">출발 전<small>일정 탭 후보 보고</small></div><div><b>남은 날 코스 정하기</b><div class="note">12/22 낮 (tayori 전) · 12/23·25 센다이 북쪽 · 12/27 낮 (ロクデナシ 전) · 12/28 도호쿠 남쪽 · 12/30 니가타 · 12/31 나가노</div></div></div>
-    <div class="item" data-key="cancel1217" data-due="2026-12-17"><div class="when">12/17 (목)<small>일정 그대로면 할 일 없음</small></div><div><b>12/19~20 숙소 무료 취소 마감</b> (바꿀 때만)<div class="note">사쿠라기초 캡슐 12/17 12:00 (현지) · 신요코하마 고쿠사이 12/17 23:59 (취소하면 KB 쿠폰은 사라짐)</div></div></div>
-    <div class="item" data-key="sunroute-pay" data-due="2026-12-23"><div class="when">12/23 (수)<small>아고다 자동 결제</small></div><div><b>선루트 지바 약 31만 원 결제</b> · 12/26~28 2인실 · 카드 잔액·한도 확인</div></div>
+    <div class="item" data-key="cancel1217" data-due="2026-12-17"><div class="when">12/17 (목)<small>일정 그대로면 할 일 없음</small></div><div><b>12/19~20 숙소 무료 취소 마감</b> (바꿀 때만)<div class="note">리조트 캡슐 사쿠라기초 12/17 12:00 (현지) · 신 요코하마 고쿠사이 호텔 12/17 23:59 (취소하면 KB 쿠폰은 사라짐)</div></div></div>
+    <div class="item" data-key="sunroute-pay" data-due="2026-12-23"><div class="when">12/23 (수)<small>아고다 자동 결제</small></div><div><b>호텔 선루트 지바 약 31만 원 결제</b> · 12/26~28 2인실 · 카드 잔액·한도 확인</div></div>
     <div class="item" data-key="flight-info"><div class="when">e티켓 보고</div><div><b>항공 시각 확인</b> · suis·B 에어부산 출발·도착 시각 (조사 때 08:20 → 10:25 / 귀국 11:25 → 13:55) · A 귀국 날짜</div></div>
     <div class="item" data-key="prep"><div class="when">12/18까지<small>출발 준비</small></div><div><b>출발 준비물</b><div class="note">Visit Japan Web 등록 · eSIM 또는 로밍 · 여행자보험 · 엔화 현금 (시골 버스·온천은 현금만인 곳 많음) · 입국 심사 때 상륙허가 스티커 받기 (패스 기계 수령용) · CDJ 입장용 여권</div></div></div>
     <!-- 여행 중 -->
     <div class="item" data-group="trip" data-key="t-pass"><div class="when">12/19 (토)<small>나리타</small></div><div><b>JR EAST PASS 받기</b> · 나리타공항역 지정석 발매기 · 여권 + 예약 QR · A는 이날부터 사용 (N'EX도 패스)</div></div>
-    <div class="item" data-group="trip" data-key="t-roastery"><div class="when">12/19·20 아침 7:00<small>갈 날만</small></div><div><b>스타벅스 리저브 로스터리 정리권</b> · 토·일은 당일 7:00부터 시간대 정리권 (Airウェイト, 이메일) · 미리 예약은 안 됨 · 8:00~22:00</div></div>
-    <div class="item" data-group="trip" data-key="t-21"><div class="when">12/21 (월)</div><div><b>우쓰노미야 가는 표</b> · suis는 패스 전이라 따로 (약 5,500엔, 추정) · A는 패스 · B는 패스 없이 왕복, 밤에 신요코하마 숙소로</div></div>
+    <div class="item" data-group="trip" data-key="t-roastery"><div class="when">12/19·20 아침 7:00<small>갈 날만</small></div><div><b>스타벅스 리저브 로스터리 도쿄 정리권</b> · 토·일은 당일 7:00부터 시간대 정리권 (Airウェイト, 이메일) · 미리 예약은 안 됨 · 8:00~22:00</div></div>
+    <div class="item" data-group="trip" data-key="t-21"><div class="when">12/21 (월)</div><div><b>우쓰노미야 가는 표</b> · suis는 패스 전이라 따로 (약 5,500엔, 추정) · A는 패스 · B는 패스 없이 왕복, 밤에 R&B호텔 신요코하마에키마에로</div></div>
     <div class="item" data-group="trip" data-key="t-22"><div class="when">12/22 (화) 아침</div><div><b>B 귀국</b> · 나리타 11:25 에어부산 (시각 확인 필요) · 신요코하마에서 일찍 출발</div></div>
-    <div class="item" data-group="trip" data-key="t-26"><div class="when">12/26 (토)</div><div><b>센다이 아침 출발 → 에버홈 지바(구 선루트)에 캐리어 → CDJ</b> · 스이세이 13:10</div></div>
-    <div class="item" data-group="trip" data-key="t-29"><div class="when">12/29 (화)</div><div><b>지바 에키마에 짐 보관 가능 여부 확인</b> · 밤 10시 수령 불가 시 지바역 로커 → CDJ → 지바에서 찾아 도다코엔 (23시쯤) · 도다코엔 도요코인에 늦게 도착한다고 미리 알리기</div></div>
+    <div class="item" data-group="trip" data-key="t-26"><div class="when">12/26 (토)</div><div><b>센다이 아침 출발 → 호텔 선루트 지바에 캐리어 → CDJ</b> · 스이세이 13:10</div></div>
+    <div class="item" data-group="trip" data-key="t-29"><div class="when">12/29 (화)</div><div><b>토요코 인 지바에키마에 짐 보관 가능 여부 확인</b> · 밤 10시 수령 불가 시 지바역 로커 → CDJ → 지바에서 찾아 도다코엔 (23시쯤) · 토요코인 사이타마 토다코엔 에키 니시구치에 늦게 도착한다고 미리 알리기</div></div>
     <div class="item" data-group="trip" data-key="t-11"><div class="when">1/1 (금)</div><div><b>귀국</b> · 도다코엔 07:50 → 닛포리 스카이라이너 08:25 → 09:09 나리타 · 11:25 출발 · 닛포리 환승 9분이라 짐 있으면 한 편 일찍</div></div>
     <!-- 코스 정하면 (선택) -->
     <div class="item" data-group="opt" data-key="cdj-goods"><div class="when">12/14 (월) 16:00<small>카드·PayPay는 12/15 16:00</small></div><div><b>CDJ 굿즈 미리 주문 (살 거면)</b> · Jフェス 앱 · 당일 현장 수령 · 취소 불가<div class="note">공식 리세일도 12/14 16:00 마감 (다른 날 표가 필요할 때만)</div></div></div>
@@ -422,7 +429,7 @@ td { border-bottom-color: var(--surface-2); }
     <div class="item" data-done="1" data-key="plan-1210"><div class="when">12/10 결정</div><div>일정 뼈대 (12/23 니가타 · 12/24 아오모리) · 패스 A 12/19~28 · suis 12/22~31</div></div>
     <div class="item" data-done="1" data-key="nrm-buy"><div class="when">12/9 결정</div><div>12/25 なるみや → <b>안 감</b></div></div>
     <div class="item" data-done="1" data-key="c6"><div class="when">12/9 결정</div><div>12/27 시부야 스카이 → <b>안 갈 듯</b> (가게 되면 다시 넣기)</div></div>
-    <div class="item" data-done="1" data-key="chiba-price"><div class="when">12/9</div><div>도요코인 지바 에키마에 12/28 1박 6,056엔 → 정산에 넣음</div></div>
+    <div class="item" data-done="1" data-key="chiba-price"><div class="when">12/9</div><div>토요코 인 지바에키마에 12/28 1박 6,056엔 → 정산에 넣음</div></div>
     <div class="item" data-done="1" data-key="a-flight"><div class="when">12/9</div><div>A 항공 예약 확인 · 청주 ↔ 나리타 (12/19 09:45 → 11:55)</div></div>
     <div class="item" data-done="1" data-key="riria-ticket"><div class="when">12/8 결정</div><div>12/19 りりあ。 → <b>안 노림</b> (판매도 없음)</div></div>
     <div class="item" data-done="1" data-key="4"><div class="when">12/8 결정</div><div>12/26 山田庵巳 원맨 → <b>안 감 · 12/26은 CDJ만</b></div></div>
@@ -431,9 +438,9 @@ td { border-bottom-color: var(--surface-2); }
     <div class="item" data-done="1" data-key="mga-fc"><div class="when">11/25</div><div>Mrs. GREEN APPLE FC 선행 → 낙첨</div></div>
     <div class="item" data-done="1" data-key="kbtrip"><div class="when">11/5 결제</div><div>suis 항공 왕복 US$325.4 (트립닷컴 KBMCF15)</div></div>
     <div class="item" data-done="1" data-key="f2fly"><div class="when">11/5 결제</div><div>B 항공 12/19→12/22 US$329.8</div></div>
-    <div class="item" data-done="1" data-key="f2stay"><div class="when">11/7</div><div>B 12/20~22 R&amp;B 신요코하마 · suis 12/19 사쿠라기초 캡슐</div></div>
+    <div class="item" data-done="1" data-key="f2stay"><div class="when">11/7</div><div>B 12/20~22 R&B호텔 신요코하마에키마에 · suis 12/19 리조트 캡슐 사쿠라기초</div></div>
     <div class="item" data-done="1" data-key="d1026a"><div class="when">10/26 결제</div><div>CDJ 12/26·12/29 · tuki.×星街すいせい · ロクデナシ</div></div>
-    <div class="item" data-done="1" data-key="d1026b"><div class="when">10/26 결제</div><div>新横浜国際ホテル 2박 (US$217, KB 쿠폰)</div></div>
+    <div class="item" data-done="1" data-key="d1026b"><div class="when">10/26 결제</div><div>신 요코하마 고쿠사이 호텔 2박 (US$217, KB 쿠폰)</div></div>
   </div>
 </section>
 
@@ -473,11 +480,11 @@ td { border-bottom-color: var(--surface-2); }
 <!-- ===== 숙소 ===== -->
 <section class="panel" id="stay" role="tabpanel">
   <h2>숙소 예약 8곳</h2>
-  <div class="callout"><b>12/21 낮 12시까지 · 중복 예약 날짜 변경</b><br>우쓰노미야와 센다이 모두 5박씩 예약 중. 12/23 또는 12/24에 숙소를 옮기도록 양쪽 날짜 변경 전 금액 확인.<br><b>12/23</b> 에버홈 지바(구 선루트) 약 31만 원 자동 결제 예정</div>
+  <div class="callout"><b>12/21 낮 12시까지 · 중복 예약 날짜 변경</b><br>우쓰노미야와 센다이 모두 5박씩 예약 중. 12/23 또는 12/24에 숙소를 옮기도록 양쪽 날짜 변경 전 금액 확인.<br><b>12/23</b> 호텔 선루트 지바 약 31만 원 자동 결제 예정</div>
   <div class="bookings">
     <article class="card booking">
       <div class="top"><span>12/19~21 · <span class="note">2박 · 트윈</span></span><span class="chip ok">결제함</span></div>
-      <h3>신요코하마 국제호텔</h3>
+      <h3><a class="map-name" href="https://www.google.com/maps/search/?api=1&amp;hl=ko&amp;query=%E6%96%B0%E6%A8%AA%E6%B5%9C%E5%9B%BD%E9%9A%9B%E3%83%9B%E3%83%86%E3%83%AB" target="_blank" rel="noopener">신 요코하마 고쿠사이 호텔 ↗</a></h3>
       <div class="leg"><span>19일 A·B / 20일 suis·A</span><span class="price">약 292,500원</span></div>
       <div>무료 취소 · 확인 메일 참고<div class="note">취소하면 쿠폰은 사용 처리</div></div>
       <p class="bag caution"><b>짐 보관</b> · 체크인 전·체크아웃 후 모두 불가. <a href="https://www.cubicplaza.com/facilities/coin-locker/">신요코하마역 로커</a> 이용</p>
@@ -485,15 +492,15 @@ td { border-bottom-color: var(--surface-2); }
     </article>
     <article class="card booking">
       <div class="top"><span>12/19~20 · <span class="note">1박</span></span><span class="chip ok">결제함</span></div>
-      <h3>리조트 캡슐 사쿠라기초</h3>
+      <h3><a class="map-name" href="https://www.google.com/maps/search/?api=1&amp;hl=ko&amp;query=%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E3%82%AB%E3%83%97%E3%82%BB%E3%83%AB%E6%A1%9C%E6%9C%A8%E7%94%BA" target="_blank" rel="noopener">리조트 캡슐 사쿠라기초 ↗</a></h3>
       <div class="leg"><span>suis</span><span class="price">76,977원</span></div>
       <div>무료 취소 · 12/17 12:00 (현지)</div>
       <p class="bag"><b>짐 보관</b> · 체크인 전·체크아웃 후 가능. 당일 수령</p>
-      <details><summary>예약·결제 상세</summary>リゾートカプセル桜木町 (리조트 캡슐 사쿠라기초)<div class="note">suis · 트립닷컴 예약번호 1400830490818348 · JR 사쿠라기초역 3분</div><div class="note">suis · 특별 할인 -1,671원</div></details>
+      <details><summary>예약·결제 상세</summary>リゾートカプセル桜木町<div class="note">suis · 트립닷컴 예약번호 1400830490818348 · JR 사쿠라기초역 3분</div><div class="note">suis · 특별 할인 -1,671원</div></details>
     </article>
     <article class="card booking">
       <div class="top"><span>12/20~22 · <span class="note">2박</span></span><span class="chip ok">예약함</span></div>
-      <h3>R&B 신요코하마역 앞</h3>
+      <h3><a class="map-name" href="https://www.google.com/maps/search/?api=1&amp;hl=ko&amp;query=%E3%83%AF%E3%82%B7%E3%83%B3%E3%83%88%E3%83%B3R%26B%E3%83%9B%E3%83%86%E3%83%AB%E6%96%B0%E6%A8%AA%E6%B5%9C%E9%A7%85%E5%89%8D" target="_blank" rel="noopener">R&amp;B호텔 신요코하마에키마에 ↗</a></h3>
       <div class="leg"><span>B</span><span class="price">128,000원</span></div>
       <div>무료 취소 · 확인 메일 참고</div>
       <p class="bag"><b>짐 보관</b> · 체크인 전·체크아웃 후 가능. 당일 수령</p>
@@ -501,7 +508,7 @@ td { border-bottom-color: var(--surface-2); }
     </article>
     <article class="card booking">
       <div class="top"><span>12/21~26 · <span class="note">5박 · 트윈</span></span><span class="chip ok">예약함 5박</span></div>
-      <h3>도요코인 우쓰노미야역 앞 1</h3>
+      <h3><a class="map-name" href="https://www.google.com/maps/search/?api=1&amp;hl=ko&amp;query=%E6%9D%B1%E6%A8%AAINN%E5%AE%87%E9%83%BD%E5%AE%AE%E9%A7%85%E5%89%8D1" target="_blank" rel="noopener">토요코인 우쓰노미야 에키마에1 ↗</a></h3>
       <div class="leg"><span>suis·A</span><span class="price">약 399,200원</span></div>
       <div>무료 취소 · 체크인 당일 12:00<div class="note">12/21 12:00까지 날짜 바꾸기 (취소 후 재예약 금지)</div></div>
       <p class="bag"><b>짐 보관</b> · 체크인 당일 아침부터 공간이 있으면 가능 · 체크아웃 후 지점 확인 필요</p>
@@ -509,7 +516,7 @@ td { border-bottom-color: var(--surface-2); }
     </article>
     <article class="card booking">
       <div class="top"><span>12/21~26 · <span class="note">5박 · 트윈</span></span><span class="chip ok">예약함 5박</span></div>
-      <h3>도요코인 센다이 니시구치 히로세도리</h3>
+      <h3><a class="map-name" href="https://www.google.com/maps/search/?api=1&amp;hl=ko&amp;query=%E6%9D%B1%E6%A8%AAINN%E4%BB%99%E5%8F%B0%E8%A5%BF%E5%8F%A3%E5%BA%83%E7%80%AC%E9%80%9A" target="_blank" rel="noopener">토요코인 센다이 니시구치 히로세 도오리 ↗</a></h3>
       <div class="leg"><span>suis·A</span><span class="price">약 462,000원</span></div>
       <div>무료 취소 · 체크인 당일 12:00<div class="note">2박째부터 그날 10:00</div></div>
       <p class="bag"><b>짐 보관</b> · 체크인 당일 아침부터 공간이 있으면 가능 · 체크아웃 후 지점 확인 필요</p>
@@ -517,23 +524,23 @@ td { border-bottom-color: var(--surface-2); }
     </article>
     <article class="card booking">
       <div class="top"><span>12/26~28 · <span class="note">2박</span></span><span class="chip ok">예약함</span></div>
-      <h3>호텔 에버홈 지바 (구 선루트)</h3>
+      <h3><a class="map-name" href="https://www.google.com/maps/search/?api=1&amp;hl=ko&amp;query=Hotel%20Everhome%20Chiba" target="_blank" rel="noopener">호텔 선루트 지바 ↗</a></h3><div class="note">현재 이름 · 호텔 에버홈 지바 (12/1 변경)</div>
       <div class="leg"><span>suis·A</span><span class="price">약 310,000원</span></div>
       <div>무료 취소 · 아고다 예약 페이지 참고</div>
       <p class="bag"><b>짐 보관</b> · 체크인 전·체크아웃 후 가능. 12/26 CDJ 전에 프런트에 맡기기</p>
-      <details><summary>예약·결제 상세</summary>ホテルエバーホーム千葉 · 구 ホテルサンルート千葉 (호텔 선루트 지바) 이코노미 더블 금연 15㎡<div class="note">suis·A · 신치바 · 마쿠하리 메세 가까움 · 아고다 예약번호 1794882386 (참조 6874543856)</div><div class="note">12/23 자동 결제 · 반씩</div></details>
+      <details><summary>예약·결제 상세</summary>호텔 에버홈 지바 · ホテルエバーホーム千葉 (구 ホテルサンルート千葉) 이코노미 더블 금연 15㎡<div class="note">suis·A · 신치바 · 마쿠하리 메세 가까움 · 아고다 예약번호 1794882386 (참조 6874543856)</div><div class="note">12/23 자동 결제 · 반씩</div></details>
     </article>
     <article class="card booking">
       <div class="top"><span>12/28~29 · <span class="note">1박</span></span><span class="chip ok">예약함</span></div>
-      <h3>도요코인 지바역 앞</h3>
+      <h3><a class="map-name" href="https://www.google.com/maps/search/?api=1&amp;hl=ko&amp;query=%E6%9D%B1%E6%A8%AAINN%E5%8D%83%E8%91%89%E9%A7%85%E5%89%8D%20%E5%AF%8C%E5%A3%AB%E8%A6%8B1-14-6" target="_blank" rel="noopener">토요코 인 지바에키마에 ↗</a></h3>
       <div class="leg"><span>suis</span><span class="price">약 51,700원</span></div>
       <div>무료 취소 · 체크인 당일 12:00</div>
       <p class="bag caution"><b>짐 보관</b> · 당일 아침부터 공간이 있으면 가능. 12/29 밤 10시 수령은 <a href="tel:+81432271045">지점 확인 필요</a> · <a href="https://multiecube.com/station/216">지바역 로커</a></p>
-      <details><summary>예약·결제 상세</summary>東横INN 千葉駅前 (도요코인 지바 에키마에)<div class="note">suis</div><div class="note">6,056엔 · suis</div></details>
+      <details><summary>예약·결제 상세</summary>東横INN 千葉駅前<div class="note">suis</div><div class="note">6,056엔 · suis</div></details>
     </article>
     <article class="card booking">
       <div class="top"><span>12/29~1/1 · <span class="note">3박 · 싱글</span></span><span class="chip ok">예약함</span></div>
-      <h3>도요코인 도다코엔역 서쪽</h3>
+      <h3><a class="map-name" href="https://www.google.com/maps/search/?api=1&amp;hl=ko&amp;query=%E6%9D%B1%E6%A8%AAINN%E5%9F%BC%E7%8E%89%E6%88%B8%E7%94%B0%E5%85%AC%E5%9C%92%E9%A7%85%E8%A5%BF%E5%8F%A3" target="_blank" rel="noopener">토요코인 사이타마 토다코엔 에키 니시구치 ↗</a></h3>
       <div class="leg"><span>suis</span><span class="price">약 213,300원</span></div>
       <div>무료 취소 · 체크인 당일 12:00</div>
       <p class="bag"><b>짐 보관</b> · 체크인 당일 아침부터 공간이 있으면 가능 · 체크아웃 후 지점 확인 필요</p>
@@ -545,14 +552,14 @@ td { border-bottom-color: var(--surface-2); }
   <div class="scroll"><table class="who-stay">
     <thead><tr><th>밤</th><th>suis</th><th>A</th><th>B</th></tr></thead>
     <tbody>
-      <tr><td class="num">12/19 <small>토</small></td><td>리조트 캡슐 사쿠라기초<div class="note">76,977원</div></td><td>고쿠사이 트윈<div class="note">약 73,100원</div></td><td>고쿠사이 트윈<div class="note">약 73,100원</div></td></tr>
-      <tr><td class="num">12/20 <small>일</small></td><td>고쿠사이 트윈<div class="note">약 73,100원</div></td><td>고쿠사이 트윈<div class="note">약 73,100원</div></td><td>R&amp;B 신요코하마<div class="note">64,000원</div></td></tr>
-      <tr><td class="num">12/21~22<br><small>2박</small></td><td>도요코인 우쓰노미야 <span class="chip warn">예정</span><div class="note">약 79,800원 (추정) · 예약은 아직 5박 그대로</div></td><td>도요코인 우쓰노미야 <span class="chip warn">예정</span><div class="note">약 79,800원 (추정)</div></td><td>R&amp;B 신요코하마<div class="note">64,000원</div></td></tr>
-      <tr><td class="num">12/23~25<br><small>3박</small></td><td>도요코인 센다이 <span class="chip warn">예정</span><div class="note">약 138,600원 (추정) · 예약은 아직 5박 그대로</div></td><td>도요코인 센다이 <span class="chip warn">예정</span><div class="note">약 138,600원 (추정)</div></td><td class="note">12/22 귀국</td></tr>
-      <tr><td class="num">12/26~27</td><td>에버홈 지바 (2인실)<div class="note">약 155,000원</div></td><td>에버홈 지바 (2인실)<div class="note">약 155,000원</div></td><td class="note">—</td></tr>
-      <tr><td class="num">12/28</td><td>도요코인 지바 에키마에<div class="note">약 51,700원 (6,056엔)</div></td><td class="note">귀국 예정</td><td class="note">—</td></tr>
-      <tr><td class="num">12/29~30<br><small>2박</small></td><td>도요코인 도다코엔<div class="note">약 132,200원</div></td><td class="note">—</td><td class="note">—</td></tr>
-      <tr><td class="num">12/31 <small>목</small></td><td>도요코인 도다코엔<div class="note">약 81,100원</div></td><td class="note">—</td><td class="note">—</td></tr>
+      <tr><td class="num">12/19 <small>토</small></td><td>리조트 캡슐 사쿠라기초<div class="note">76,977원</div></td><td>신 요코하마 고쿠사이 호텔 트윈<div class="note">약 73,100원</div></td><td>신 요코하마 고쿠사이 호텔 트윈<div class="note">약 73,100원</div></td></tr>
+      <tr><td class="num">12/20 <small>일</small></td><td>신 요코하마 고쿠사이 호텔 트윈<div class="note">약 73,100원</div></td><td>신 요코하마 고쿠사이 호텔 트윈<div class="note">약 73,100원</div></td><td>R&B호텔 신요코하마에키마에<div class="note">64,000원</div></td></tr>
+      <tr><td class="num">12/21~22<br><small>2박</small></td><td>토요코인 우쓰노미야 에키마에1 <span class="chip warn">예정</span><div class="note">약 79,800원 (추정) · 예약은 아직 5박 그대로</div></td><td>토요코인 우쓰노미야 에키마에1 <span class="chip warn">예정</span><div class="note">약 79,800원 (추정)</div></td><td>R&B호텔 신요코하마에키마에<div class="note">64,000원</div></td></tr>
+      <tr><td class="num">12/23~25<br><small>3박</small></td><td>토요코인 센다이 니시구치 히로세 도오리 <span class="chip warn">예정</span><div class="note">약 138,600원 (추정) · 예약은 아직 5박 그대로</div></td><td>토요코인 센다이 니시구치 히로세 도오리 <span class="chip warn">예정</span><div class="note">약 138,600원 (추정)</div></td><td class="note">12/22 귀국</td></tr>
+      <tr><td class="num">12/26~27</td><td>호텔 선루트 지바 (2인실)<div class="note">약 155,000원</div></td><td>호텔 선루트 지바 (2인실)<div class="note">약 155,000원</div></td><td class="note">—</td></tr>
+      <tr><td class="num">12/28</td><td>토요코 인 지바에키마에<div class="note">약 51,700원 (6,056엔)</div></td><td class="note">귀국 예정</td><td class="note">—</td></tr>
+      <tr><td class="num">12/29~30<br><small>2박</small></td><td>토요코인 사이타마 토다코엔 에키 니시구치<div class="note">약 132,200원</div></td><td class="note">—</td><td class="note">—</td></tr>
+      <tr><td class="num">12/31 <small>목</small></td><td>토요코인 사이타마 토다코엔 에키 니시구치<div class="note">약 81,100원</div></td><td class="note">—</td><td class="note">—</td></tr>
       <tr class="sum"><td class="num">합계</td><td><b>약 788,500원</b></td><td><b>약 519,700원</b></td><td><b>약 201,100원</b></td></tr>
     </tbody>
   </table></div>
@@ -568,12 +575,12 @@ td { border-bottom-color: var(--surface-2); }
   <div class="scroll"><table>
     <thead><tr><th>안</th><th>친구 2 방</th><th class="price">추가 비용</th><th class="price">3인 총액 · 1인</th><th>무료 취소</th></tr></thead>
     <tbody>
-      <tr><td class="num"><b>A1</b><br><span class="note">19~21 2박</span></td><td><a href="https://hotel.travel.rakuten.co.jp/hotelinfo/plan/1429" target="_blank" rel="noopener">新横浜富士ビューホテル</a> 싱글 15㎡ · 120cm<div class="note">북쪽 출구 3분 · 조식·온천권 포함 · <b>11/6 싱글 매진</b> (같은 호텔 트윈 1인 사용 34,500엔 · 3박 37,500엔, 남은 4)</div></td><td class="price"><s>24,500엔</s></td><td class="price">약 57,500엔 · 19,200엔</td><td>12/16까지</td></tr>
-      <tr><td class="num">A2</td><td><a href="https://hotel.travel.rakuten.co.jp/hotelinfo/plan/199071" target="_blank" rel="noopener">THE DAY HOTEL 新横浜</a> 더블<div class="note">역 5분 · 12/17 50% · <b>11/6 지금 제일 쌈</b></div></td><td class="price">28,100엔 (11/6)</td><td class="price">약 61,100엔 · 20,400엔</td><td>12/16까지</td></tr>
+      <tr><td class="num"><b>A1</b><br><span class="note">19~21 2박</span></td><td><a href="https://hotel.travel.rakuten.co.jp/hotelinfo/plan/1429" target="_blank" rel="noopener">Shin-Yokohama Fuji View Hotel</a> 싱글 15㎡ · 120cm<div class="note">북쪽 출구 3분 · 조식·온천권 포함 · <b>11/6 싱글 매진</b> (같은 호텔 트윈 1인 사용 34,500엔 · 3박 37,500엔, 남은 4)</div></td><td class="price"><s>24,500엔</s></td><td class="price">약 57,500엔 · 19,200엔</td><td>12/16까지</td></tr>
+      <tr><td class="num">A2</td><td><a href="https://hotel.travel.rakuten.co.jp/hotelinfo/plan/199071" target="_blank" rel="noopener">THE DAY HOTEL ShinYokohama</a> 더블<div class="note">역 5분 · 12/17 50% · <b>11/6 지금 제일 쌈</b></div></td><td class="price">28,100엔 (11/6)</td><td class="price">약 61,100엔 · 20,400엔</td><td>12/16까지</td></tr>
       <tr><td class="num">A3</td><td>新横浜国際ホテル 싱글 12㎡ · 100cm (같은 호텔)<div class="note">남은 방 5개</div></td><td class="price">35,900엔</td><td class="price">약 68,900엔 · 23,000엔</td><td>12/17까지</td></tr>
-      <tr><td class="num"><b>B1</b><br><span class="note">19~22 3박</span></td><td>후지뷰 싱글 3박 27,000엔 + <b>고쿠사이 트윈 12/21~22 1박 추가</b> 20,000엔<div class="note">1박은 새 예약이라 같은 방 유지 부탁하기 · 소형 트윈은 19,500엔 (1개 남음)</div></td><td class="price"><b>약 47,000엔</b></td><td class="price">약 80,000엔 · 26,700엔</td><td>후지뷰 12/16 · 트윈 12/19까지</td></tr>
+      <tr><td class="num"><b>B1</b><br><span class="note">19~22 3박</span></td><td>후지뷰 싱글 3박 27,000엔 + <b>신 요코하마 고쿠사이 호텔 트윈 12/21~22 1박 추가</b> 20,000엔<div class="note">1박은 새 예약이라 같은 방 유지 부탁하기 · 소형 트윈은 19,500엔 (1개 남음)</div></td><td class="price"><b>약 47,000엔</b></td><td class="price">약 80,000엔 · 26,700엔</td><td>후지뷰 12/16 · 트윈 12/19까지</td></tr>
       <tr><td class="num">B2</td><td>후지뷰 싱글 2박 + 12/21은 셋이 고쿠사이 코너트윈 (120cm×2 + 소파베드 90cm) 21,990엔</td><td class="price">약 46,500엔</td><td class="price">약 79,500엔</td><td>친구 2가 호텔 한 번 옮김</td></tr>
-      <tr><td class="num">B3</td><td>THE DAY HOTEL 3박 34,700엔 + 고쿠사이 트윈 12/21 20,000엔</td><td class="price">약 54,700엔</td><td class="price">약 87,700엔</td><td></td></tr>
+      <tr><td class="num">B3</td><td>THE DAY HOTEL 3박 34,700엔 + 신 요코하마 고쿠사이 호텔 트윈 12/21 20,000엔</td><td class="price">약 54,700엔</td><td class="price">약 87,700엔</td><td></td></tr>
       <tr class="dim"><td class="num">참고</td><td>슈퍼호텔 신요코하마 3인 (2층 침대 트윈 12㎡) 12/19~21 59,850엔 · 12/18까지 무료 취소</td><td class="price">—</td><td class="price">59,850엔 + 쿠폰 손실</td><td>트윈이 전액 환불될 때만 의미</td></tr>
       <tr class="dim"><td class="num">참고</td><td>트윈 취소 후 3인실: Mystays 요코하마 60,000엔(11/22부터 환불 불가) · Comfort 간나이 63,900엔 (3박 77,700엔, 침대 3개)</td><td class="price">—</td><td class="price">60,000~77,700엔 + 쿠폰 손실</td><td>트윈이 전액 환불될 때만 의미</td></tr>
     </tbody>
@@ -735,7 +742,7 @@ td { border-bottom-color: var(--surface-2); }
     <tbody>
       <tr><td class="num">12/20 <small>일</small></td><td>tuki. × 星街すいせい「星降る晩餐会」</td><td>K아레나 요코하마 · 16:00/17:30</td><td class="price">9,900엔</td></tr>
       <tr><td class="num">12/26 <small>토</small></td><td><b>CDJ Day1</b> · <a href="#cdj">CDJ 탭</a><div class="note">星街すいせい 13:10 GALAXY · Creepy Nuts 18:40 EARTH · NOMELON NOLEMON 20:00 COSMO (ヨルシカ 19:45 EARTH와 겹침)</div></td><td>마쿠하리 멧세 · 9:30/12:00 · 끝 20:40쯤</td><td class="price">28,550엔<div class="note">Day1·Day3 2일</div></td></tr>
-      <tr><td class="num">12/27 <small>일</small></td><td>ロクデナシ「Twilight」Extra Show</td><td>LINE CUBE SHIBUYA · 16:00/17:00</td><td class="price">9,380엔</td></tr>
+      <tr><td class="num">12/27 <small>일</small></td><td>ロクデナシ「Twilight」Extra Show</td><td>시부야 공회당 (LINE CUBE SHIBUYA) · 16:00/17:00</td><td class="price">9,380엔</td></tr>
       <tr><td class="num">12/29 <small>화</small></td><td><b>CDJ Day3</b><div class="note">tuki. 12:10 EARTH · amazarashi 13:10 GALAXY · Eve 14:20 EARTH · TAKU INOUE × 超かぐや姫! 16:25 GALAXY (안 겹침)</div></td><td>마쿠하리 멧세</td><td class="price note">Day1에 포함</td></tr>
     </tbody>
   </table></div>
@@ -828,17 +835,17 @@ td { border-bottom-color: var(--surface-2); }
     { cat: '항공', what: 'suis 에어부산 김해↔나리타 12/19 → 1/1 · 트립닷컴 KBMCF15', cur: 'USD', amt: 325.4, payer: 'suis', for: { suis: 1 }, st: 'paid', note: '11/5 결제' },
     { cat: '항공', what: 'B 에어부산 김해↔나리타 12/19 → 12/22 · 트립닷컴 KBMCF15', cur: 'USD', amt: 329.8, payer: 'suis', for: { baek: 1 }, st: 'paid', note: '11/5 결제' },
     { cat: '항공', what: 'A 청주↔나리타 왕복 (에어로케이 · 12/19 출발)', cur: 'KRW', amt: null, payer: 'front', for: { front: 1 }, st: 'plan', note: '예약함 (12/9 확인) · 금액 확인 필요' },
-    { cat: '숙박', what: '新横浜国際ホテル 트윈 12/19 밤 (2박 US$217의 절반)', cur: 'USD', amt: 108.5, payer: 'suis', for: { front: 1, baek: 1 }, st: 'paid', note: '이 밤에 잔 A·B가 반씩' },
-    { cat: '숙박', what: '新横浜国際ホテル 트윈 12/20 밤 (2박 US$217의 절반)', cur: 'USD', amt: 108.5, payer: 'suis', for: { suis: 1, front: 1 }, st: 'paid', note: '이 밤에 잔 suis·A가 반씩' },
-    { cat: '숙박', what: 'リゾートカプセル桜木町 12/19 밤 (트립닷컴)', cur: 'KRW', amt: 76977, payer: 'suis', for: { suis: 1 }, st: 'paid', note: 'suis 혼자' },
-    { cat: '숙박', what: 'R&B ホテル新横浜駅前 12/20~22 (2박)', cur: 'KRW', amt: 128000, payer: 'baek', for: { baek: 1 }, st: 'paid', note: 'B 혼자' },
-    { cat: '숙박', what: '東横INN 宇都宮駅前1 트윈 12/21~23 (2박)', cur: 'JPY', amt: 18700, payer: null, for: { suis: 1, front: 1 }, st: 'plan', note: '예정 · 예약은 아직 5박 그대로 · 2박분 추정 · 반씩' },
-    { cat: '숙박', what: '東横INN 仙台西口広瀬通 트윈 12/23~26 (3박)', cur: 'JPY', amt: 32460, payer: null, for: { suis: 1, front: 1 }, st: 'plan', note: '예정 · 예약은 아직 5박 그대로 · 3박분 추정 · 반씩' },
-    { cat: '숙박', what: '東横INN 東京駅新大橋前 12/22 (1박)', cur: 'JPY', amt: 10800, payer: null, for: { suis: 1, front: 1 }, st: 'maybe', note: 'tayori 보고 도쿄에서 잘 때만' },
-    { cat: '숙박', what: '東横INN 戸田公園 싱글 12/29~31 (2박)', cur: 'JPY', amt: 15480, payer: null, for: { suis: 1 }, st: 'plan', note: '체크인 12/26 → 12/29 변경 후' },
-    { cat: '숙박', what: 'ホテルサンルート千葉 2인실 12/26~28 (2박)', cur: 'KRW', amt: 310000, payer: 'suis', for: { suis: 1, front: 1 }, st: 'plan', note: '아고다 · 12/23 결제 예정 · 둘이 반씩' },
-    { cat: '숙박', what: '東横INN 千葉駅前 12/28 (1박)', cur: 'JPY', amt: 6056, payer: null, for: { suis: 1 }, st: 'plan', note: '예약함 · 6,056엔 (12/9)' },
-    { cat: '숙박', what: '東横INN 戸田公園 12/31 1박 추가', cur: 'JPY', amt: 9500, payer: null, for: { suis: 1 }, st: 'plan', note: '예약함 · 현장 결제 · 1/1 귀국 확정' },
+    { cat: '숙박', what: '신 요코하마 고쿠사이 호텔 트윈 12/19 밤 (2박 US$217의 절반)', cur: 'USD', amt: 108.5, payer: 'suis', for: { front: 1, baek: 1 }, st: 'paid', note: '이 밤에 잔 A·B가 반씩' },
+    { cat: '숙박', what: '신 요코하마 고쿠사이 호텔 트윈 12/20 밤 (2박 US$217의 절반)', cur: 'USD', amt: 108.5, payer: 'suis', for: { suis: 1, front: 1 }, st: 'paid', note: '이 밤에 잔 suis·A가 반씩' },
+    { cat: '숙박', what: '리조트 캡슐 사쿠라기초 12/19 밤 (트립닷컴)', cur: 'KRW', amt: 76977, payer: 'suis', for: { suis: 1 }, st: 'paid', note: 'suis 혼자' },
+    { cat: '숙박', what: 'R&B호텔 신요코하마에키마에 12/20~22 (2박)', cur: 'KRW', amt: 128000, payer: 'baek', for: { baek: 1 }, st: 'paid', note: 'B 혼자' },
+    { cat: '숙박', what: '토요코인 우쓰노미야 에키마에1 트윈 12/21~23 (2박)', cur: 'JPY', amt: 18700, payer: null, for: { suis: 1, front: 1 }, st: 'plan', note: '예정 · 예약은 아직 5박 그대로 · 2박분 추정 · 반씩' },
+    { cat: '숙박', what: '토요코인 센다이 니시구치 히로세 도오리 트윈 12/23~26 (3박)', cur: 'JPY', amt: 32460, payer: null, for: { suis: 1, front: 1 }, st: 'plan', note: '예정 · 예약은 아직 5박 그대로 · 3박분 추정 · 반씩' },
+    { cat: '숙박', what: '토요코인 도쿄 에키 신오하시 마에 12/22 (1박)', cur: 'JPY', amt: 10800, payer: null, for: { suis: 1, front: 1 }, st: 'maybe', note: 'tayori 보고 도쿄에서 잘 때만' },
+    { cat: '숙박', what: '토요코인 사이타마 토다코엔 에키 니시구치 싱글 12/29~31 (2박)', cur: 'JPY', amt: 15480, payer: null, for: { suis: 1 }, st: 'plan', note: '체크인 12/26 → 12/29 변경 후' },
+    { cat: '숙박', what: '호텔 선루트 지바 2인실 12/26~28 (2박)', cur: 'KRW', amt: 310000, payer: 'suis', for: { suis: 1, front: 1 }, st: 'plan', note: '아고다 · 12/23 결제 예정 · 둘이 반씩' },
+    { cat: '숙박', what: '토요코 인 지바에키마에 12/28 (1박)', cur: 'JPY', amt: 6056, payer: null, for: { suis: 1 }, st: 'plan', note: '예약함 · 6,056엔 (12/9)' },
+    { cat: '숙박', what: '토요코인 사이타마 토다코엔 에키 니시구치 12/31 1박 추가', cur: 'JPY', amt: 9500, payer: null, for: { suis: 1 }, st: 'plan', note: '예약함 · 현장 결제 · 1/1 귀국 확정' },
     { cat: '패스', what: 'JR EAST PASS 10일권 (suis · 12/22~31 예정)', cur: 'JPY', amt: 50000, payer: null, for: { suis: 1 }, st: 'plan', note: '12/8 사용자: 22일부터 31일까지 쓸 듯 · 아직 안 삼' },
     { cat: '패스', what: 'JR EAST PASS 10일권 (A · 12/19~28 예정)', cur: 'JPY', amt: 50000, payer: null, for: { front: 1 }, st: 'plan', note: '12/9 사용자: A는 19일부터 28일까지 · 아직 안 삼' },
     { cat: '교통', what: '패스 밖 교통 (12/19~21 공항·요코하마·우쓰노미야, 지하철, 1/1 나리타) · 추정', cur: 'JPY', amt: 15000, payer: null, for: { suis: 1 }, st: 'plan', note: '교통 탭 표 합계 약 1.1만~1.8만 엔의 중간쯤' },
@@ -888,7 +895,7 @@ td { border-bottom-color: var(--surface-2); }
       const pairs = {};
       transfers(true).forEach(t => { (pairs[t.from + '>' + t.to] = pairs[t.from + '>' + t.to] || []).push(t); });
       const sendCards = Object.entries(pairs).map(([k, list]) => { const [f, to] = k.split('>'); const w = list.reduce((a, t) => a + t.v * RATE[t.cur], 0); return `<div class="card stat"><div class="k">${nm(f)} → ${nm(to)}</div><div class="v">약 ${won(w)}</div><div class="s">${list.map(t => CUR[t.cur](t.v)).join(' + ')}</div></div>`; }).join('');
-      body.innerHTML = `<h2 style="margin-top:4px">지금 보낼 돈 <span class="note">결제 끝난 것만 · 선루트 지바는 12/23 결제 뒤 더해짐</span></h2><div class="grid">${sendCards || '<p class="note">없음</p>'}</div>
+      body.innerHTML = `<h2 style="margin-top:4px">지금 보낼 돈 <span class="note">결제 끝난 것만 · 호텔 선루트 지바는 12/23 결제 뒤 더해짐</span></h2><div class="grid">${sendCards || '<p class="note">없음</p>'}</div>
         <h2>각자 낼 돈 (예정 포함)</h2><div class="grid">${cards}</div>
         <h2>항목별 각자 낼 돈</h2><div class="scroll"><table><thead><tr><th>항목</th><th>내용</th>${PEOPLE.map(p => `<th class="price">${p.name}</th>`).join('')}<th>상태</th></tr></thead><tbody>${rows}</tbody></table></div>`;
       return;
@@ -956,7 +963,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "yoko",
   "sub": "요코하마 · 미나토미라이",
   "id": "aircabin",
-  "name": "요코하마 에어캐빈",
+  "name": "요코하마 에어 캐빈 사쿠라기초역",
+  "mapQuery": "横浜エアキャビン 桜木町",
   "jp": "YOKOHAMA AIR CABIN",
   "fit": "매우 잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Yokohama_Air_Cabin_2.jpg/960px-Yokohama_Air_Cabin_2.jpg",
@@ -974,7 +982,10 @@ td { border-bottom-color: var(--surface-2); }
   "region": "yoko",
   "sub": "요코하마 · 미나토미라이",
   "id": "xmas",
-  "name": "아카렌가 크리스마스 마켓",
+  "name": "요코하마 아카렌가소코 1호관",
+  "mapQuery": "横浜赤レンガ倉庫 1号館",
+  "activity": "아카렌가 크리스마스 마켓 · 두 건물 사이 광장",
+  "nearby": [["요코하마 아카렌가소코 2호관", "横浜赤レンガ倉庫 2号館"]],
   "jp": "Christmas Market in 横浜赤レンガ倉庫",
   "fit": "잘 맞음",
   "img": "https://www.yokohama-akarenga.jp/christmas/assets/img/common/ogp.png",
@@ -992,7 +1003,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "yoko",
   "sub": "요코하마 · 미나토미라이",
   "id": "osanbashi",
-  "name": "오산바시 국제여객터미널 옥상",
+  "name": "Yokohama Intl Passenger Terminal",
+  "mapQuery": "横浜港大さん橋国際客船ターミナル",
+  "activity": "오산바시 국제여객터미널 옥상",
   "jp": "大さん橋 くじらのせなか",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Osanbashi_Pier_from_Sea.jpg/960px-Osanbashi_Pier_from_Sea.jpg",
@@ -1010,7 +1023,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "yoko",
   "sub": "요코하마 · 미나토미라이",
   "id": "seabass",
-  "name": "시버스 (수상 버스)",
+  "name": "Sea Bass Yokohama Station East Exit (Bay Quarter) Station",
+  "mapQuery": "シーバス 横浜駅東口のりば",
+  "activity": "시버스 · 요코하마역 출발",
   "jp": "シーバス",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Yamashita_Park_Sea_Bass_Terminal.jpg/960px-Yamashita_Park_Sea_Bass_Terminal.jpg",
@@ -1028,7 +1043,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "yoko",
   "sub": "요코하마 · 미나토미라이",
   "id": "portcruise",
-  "name": "요코하마항 크루즈",
+  "name": "아카렌가 페리 터미널",
+  "mapQuery": "ピア赤レンガ",
+  "activity": "요코하마항 크루즈",
   "jp": "マリーンルージュ・ロイヤルウイング 등",
   "fit": "조건부",
   "img": "https://yokohama-cruising.jp/_assets/photograph/img/img-marine02.jpg",
@@ -1047,13 +1064,14 @@ td { border-bottom-color: var(--surface-2); }
   "sub": "신요코하마",
   "id": "ramen",
   "name": "신요코하마 라멘 박물관",
+  "mapQuery": "新横浜ラーメン博物館",
   "jp": "新横浜ラーメン博物館",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Shinyokohama_ramen_museum.jpg/960px-Shinyokohama_ramen_museum.jpg",
   "what": "지하에 쇼와 시대 거리를 재현하고 전국 유명 라멘집이 들어와 있는 곳. 박물관보다는 라멘 푸드코트",
   "todo": "미니 사이즈로 2~3곳 비교해서 먹기",
   "cost": "1시간 · 입장 약 450엔 + 라멘 한 그릇 약 1,000엔 (추정)",
-  "how": "숙소(신요코하마 고쿠사이)에서 도보 약 5분",
+  "how": "숙소(신 요코하마 고쿠사이 호텔)에서 도보 약 5분",
   "memo": "입국일 점심이나 공연 전 식사로 딱",
   "days": "12/19 · 12/20",
   "pass": "패스 밖",
@@ -1064,7 +1082,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "야마가타 · 신조·모가미",
   "id": "mogamikyo",
-  "name": "모가미강 뱃놀이 (모가미쿄 바쇼 라인) 설경 난방선",
+  "name": "Mogamikyo Basho Line ferry tours",
+  "mapQuery": "最上峡芭蕉ライン観光",
+  "activity": "모가미강 뱃놀이",
   "jp": "最上峡芭蕉ライン舟下り（冬季 雪見舟・こたつ舟）",
   "fit": "매우 잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Tozawa_Mogami_Gorge_Of_Mogami_River_1.JPG/960px-Tozawa_Mogami_Gorge_Of_Mogami_River_1.JPG",
@@ -1082,7 +1102,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "야마가타 · 자오",
   "id": "zaojuhyo",
-  "name": "자오 로프웨이 수빙(樹氷) & 라이트업",
+  "name": "자오산로쿠 역",
+  "mapQuery": "蔵王山麓駅",
+  "activity": "수빙 라이트업",
   "jp": "蔵王ロープウェイ 樹氷高原・地蔵山頂駅（樹氷ライトアップ）",
   "fit": "조건부",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Mt.Zao%28Mt.Jizo%29_Juhyo.JPG/960px-Mt.Zao%28Mt.Jizo%29_Juhyo.JPG",
@@ -1100,7 +1122,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "미야기 · 미야기자오(시로이시)",
   "id": "miyagizaosnowcat",
-  "name": "미야기자오 수빙 순회 설상차 '와일드 몬스터호'",
+  "name": "Sumikawa Snow Park",
+  "mapQuery": "みやぎ蔵王すみかわスノーパーク",
+  "activity": "수빙 설상차",
   "jp": "みやぎ蔵王の樹氷めぐり（すみかわスノーパーク 雪上車）",
   "fit": "조건부",
   "img": "",
@@ -1118,7 +1142,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "야마가타 · 신조·모가미",
   "id": "hijiori",
-  "name": "히지오리 온천 (폭설 온천마을)",
+  "name": "Hijiori Onsen",
+  "mapQuery": "肘折温泉",
+  "activity": "히지오리 온천",
   "jp": "肘折温泉",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Hijiori_Onsen_01.JPG/960px-Hijiori_Onsen_01.JPG",
@@ -1136,7 +1162,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "후쿠시마 · 오쿠아이즈(JR 다다미선)",
   "id": "tadamiline",
-  "name": "JR 다다미선 설경 열차 (제1다다미강 교량)",
+  "name": "First Tadami River Bridge Viewpoint",
+  "mapQuery": "第一只見川橋梁ビューポイント",
+  "activity": "다다미선 설경 열차",
   "jp": "JR只見線（第一只見川橋梁）",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Find47_Fukushima-Autumn_leaves_train_%28No._1_Tadami_River_Bridge%2C_Mishima_Town%29-m.jpg/960px-Find47_Fukushima-Autumn_leaves_train_%28No._1_Tadami_River_Bridge%2C_Mishima_Town%29-m.jpg",
@@ -1154,7 +1182,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "후쿠시마 · 후쿠시마 근교",
   "id": "takayu",
-  "name": "다카유 온천 공동 노천탕 '앗타카유'",
+  "name": "Attakayu Public Onsen",
+  "mapQuery": "高湯温泉 あったか湯",
+  "activity": "다카유 온천 공동 노천탕 '앗타카유'",
   "jp": "高湯温泉 共同浴場 あったか湯",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Takayu_Onsen_in_Winter.jpg/960px-Takayu_Onsen_in_Winter.jpg",
@@ -1172,7 +1202,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "야마가타 · 요네자와 쪽",
   "id": "shirabu",
-  "name": "시라부 온천 (설경 속 폭포탕 료칸)",
+  "name": "Shirabu Onsen",
+  "mapQuery": "白布温泉",
+  "activity": "시라부 온천",
   "jp": "白布温泉",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/AzumaRyokan_Outside.JPG/960px-AzumaRyokan_Outside.JPG",
@@ -1190,7 +1222,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "미야기 · 센다이 근교(사쿠나미·아키우)",
   "id": "sakunami",
-  "name": "사쿠나미 온천 히로세강 강변 노천탕",
+  "name": "Oedo Onsen Monogatari Premium Sendai Sakunami",
+  "mapQuery": "大江戸温泉物語Premium 仙台作並",
+  "activity": "사쿠나미 온천 히로세강 강변 노천탕",
   "jp": "作並温泉（大江戸温泉物語Premium 仙台作並 河畔露天風呂）",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/SakunamiOnsen2007-11%2C.jpg/960px-SakunamiOnsen2007-11%2C.jpg",
@@ -1208,7 +1242,10 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "미야기 · 나루코·오사키",
   "id": "naruko",
-  "name": "나루코 온천 공동탕 & 리쿠토선",
+  "name": "Taki no Yu",
+  "mapQuery": "滝の湯 大崎市",
+  "activity": "나루코 온천 공동탕",
+  "nearby": [["와세다 사지키유 목욕탕", "鳴子 早稲田桟敷湯"]],
   "jp": "鳴子温泉（滝の湯・早稲田桟敷湯）",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/ViewOfNarukoOnsen.jpg/960px-ViewOfNarukoOnsen.jpg",
@@ -1226,7 +1263,10 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "미야기 · 이시노마키·오시카",
   "id": "tashirojima",
-  "name": "다시로지마 (고양이 섬) 페리",
+  "name": "Tashirojima",
+  "mapQuery": "田代島",
+  "activity": "다시로지마 · 고양이 섬 페리",
+  "nearby": [["Ajishima Line Chuou Port", "石巻中央発着所 網地島ライン"]],
   "jp": "田代島（網地島ライン）",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Tashirojima.jpg/960px-Tashirojima.jpg",
@@ -1244,7 +1284,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "미야기 · 이시노마키·오시카",
   "id": "onagawa",
-  "name": "오나가와 — 이시노마키선 종점 바다 온천",
+  "name": "Onagawa Onsen Yupo'po",
+  "mapQuery": "女川温泉ゆぽっぽ",
+  "activity": "오나가와역 온천",
   "jp": "女川駅・女川温泉ゆぽっぽ",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/JR_East_Onagawa_Station_building%2C_Miyagi_Pref_20240420.jpg/960px-JR_East_Onagawa_Station_building%2C_Miyagi_Pref_20240420.jpg",
@@ -1262,7 +1304,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "후쿠시마 · 이와키 해안",
   "id": "shioyazaki",
-  "name": "시오야사키 등대 (올라가는 등대)",
+  "name": "Shioyasaki Lighthouse",
+  "mapQuery": "塩屋埼灯台",
+  "activity": "시오야사키 등대",
   "jp": "塩屋埼灯台",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Shioya-zaki_lighthouse_01.jpg/960px-Shioya-zaki_lighthouse_01.jpg",
@@ -1280,7 +1324,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "미야기 · 센다이 시내",
   "id": "sendaipageant",
-  "name": "SENDAI 빛의 페이젠트",
+  "name": "Jozenji-dori Ave",
+  "mapQuery": "定禅寺通 仙台",
+  "activity": "SENDAI 빛의 페이젠트",
   "jp": "SENDAI光のページェント",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Sendai_Pageant_of_Starlight_2025b.jpg/960px-Sendai_Pageant_of_Starlight_2025b.jpg",
@@ -1298,7 +1344,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "야마가타 · 쓰루오카·사카타·쇼나이 해안",
   "id": "kamoyunohama",
-  "name": "가모 수족관(해파리) + 유노하마 일본해 일몰",
+  "name": "쓰루오카시립 가모 수족관",
+  "mapQuery": "鶴岡市立加茂水族館",
+  "nearby": [["Yunohama Beach", "Yunohama Beach"]],
   "jp": "鶴岡市立加茂水族館・湯野浜温泉",
   "fit": "조건부",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Kamo_Aquarium_20160505.jpg/960px-Kamo_Aquarium_20160505.jpg",
@@ -1316,7 +1364,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "미야기 · 게센누마",
   "id": "kesennumaillum",
-  "name": "ONE-LINE 게센누마 일루미네이션",
+  "name": "Minamimachikaigan Park",
+  "mapQuery": "気仙沼市 南町海岸公園",
+  "activity": "ONE-LINE 일루미네이션",
   "jp": "ONE-LINE気仙沼イルミネーション",
   "fit": "조건부",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Kesennuma_Bay_-_panoramio.jpg/960px-Kesennuma_Bay_-_panoramio.jpg",
@@ -1334,7 +1384,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "후쿠시마 · 미나미아이즈(오우치주쿠)",
   "id": "ouchijuku",
-  "name": "오우치주쿠 설경 + 유노카미온센역 화로 역사",
+  "name": "오우치주쿠",
+  "mapQuery": "大内宿",
+  "nearby": [["유노카미온센 역", "湯野上温泉駅"]],
   "jp": "大内宿・湯野上温泉駅",
   "fit": "백업",
   "img": "https://upload.wikimedia.org/wikipedia/commons/6/61/Ja-fukushima-ohuchijuku-4.jpg",
@@ -1352,7 +1404,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "야마가타 · 쓰루오카·쇼나이",
   "id": "hagurosan",
-  "name": "하구로산 오층탑 설경",
+  "name": "Hagurosan Gojunoto (Five Story Pagoda)",
+  "mapQuery": "羽黒山五重塔",
+  "activity": "하구로산 오층탑",
   "jp": "羽黒山五重塔",
   "fit": "백업",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Five_tier_pagoda_at_Mt._Haguro_2006-10-29.jpg/960px-Five_tier_pagoda_at_Mt._Haguro_2006-10-29.jpg",
@@ -1370,7 +1424,10 @@ td { border-bottom-color: var(--surface-2); }
   "region": "south",
   "sub": "미야기 · 센다이 근교(아키우)",
   "id": "akiuotaki",
-  "name": "아키우 대폭포 + 아키우 온천",
+  "name": "Akiu Great Falls",
+  "mapQuery": "아키우 대폭포",
+  "activity": "아키우 대폭포 + 아키우 온천",
+  "nearby": [["Akiu Onsen", "秋保温泉 仙台市"]],
   "jp": "秋保大滝・秋保温泉",
   "fit": "백업",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Akiu_Falls_2008.jpg/960px-Akiu_Falls_2008.jpg",
@@ -1388,7 +1445,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "아오모리 · 오다테·히로사키·쓰가루",
   "id": "tsugaru-stove",
-  "name": "쓰가루 철도 스토브 열차",
+  "name": "쓰가루고쇼가와라",
+  "mapQuery": "津軽鉄道 津軽五所川原駅",
+  "activity": "쓰가루 철도 스토브 열차 · 출발역",
   "jp": "津軽鉄道 ストーブ列車",
   "fit": "매우 잘 맞음",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/TsugaruTetsudoStoveTrain.JPG/960px-TsugaruTetsudoStoveTrain.JPG",
@@ -1406,7 +1465,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "아키타 · 다자와코·뇨토",
   "id": "nyuto-onsen",
-  "name": "뇨토 온천향 (쓰루노유 등) 설경 노천탕",
+  "name": "뉴토온천향 츠루노유 온천",
+  "mapQuery": "乳頭温泉郷 鶴の湯温泉",
+  "activity": "뇨토 온천향",
   "jp": "乳頭温泉郷（鶴の湯温泉ほか）",
   "fit": "매우 잘 맞음",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Tsurunoyu_onsen_rotenburo.JPG/960px-Tsurunoyu_onsen_rotenburo.JPG",
@@ -1424,7 +1485,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "이와테 · 하나마키·도노·가마이시",
   "id": "osawa-onsen",
-  "name": "오사와 온천 강변 노천탕",
+  "name": "Osawa Onsen - Tojiya",
+  "mapQuery": "大沢温泉 湯治屋 花巻",
+  "activity": "오사와 온천 강변 노천탕",
   "jp": "大沢温泉（大沢の湯）",
   "fit": "매우 잘 맞음",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/%C5%8Csawa_Onsen_%E5%A4%A7%E6%B2%A2%E6%B8%A9%E6%B3%89.jpg/960px-%C5%8Csawa_Onsen_%E5%A4%A7%E6%B2%A2%E6%B8%A9%E6%B3%89.jpg",
@@ -1442,7 +1505,10 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "아키타·아오모리 · 고노선·시라카미 산지 해안",
   "id": "resort-shirakami",
-  "name": "리조트 시라카미 (고노선 동해 해안 일몰)",
+  "name": "아키타",
+  "mapQuery": "Akita Station Japan",
+  "activity": "리조트 시라카미 · 5호 출발역 / 4호는 아오모리 출발",
+  "nearby": [["Aomori Station", "Aomori Station Japan"]],
   "jp": "快速 リゾートしらかみ（五能線）",
   "fit": "잘 맞음",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/HB-E300_Resort_Shirakami_Aoike_at_Senj%C5%8Djiki_Station%2C_April_2023_02.jpg/960px-HB-E300_Resort_Shirakami_Aoike_at_Senj%C5%8Djiki_Station%2C_April_2023_02.jpg",
@@ -1460,7 +1526,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "아오모리 · 오다테·히로사키·쓰가루",
   "id": "hirosaki-winter-sakura",
-  "name": "히로사키 공원 '겨울에 피는 벚꽃' 라이트업",
+  "name": "히로사키 공원",
+  "mapQuery": "弘前公園",
+  "activity": "겨울 벚꽃 라이트업",
   "jp": "弘前公園 冬に咲くさくらライトアップ",
   "fit": "잘 맞음",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Hirosaki_Castle_in_winter_-_panoramio.jpg/960px-Hirosaki_Castle_in_winter_-_panoramio.jpg",
@@ -1478,7 +1546,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "이와테 · 하나마키·도노·가마이시",
   "id": "namari-onsen",
-  "name": "나마리 온천 후지산 료칸 '시로자루노유'",
+  "name": "Fujisan Ryokan",
+  "mapQuery": "鉛温泉 藤三旅館",
+  "activity": "나마리 온천 후지산 료칸 '시로자루노유'",
   "jp": "鉛温泉 藤三旅館（白猿の湯）",
   "fit": "잘 맞음",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Namari_Onsen_Fujisan_Ryokan.jpg/960px-Namari_Onsen_Fujisan_Ryokan.jpg",
@@ -1496,7 +1566,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "아키타 · 다자와코·뇨토",
   "id": "lake-tazawa",
-  "name": "다자와코 (일본에서 가장 깊은 호수) 겨울 호반",
+  "name": "다자와 호",
+  "mapQuery": "田沢湖",
   "jp": "田沢湖",
   "fit": "조건부",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Lake_Tazawa_in_winter.JPG/960px-Lake_Tazawa_in_winter.JPG",
@@ -1514,7 +1585,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "이와테 · 산리쿠 해안·미야코·조도가하마",
   "id": "jodogahama-sanriku",
-  "name": "조도가하마 + 산리쿠 철도 해안 일주",
+  "name": "Jodogahama Beach",
+  "mapQuery": "浄土ヶ浜",
+  "activity": "조도가하마 · 산리쿠 철도",
   "jp": "浄土ヶ浜・三陸鉄道リアス線",
   "fit": "조건부",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/%E6%B5%84%E5%9C%9F%E3%83%B6%E6%B5%9C%E3%81%AE%E9%A2%A8%E6%99%AF20220625-P1390448.jpg/960px-%E6%B5%84%E5%9C%9F%E3%83%B6%E6%B5%9C%E3%81%AE%E9%A2%A8%E6%99%AF20220625-P1390448.jpg",
@@ -1532,7 +1605,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "아오모리 · 오이라세·도와다",
   "id": "oirase-icefall-tour",
-  "name": "오이라세 계류 빙폭 라이트업 투어",
+  "name": "오이라세 계류 호텔 by 호시노 리조트",
+  "mapQuery": "星野リゾート 奥入瀬渓流ホテル",
+  "activity": "오이라세 계류 빙폭 투어",
   "jp": "奥入瀬渓流 氷瀑ライトアップツアー（奥入瀬渓流ホテル）",
   "fit": "조건부",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Oirase-keiryu.jpg/960px-Oirase-keiryu.jpg",
@@ -1550,7 +1625,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "아오모리 · 고노선·시라카미 산지 해안",
   "id": "furofushi-onsen",
-  "name": "고가네자키 후로후시 온천 바닷가 노천탕",
+  "name": "고가네자키 후로후시 온천",
+  "mapQuery": "후로후시 온천",
   "jp": "黄金崎不老ふ死温泉",
   "fit": "조건부",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Furofushi-onsen.jpg/960px-Furofushi-onsen.jpg",
@@ -1568,7 +1644,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "아오모리 · 아오모리 근교",
   "id": "asamushi-onsen",
-  "name": "아사무시 온천 '유사 아사무시' 무쓰만 전망탕",
+  "name": "Road Station Asamushi Onsen",
+  "mapQuery": "Roadside Station Asamushi Onsen",
+  "activity": "아사무시 온천 '유사 아사무시' 무쓰만 전망탕",
   "jp": "浅虫温泉 道の駅ゆ〜さ浅虫",
   "fit": "백업",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Asamushi_Onsen_-Yanagi_no_yu.jpg/960px-Asamushi_Onsen_-Yanagi_no_yu.jpg",
@@ -1586,7 +1664,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "이와테 · 하치만타이·안비",
   "id": "appi-gondola",
-  "name": "안비 고원 곤돌라 (설원 전망)",
+  "name": "앗피 고원 스키장",
+  "mapQuery": "安比高原スキー場",
   "jp": "安比高原 安比ゴンドラ",
   "fit": "조건부",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/APPI_Ski_Resort_jan_2023h.jpg/960px-APPI_Ski_Resort_jan_2023h.jpg",
@@ -1604,7 +1683,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "이와테 · 산리쿠 해안·미야코·조도가하마",
   "id": "sanriku-kotatsu",
-  "name": "산리쿠 철도 고타츠 열차",
+  "name": "구지",
+  "mapQuery": "Kuji Station Iwate",
+  "activity": "산리쿠 철도 고타츠 열차",
   "jp": "三陸鉄道 こたつ列車",
   "fit": "조건부",
   "img": "",
@@ -1622,7 +1703,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "아오모리·이와테 · 하치노헤선",
   "id": "tohoku-emotion",
-  "name": "TOHOKU EMOTION 레스토랑 열차",
+  "name": "하치노헤 역",
+  "mapQuery": "八戸駅",
+  "activity": "TOHOKU EMOTION",
   "jp": "TOHOKU EMOTION（東北エモーション）",
   "fit": "조건부",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/TOHOKU_EMOTION_%E2%94%80%E6%9D%B1%E5%8C%97%E3%82%A8%E3%83%A2%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E2%94%80.JPG/960px-TOHOKU_EMOTION_%E2%94%80%E6%9D%B1%E5%8C%97%E3%82%A8%E3%83%A2%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E2%94%80.JPG",
@@ -1640,7 +1723,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "아오모리 · 쓰가루 반도",
   "id": "tappi-misaki",
-  "name": "다쓰비자키 (쓰가루 반도 끝)",
+  "name": "탓피자키",
+  "mapQuery": "Cape Tappi",
   "jp": "龍飛崎（竜飛岬）",
   "fit": "백업",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Tappi_misaki_20210812132102_%2851822171519%29.jpg/960px-Tappi_misaki_20210812132102_%2851822171519%29.jpg",
@@ -1658,7 +1742,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "아키타 · 가쿠노다테~오다테 내륙",
   "id": "akita-nairiku",
-  "name": "아키타 내륙 종관 철도 설경 열차",
+  "name": "가쿠노다테 역",
+  "mapQuery": "角館駅",
+  "activity": "아키타 내륙 종관 철도",
   "jp": "秋田内陸縦貫鉄道",
   "fit": "백업",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Akita_Nairiku_Jukan_Line_1.jpg/960px-Akita_Nairiku_Jukan_Line_1.jpg",
@@ -1676,7 +1762,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "north",
   "sub": "아오모리 · 시모키타 반도·오마",
   "id": "oma-zaki",
-  "name": "오마자키 (혼슈 최북단)",
+  "name": "오마곶",
+  "mapQuery": "Cape Oma Japan",
   "jp": "大間崎",
   "fit": "백업",
   "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Cape_Oma_20231031.jpg/960px-Cape_Oma_20231031.jpg",
@@ -1694,7 +1781,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "도치기 · 아시카가",
   "id": "ashikagaillum",
-  "name": "아시카가 플라워파크 '빛의 꽃 정원' 일루미네이션",
+  "name": "아시카가 플라워 파크",
+  "mapQuery": "あしかがフラワーパーク",
   "jp": "あしかがフラワーパーク 光の花の庭〜Flower Fantasy 2026-27",
   "fit": "매우 잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Flower_Fantasy_20th_Anniversary_1.jpg/960px-Flower_Fantasy_20th_Anniversary_1.jpg",
@@ -1712,7 +1800,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "군마 · 미나카미",
   "id": "takaragawa",
-  "name": "다카라가와 온천 (설경 대노천탕)",
+  "name": "타카라가와 온센 오센카쿠",
+  "mapQuery": "宝川温泉 汪泉閣",
   "jp": "宝川温泉 汪泉閣",
   "fit": "매우 잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Takaragawa_Onsen_01.jpg/960px-Takaragawa_Onsen_01.jpg",
@@ -1730,7 +1819,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "군마 · 미나카미",
   "id": "tanigawaropeway",
-  "name": "다니가와다케 로프웨이 (눈 덮인 덴진다이라)",
+  "name": "도아이구치",
+  "mapQuery": "谷川岳ロープウェイ 土合口駅",
+  "activity": "다니가와다케 로프웨이",
   "jp": "谷川岳ロープウェイ",
   "fit": "매우 잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Tanigawadake_Ropeway.jpg/960px-Tanigawadake_Ropeway.jpg",
@@ -1748,7 +1839,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "니가타 · 에치고유자와",
   "id": "galayuzawa",
-  "name": "가라유자와 (신칸센 역 직결 설산 곤돌라)",
+  "name": "GALA Yuzawa Snow Resort",
+  "mapQuery": "GALA湯沢スキー場",
+  "activity": "가라유자와",
   "jp": "GALA湯沢（GALA YUZAWA MOUNTAIN FIELD）",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Gala_Yuzawa_03.jpg/960px-Gala_Yuzawa_03.jpg",
@@ -1766,7 +1859,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "니가타 · 에치고유자와",
   "id": "yuzawakogen",
-  "name": "유자와고원 로프웨이 (대형 로프웨이 설원 공원)",
+  "name": "유자와 고원 스키장 파노라마 파크",
+  "mapQuery": "湯沢高原スキー場",
+  "activity": "유자와고원 로프웨이",
   "jp": "湯沢高原ロープウェイ（湯沢高原スキー場・パノラマパーク）",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Yuzawa_Kogen_Ski_Area.JPG/960px-Yuzawa_Kogen_Ski_Area.JPG",
@@ -1784,7 +1879,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "나가노 · 이이야마·노자와",
   "id": "nozawaonsen",
-  "name": "노자와 온천 (눈 쌓인 온천 마을 · 무료 공동탕)",
+  "name": "Ōyu Hot Spring",
+  "mapQuery": "野沢温泉 大湯",
+  "activity": "노자와 온천",
   "jp": "野沢温泉",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Nozawa_Onsen_01.jpg/960px-Nozawa_Onsen_01.jpg",
@@ -1802,7 +1899,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "이바라키 북부 · 다이고",
   "id": "fukuroda",
-  "name": "후쿠로다 폭포 + 겨울 라이트업 '다이고라이트'",
+  "name": "후쿠로다 폭포",
+  "mapQuery": "袋田の滝 茨城県久慈郡大子町",
   "jp": "袋田の滝・大子来人〜ダイゴライト〜",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Fukuroda_Falls_38.jpg/960px-Fukuroda_Falls_38.jpg",
@@ -1820,7 +1918,10 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "나가노 · 가루이자와",
   "id": "karuizawaxmas",
-  "name": "가루이자와 호시노 에어리어 크리스마스 (하루니레 테라스 · 고원교회 캔들 · 톤보노유)",
+  "name": "Harunire Terrace",
+  "mapQuery": "ハルニレテラス",
+  "activity": "가루이자와 호시노 에어리어 크리스마스",
+  "nearby": [["가루이자와 고원 교회", "軽井沢高原教会"], ["Tonbo-no-yu", "星野温泉 トンボの湯"]],
   "jp": "軽井沢星野エリア クリスマス（ハルニレテラス・軽井沢高原教会 星降る森のクリスマス・星野温泉 トンボの湯）",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Karuizawa_Kogen_Church%2C_Christmas.jpg/960px-Karuizawa_Kogen_Church%2C_Christmas.jpg",
@@ -1838,7 +1939,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "나가노 · 유다나카·시가고원",
   "id": "jigokudani",
-  "name": "지옥계곡 야생원숭이 공원 (온천 원숭이)",
+  "name": "지고쿠다니 야생 원숭이 공원",
+  "mapQuery": "Jigokudani Monkey Park",
   "jp": "地獄谷野猿公苑",
   "fit": "조건부",
   "img": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Jigokudani_hotspring_in_Nagano_Japan_001.jpg",
@@ -1856,7 +1958,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "니가타 · 사도섬",
   "id": "sadotarai",
-  "name": "사도섬 오기 타라이부네 (대야 배)",
+  "name": "리키야 관광기선",
+  "mapQuery": "Rikiya Kanko Kisen Sado",
+  "activity": "사도섬 오기 타라이부네",
   "jp": "佐渡・小木 たらい舟（力屋観光汽船）",
   "fit": "조건부",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/%E7%9F%A2%E5%B3%B6%E7%B5%8C%E5%B3%B6%E3%81%9F%E3%82%89%E3%81%84%E8%88%9F_-_panoramio.jpg/960px-%E7%9F%A2%E5%B3%B6%E7%B5%8C%E5%B3%B6%E3%81%9F%E3%82%89%E3%81%84%E8%88%9F_-_panoramio.jpg",
@@ -1874,7 +1978,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "니가타 · 에치고유자와 주변(쓰난·도카마치)",
   "id": "kiyotsukyo",
-  "name": "기요쓰쿄 협곡 터널 (설경 '빛의 동굴')",
+  "name": "Kiyotsu Gorge Tunnel / Tunnel of Light",
+  "mapQuery": "清津峡渓谷トンネル",
+  "activity": "기요쓰쿄 협곡 터널",
   "jp": "清津峡渓谷トンネル",
   "fit": "조건부",
   "img": "https://upload.wikimedia.org/wikipedia/commons/3/32/Kiyotsukyo_Summer.jpg",
@@ -1892,7 +1998,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "군마 · 시부카와·이카호",
   "id": "ikaho",
-  "name": "이카호 온천 (돌계단 온천가)",
+  "name": "이카호온센 이시단가이",
+  "mapQuery": "伊香保温泉 石段街",
   "jp": "伊香保温泉",
   "fit": "조건부",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Ikaho_Onsen_03.jpg/960px-Ikaho_Onsen_03.jpg",
@@ -1910,7 +2017,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "니가타 · 야히코",
   "id": "yahiko",
-  "name": "야히코산 로프웨이 (동해·사도 조망)",
+  "name": "Yahikoyama Ropeway Sanroku Station (Base Station)",
+  "mapQuery": "Yahiko Ropeway",
+  "activity": "야히코산 로프웨이",
   "jp": "弥彦山ロープウェイ",
   "fit": "백업",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Yahiko_Ropeway_-_Niigata_-_2026_Sept_22_various_01.jpg/960px-Yahiko_Ropeway_-_Niigata_-_2026_Sept_22_various_01.jpg",
@@ -1928,7 +2037,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "나가노~니가타 · 이이야마선",
   "id": "iiyamaline",
-  "name": "JR 이이야마선 폭설 구간 열차 여행",
+  "name": "나가노 역",
+  "mapQuery": "長野駅",
+  "activity": "이이야마선 열차 여행",
   "jp": "JR飯山線（長野〜十日町〜越後川口）",
   "fit": "백업",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Trains_at_Morimiyanohara_Station_-_Feb_22%2C_2011.jpg/960px-Trains_at_Morimiyanohara_Station_-_Feb_22%2C_2011.jpg",
@@ -1946,7 +2057,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "니가타 · 에치고유자와",
   "id": "ponshukan",
-  "name": "에치고유자와역 '폰슈칸' 사케 시음 + 사케 온천",
+  "name": "폰슈칸 에치고유자와역점",
+  "mapQuery": "ぽんしゅ館 越後湯沢驛店",
   "jp": "越後湯沢駅 ぽんしゅ館（利き酒番所・酒風呂 湯の沢）",
   "fit": "백업",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Echigo-Yuzawa_Station_2018.jpg/960px-Echigo-Yuzawa_Station_2018.jpg",
@@ -1964,7 +2076,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "west",
   "sub": "군마 · 다카사키",
   "id": "takasakiillum",
-  "name": "다카사키 빛의 페전트 (역 앞 일루미네이션)",
+  "name": "다카사키 역",
+  "mapQuery": "Takasaki Station Japan",
+  "activity": "다카사키 빛의 페전트 · 역 앞",
   "jp": "高崎光のページェント",
   "fit": "백업",
   "img": "",
@@ -1982,7 +2096,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "도쿄 23구 · 시부야",
   "id": "shibuyasky",
-  "name": "시부야 스카이 (옥상 야외 전망대)",
+  "name": "시부야 스카이",
+  "mapQuery": "SHIBUYA SKY",
   "jp": "SHIBUYA SKY（渋谷スクランブルスクエア）",
   "fit": "매우 잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Shibuya_scramble_square_sky_rooftop_couches_%2848995414602%29.jpg/960px-Shibuya_scramble_square_sky_rooftop_couches_%2848995414602%29.jpg",
@@ -2000,7 +2115,10 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "도쿄 23구 · 도쿄역·마루노우치",
   "id": "marunouchiillum",
-  "name": "마루노우치 일루미네이션 + KITTE 옥상정원",
+  "name": "Marunouchi Naka-Dori Ave",
+  "mapQuery": "丸の内仲通り 東京",
+  "activity": "마루노우치 일루미네이션",
+  "nearby": [["KITTE 가든", "KITTEガーデン 丸の内"]],
   "jp": "丸の内イルミネーション／KITTEガーデン",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Marunouchi_Illumination_2022_%2852646011207%29.jpg/960px-Marunouchi_Illumination_2022_%2852646011207%29.jpg",
@@ -2018,7 +2136,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "도쿄만 · 히노데·오다이바",
   "id": "tokyobaycruise",
-  "name": "도쿄만 크루즈 심포니",
+  "name": "심포니 크루즈",
+  "mapQuery": "シンフォニークルーズ 日の出ふ頭",
   "jp": "東京湾クルージング シンフォニー（日の出桟橋）",
   "fit": "매우 잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Rainbow-Bridge_%28%E3%83%AC%E3%82%A4%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%29_-_panoramio.jpg/960px-Rainbow-Bridge_%28%E3%83%AC%E3%82%A4%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%96%E3%83%AA%E3%83%83%E3%82%B8%29_-_panoramio.jpg",
@@ -2036,7 +2155,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "도쿄만 · 도요스",
   "id": "toyosusunset",
-  "name": "도요스 구루리 공원 일몰 + 수상버스",
+  "name": "도요스 구루리공원",
+  "mapQuery": "豊洲ぐるり公園",
   "jp": "豊洲ぐるり公園／東京都観光汽船（浅草〜豊洲）",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Toyosu_Gururi_Park.jpg/960px-Toyosu_Gururi_Park.jpg",
@@ -2054,7 +2174,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "도쿄 23구 · 하네다",
   "id": "hanedadeck",
-  "name": "하네다공항 제3터미널 전망 데크 (야간)",
+  "name": "하네다 공항 제3 터미널 전망대",
+  "mapQuery": "羽田空港 第3ターミナル 展望デッキ",
   "jp": "羽田空港 第3ターミナル 展望デッキ",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Haneda_Airport_Terminal_3_Observation_Deck.jpg/960px-Haneda_Airport_Terminal_3_Observation_Deck.jpg",
@@ -2072,7 +2193,10 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "도쿄 23구 · 롯폰기·시부야 (크리스마스 한정)",
   "id": "xmasillum",
-  "name": "롯폰기 케야키자카·미드타운·시부야 '푸른 동굴' 크리스마스 일루미네이션",
+  "name": "Roppongi Keyakizaka Dori",
+  "mapQuery": "六本木けやき坂通り",
+  "activity": "크리스마스 일루미네이션",
+  "nearby": [["도쿄 미드타운", "東京ミッドタウン 六本木"], ["Yoyogi Park Zelkova Avenue", "代々木公園 ケヤキ並木"]],
   "jp": "けやき坂イルミネーション／MIDTOWN CHRISTMAS／青の洞窟 SHIBUYA",
   "fit": "조건부",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Roppongi_Hills_Keyakizaka_Illumination_2024_%281%29.jpg/960px-Roppongi_Hills_Keyakizaka_Illumination_2024_%281%29.jpg",
@@ -2090,7 +2214,10 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "도쿄 23구 · 12/31 섣달그믐",
   "id": "nyezojoji",
-  "name": "12/31 조조지 제야의 종 + 도쿄타워",
+  "name": "조조지",
+  "mapQuery": "Zojo-ji Temple",
+  "activity": "제야의 종",
+  "nearby": [["도쿄 타워", "東京タワー 港区"]],
   "jp": "増上寺 除夜の鐘／東京タワー",
   "fit": "조건부",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Tokyo_Tower_path_next_to_Zojoji.jpg/960px-Tokyo_Tower_path_next_to_Zojoji.jpg",
@@ -2108,7 +2235,10 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "지바 · 보소 반도 서쪽 (노코기리야마)",
   "id": "nokogiriyama",
-  "name": "노코기리야마 로프웨이 + 도쿄만 페리",
+  "name": "산로쿠",
+  "mapQuery": "鋸山ロープウェー 山麓駅",
+  "activity": "노코기리야마 로프웨이 · 도쿄만 페리",
+  "nearby": [["Tokyo-Wan Ferry Kanaya Port Passenger Terminal", "金谷港フェリーターミナル"]],
   "jp": "鋸山ロープウェー／東京湾フェリー（金谷〜久里浜）",
   "fit": "매우 잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/View_of_Nokogiriyama_Ropeway%2C_crossing.jpg/960px-View_of_Nokogiriyama_Ropeway%2C_crossing.jpg",
@@ -2126,7 +2256,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "지바 · 조시·이누보사키",
   "id": "inubosaki",
-  "name": "이누보사키 등대 + 조시 전철",
+  "name": "이누보사키 등대",
+  "mapQuery": "犬吠埼灯台",
   "jp": "犬吠埼灯台／銚子電気鉄道",
   "fit": "매우 잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Cape_Inubo_06.jpg/960px-Cape_Inubo_06.jpg",
@@ -2144,7 +2275,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "지바 · 보소 반도 남단 (다테야마)",
   "id": "nojimazaki",
-  "name": "노지마자키 등대 + 다테야마 만 일몰",
+  "name": "노지마등대",
+  "mapQuery": "野島埼灯台",
   "jp": "野島埼灯台（南房総市白浜）",
   "fit": "조건부",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Nojimasakitodai0.jpg/960px-Nojimasakitodai0.jpg",
@@ -2162,7 +2294,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "도쿄만 · 아쿠아라인",
   "id": "umihotaru",
-  "name": "우미호타루 (도쿄만 한가운데 해상 휴게소)",
+  "name": "도쿄만 아쿠아라인 우미호타루",
+  "mapQuery": "海ほたるパーキングエリア",
   "jp": "海ほたるパーキングエリア",
   "fit": "조건부",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/UmihotaruPA.JPG/960px-UmihotaruPA.JPG",
@@ -2180,7 +2313,10 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "도쿄 섬 · 이즈오시마",
   "id": "izuoshima",
-  "name": "이즈오시마 당일치기 (제트선 + 미하라산 화산)",
+  "name": "오시마 섬",
+  "mapQuery": "伊豆大島",
+  "activity": "이즈오시마 당일치기",
+  "nearby": [["三原山", "Mount Mihara Oshima"]],
   "jp": "伊豆大島／三原山（東海汽船ジェット船）",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Mount_Mihara_%289609570317%29.jpg/960px-Mount_Mihara_%289609570317%29.jpg",
@@ -2198,7 +2334,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "이즈 반도 북·동부 · 아타미",
   "id": "hatsushima",
-  "name": "아타미 → 하쓰시마 섬 페리",
+  "name": "Hatsushima",
+  "mapQuery": "初島",
+  "activity": "아타미 → 하쓰시마 섬 페리",
   "jp": "初島（初島リゾートライン）",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Hatsushima_2015-04-23.jpg/960px-Hatsushima_2015-04-23.jpg",
@@ -2216,7 +2354,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "이즈 반도 북부 · 이즈노쿠니",
   "id": "izupanorama",
-  "name": "이즈노쿠니 파노라마 파크 로프웨이",
+  "name": "이즈 파노라마 파크",
+  "mapQuery": "伊豆パノラマパーク",
+  "activity": "이즈노쿠니 파노라마 파크 로프웨이",
   "jp": "伊豆パノラマパーク（葛城山ロープウェイ）",
   "fit": "매우 잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/View_of_Izunokuni_from_Katsuragiyama_Ropeway_%282006%29.jpg/960px-View_of_Izunokuni_from_Katsuragiyama_Ropeway_%282006%29.jpg",
@@ -2234,7 +2374,10 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "이즈 반도 동부 · 이토·이즈고원 (JR 이토선)",
   "id": "omuroyama",
-  "name": "오무로야마 리프트 + 조가사키 해안 현수교",
+  "name": "Mount Omuro Climbing Chairlifts",
+  "mapQuery": "大室山登山リフト",
+  "activity": "오무로야마 리프트 + 조가사키 해안 현수교",
+  "nearby": [["카도와키 현수교", "門脇吊橋 伊東市"]],
   "jp": "大室山登山リフト／城ヶ崎海岸（門脇吊橋）",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Omuroyama_-01.jpg/960px-Omuroyama_-01.jpg",
@@ -2252,7 +2395,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "가나가와 · 에노시마",
   "id": "enoshimaillum",
-  "name": "에노시마 시캔들 '쇼난의 보석' 일루미네이션",
+  "name": "에노시마 시 캔들",
+  "mapQuery": "江の島シーキャンドル",
+  "activity": "쇼난의 보석",
   "jp": "湘南の宝石（江の島シーキャンドル）",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Enoshima_Lighthouse_130809_1.jpg/960px-Enoshima_Lighthouse_130809_1.jpg",
@@ -2270,7 +2415,9 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "가나가와 · 요코하마·가와사키 (도쿄만)",
   "id": "factorycruise",
-  "name": "게이힌 공장 야경 크루즈",
+  "name": "아카렌가 페리 터미널",
+  "mapQuery": "ピア赤レンガ",
+  "activity": "게이힌 공장 야경 크루즈 · 요코하마 출발",
   "jp": "工場夜景ジャングルクルーズ（横浜）／川崎工場夜景屋形船",
   "fit": "조건부",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Chidori_Canal.jpg/960px-Chidori_Canal.jpg",
@@ -2288,7 +2435,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "야마나시 · 고후 분지 (후지산 전망)",
   "id": "hottarakashi",
-  "name": "홋타라카시 온천 (후지산·야경 노천탕)",
+  "name": "홋타라카시 온천",
+  "mapQuery": "ほったらかし温泉",
   "jp": "ほったらかし温泉（山梨市）",
   "fit": "조건부",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/%E3%81%BB%E3%81%A3%E3%81%9F%E3%82%89%E3%81%8B%E3%81%97%E6%B8%A9%E6%B3%89.JPG/960px-%E3%81%BB%E3%81%A3%E3%81%9F%E3%82%89%E3%81%8B%E3%81%97%E6%B8%A9%E6%B3%89.JPG",
@@ -2306,7 +2454,8 @@ td { border-bottom-color: var(--surface-2); }
   "region": "kanto",
   "sub": "도쿄만 · 도요스",
   "id": "senkyaku",
-  "name": "도요스 센캬쿠반라이",
+  "name": "도요스 센캬쿠반라이 (천객만래)",
+  "mapQuery": "豊洲 千客万来",
   "jp": "豊洲 千客万来",
   "fit": "잘 맞음",
   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/%E8%B1%8A%E6%B4%B2%E5%8D%83%E5%AE%A2%E4%B8%87%E6%9D%A5%E3%81%A8%E7%92%B0%E7%8A%B62%E5%8F%B7%E7%B7%9A.jpg/960px-%E8%B1%8A%E6%B4%B2%E5%8D%83%E5%AE%A2%E4%B8%87%E6%9D%A5%E3%81%A8%E7%92%B0%E7%8A%B62%E5%8F%B7%E7%B7%9A.jpg",
@@ -2323,64 +2472,64 @@ td { border-bottom-color: var(--surface-2); }
   ];
   // 일정: 날짜마다 고정 일정 + 후보 여러 개. 시간은 추정 (열차·버스 시간표는 다음 단계에서 링크·앞뒤 편과 함께 붙임)
   const DAYS = [
-    { d: "12/19", w: "토", h: "입국 · 셋이 시내", note: "입국일 · 셋이 시내 · A 패스 1일차", stay: "suis: リゾートカプセル桜木町 / A·B: 新横浜国際ホテル",
+    { d: "12/19", w: "토", h: "입국 · 셋이 시내", note: "입국일 · 셋이 시내 · A 패스 1일차", stay: "suis: 리조트 캡슐 사쿠라기초 / A·B: 신 요코하마 고쿠사이 호텔",
       fixed: [["✈","suis·B 에어부산 김해 → 나리타 (10:25 예상) · A 청주 → 나리타 11:55","발권 완료"]],
       cands: [
-        { k: "A", tag: "", title: "셋이 시내: 사쿠라이 차 + 스타벅스 리저브 로스터리 (A가 가고 싶은 곳)", steps: [["13:00","나리타 → 시부야 (약 1시간 20분, 추정) · A는 11:55 도착 후 입국·짐·패스 받기에 약 1시간 · A는 패스로 N'EX"],["14:30","Sakurai Japanese Tea Experience (오모테산도 스파이럴 5층 · 예약 · 토 L.O. 19:00)"],["16:30","스타벅스 리저브 로스터리 도쿄 (나카메구로 · 8:00~22:00 · 토·일은 당일 7:00부터 시간대 정리권)"],["19:00","나카메구로 → 도큐선으로 요코하마 숙소 (약 30~40분, 추정)"]], spots: [], cost: "차 코스 5,950엔~ / 차+화과자 2,500엔~", note: "suis가 미세스 가면 A·B 둘이 · 12/20에 가도 됨 · A 비행기가 늦으면 만날 곳 미리 정하기" },
-        { k: "B", tag: "go", title: "Mrs. GREEN APPLE 17:00 (표 구하면 · suis 혼자)", steps: [["10:25","나리타 도착 → 입국·짐 (suis·B 에어부산 10:25 예상 · A는 11:55 도착이라 기다리면 출발은 13:00쯤)"],["11:30","나리타 → 요코하마 (N'EX 또는 게이세이+JR, 약 1시간 30분 · A는 패스 · suis·B는 패스 밖)"],["13:30","셋이 점심 → A·B는 15시 전이면 신요코하마역 로커, suis는 사쿠라기초 캡슐에 짐"],["16:00","피아 아레나 MM 개장 (사쿠라기초에서 걸어서) · 17:00 공연"],["20:00","끝나면 A·B와 아카렌가 크리스마스 마켓에서 만나기 (21시 무렵까지)"]], spots: ["xmas"], cost: "티켓 15,000엔 + 교통 약 2,000~4,400엔", note: "공식 트레이드 ~12/16 11:59 · 못 구하면 셋이 시내" }
+        { k: "A", tag: "", title: "셋이 시내: Sakurai Japanese Tea Experience + 스타벅스 리저브 로스터리 도쿄 (A가 가고 싶은 곳)", steps: [["13:00","나리타 → 시부야 (약 1시간 20분, 추정) · A는 11:55 도착 후 입국·짐·패스 받기에 약 1시간 · A는 패스로 N'EX"],["14:30","Sakurai Japanese Tea Experience (오모테산도 스파이럴 5층 · 예약 · 토 L.O. 19:00)"],["16:30","스타벅스 리저브 로스터리 도쿄 (나카메구로 · 8:00~22:00 · 토·일은 당일 7:00부터 시간대 정리권)"],["19:00","나카메구로 → 도큐선으로 요코하마 숙소 (약 30~40분, 추정)"]], spots: [], cost: "차 코스 5,950엔~ / 차+화과자 2,500엔~", note: "suis가 미세스 가면 A·B 둘이 · 12/20에 가도 됨 · A 비행기가 늦으면 만날 곳 미리 정하기" },
+        { k: "B", tag: "go", title: "Mrs. GREEN APPLE 17:00 (표 구하면 · suis 혼자)", steps: [["10:25","나리타 도착 → 입국·짐 (suis·B 에어부산 10:25 예상 · A는 11:55 도착이라 기다리면 출발은 13:00쯤)"],["11:30","나리타 → 요코하마 (N'EX 또는 게이세이+JR, 약 1시간 30분 · A는 패스 · suis·B는 패스 밖)"],["13:30","셋이 점심 → A·B는 15시 전이면 신요코하마역 로커, suis는 리조트 캡슐 사쿠라기초에 짐"],["16:00","피아 아레나 MM 개장 (사쿠라기초에서 걸어서) · 17:00 공연"],["20:00","끝나면 A·B와 아카렌가 크리스마스 마켓에서 만나기 (21시 무렵까지)"]], spots: ["xmas"], cost: "티켓 15,000엔 + 교통 약 2,000~4,400엔", note: "공식 트레이드 ~12/16 11:59 · 못 구하면 셋이 시내" }
       ] },
-    { d: "12/20", w: "일", h: "셋이 시내", note: "셋이 시내 · A 패스 2일차", stay: "新横浜国際ホテル (2인)",
+    { d: "12/20", w: "일", h: "셋이 시내", note: "셋이 시내 · A 패스 2일차", stay: "신 요코하마 고쿠사이 호텔 (suis·A) / B: R&B호텔 신요코하마에키마에",
       fixed: [["🎤","tuki. × 星街すいせい · K아레나 요코하마 · 개장 16:00 / 시작 17:30","결제함 9,900엔"]],
       cands: [
-        { k: "A", tag: "", title: "셋이 시내: 스타벅스 리저브 로스터리 + 사쿠라이 차 → 공연 (A가 가고 싶은 곳)", steps: [["08:00","스타벅스 리저브 로스터리 도쿄 (나카메구로 · 8:00 개장 · 일요일은 당일 7:00부터 시간대 정리권, 미리 예약은 안 됨)"],["11:00","Sakurai Japanese Tea Experience (오모테산도 · 카운터 8석 · 예약)"],["13:00","점심 → 요코하마로 (약 40분, 추정)"],["15:30","K아레나 (suis 공연)"]], spots: [], cost: "차 코스 5,950엔~ / 차+화과자 2,500엔~", note: "12/19에 갔으면 시내 다른 곳 · 신요코하마 → 나카메구로는 도큐선 약 30분 (추정)" }
+        { k: "A", tag: "", title: "셋이 시내: 스타벅스 리저브 로스터리 도쿄 + Sakurai Japanese Tea Experience → 공연 (A가 가고 싶은 곳)", steps: [["08:00","스타벅스 리저브 로스터리 도쿄 (나카메구로 · 8:00 개장 · 일요일은 당일 7:00부터 시간대 정리권, 미리 예약은 안 됨)"],["11:00","Sakurai Japanese Tea Experience (오모테산도 · 카운터 8석 · 예약)"],["13:00","점심 → 요코하마로 (약 40분, 추정)"],["15:30","K아레나 요코하마 (suis 공연)"]], spots: [], cost: "차 코스 5,950엔~ / 차+화과자 2,500엔~", note: "12/19에 갔으면 시내 다른 곳 · 신요코하마 → 나카메구로는 도큐선 약 30분 (추정)" }
       ] },
-    { d: "12/21", w: "월", h: "셋이 우쓰노미야 구경", note: "셋이 우쓰노미야 구경 · A 패스 3일차 · B는 밤에 신요코하마로", stay: "東横INN 宇都宮駅前1 (예정 · 예약은 아직 12/21~26 그대로)",
+    { d: "12/21", w: "월", h: "셋이 우쓰노미야 구경", note: "셋이 우쓰노미야 구경 · A 패스 3일차 · B는 밤에 신요코하마로", stay: "토요코인 우쓰노미야 에키마에1 (예정 · 예약은 아직 12/21~26 그대로) / B: R&B호텔 신요코하마에키마에",
       fixed: [["🚄","신요코하마 → (JR 요코하마선·게이힌토호쿠선) 도쿄 → 도호쿠 신칸센 우쓰노미야 (약 1시간 40분 · A는 패스 · suis는 패스 시작 전이라 약 5,500엔 추정 · B는 패스 없음, 밤에 신요코하마로 돌아감)","이동"]],
       cands: [
-        { k: "A", tag: "", title: "우쓰노미야 구경 (셋이)", steps: [["09:30","신요코하마 출발 (약 1시간 40분)"],["11:30","우쓰노미야 도착 · 숙소에 짐 · 교자 점심"],["오후","우쓰노미야 구경"],["저녁","B는 신요코하마로 (보통열차 약 2시간, 추정)"]], spots: ["ashikagaillum"], cost: "", note: "저녁에 아시카가 플라워파크 일루미네이션도 가능 (오야마 경유 약 1시간 · 입장 약 1,500엔)" }
+        { k: "A", tag: "", title: "우쓰노미야 구경 (셋이)", steps: [["09:30","신요코하마 출발 (약 1시간 40분)"],["11:30","우쓰노미야 도착 · 숙소에 짐 · 교자 점심"],["오후","우쓰노미야 구경"],["저녁","B는 신요코하마로 (보통열차 약 2시간, 추정)"]], spots: ["ashikagaillum"], cost: "", note: "저녁에 아시카가 플라워 파크 일루미네이션도 가능 (오야마 경유 약 1시간 · 입장 약 1,500엔)" }
       ] },
-    { d: "12/22", w: "화", h: "B 귀국 · 낮 미정", pass: 1, note: "B 귀국 · 낮 미정 + tayori · suis 패스 1일차", stay: "東横INN 宇都宮駅前1 (예정)",
+    { d: "12/22", w: "화", h: "B 귀국 · 낮 미정", pass: 1, note: "B 귀국 · 낮 미정 + tayori · suis 패스 1일차", stay: "토요코인 우쓰노미야 에키마에1 (예정)",
       fixed: [["✈","B 귀국: 나리타 11:25 → 김해 (에어부산 · 시각 확인 필요) · 신요코하마에서 아침 일찍 출발","발권 완료"],["🚄","가는 길: 우쓰노미야 → 도쿄 (신칸센 약 50분, 패스) → 유라쿠초선 도요스",""],["🎤","tayori LIVE “Mirage” · 도요스 PIT · 18:00 개장 / 19:00 시작 · 끝 21:00쯤","표 아직 안 삼"],["🚄","돌아오기: 도쿄 22:00 なすの277 → 우쓰노미야 22:53 (막차 22:24 なすの279 → 23:14, 패스) · 막차 놓치면 도쿄 근처 1박 (약 1만 엔, 추정)","좌석 아직"]],
       cands: [] },
-    { d: "12/23", w: "수", h: "센다이 북쪽 (고민 중)", pass: 1, note: "센다이 북쪽 고민 중 (12/12 니가타는 12/30으로)", stay: "① 센다이 또는 ② 우쓰노미야 (숙소 나누기 미정 · 예약은 둘 다 12/21~26)",
+    { d: "12/23", w: "수", h: "센다이 북쪽 (고민 중)", pass: 1, note: "센다이 북쪽 고민 중 (12/12 니가타는 12/30으로)", stay: "① 토요코인 센다이 니시구치 히로세 도오리 또는 ② 토요코인 우쓰노미야 에키마에1 (숙소 나누기 미정 · 예약은 둘 다 12/21~26)",
       fixed: [["🚄","12/25 후보 중에서 · 우쓰노미야 → 센다이 (신칸센 약 50분, 추정 · 패스) · 리조트 시라카미는 12/25만 운행",""]],
       cands: [] },
-    { d: "12/24", w: "목", h: "아오모리", pass: 1, note: "아오모리 (12/9 계획) · 크리스마스이브 · 센다이 → 신아오모리 하야부사 약 1시간 30분 (추정)", stay: "東横INN 仙台西口広瀬通",
+    { d: "12/24", w: "목", h: "아오모리", pass: 1, note: "아오모리 (12/9 계획) · 크리스마스이브 · 센다이 → 신아오모리 하야부사 약 1시간 30분 (추정)", stay: "토요코인 센다이 니시구치 히로세 도오리",
       fixed: [],
       cands: [
         { k: "A", tag: "", title: "쓰가루 스토브 열차 + 히로사키 겨울 벚꽃 라이트업", steps: [["07:00","센다이 → 하야부사 신아오모리 → 히로사키"],["11:00","고노선 → 고쇼가와라 → 스토브 열차"],["15:00","히로사키로 돌아옴"],["17:00","히로사키 공원 겨울 벚꽃 라이트업"],["19:30","신아오모리 → 센다이 (밤 늦게)"]], spots: ["tsugaru-stove","hirosaki-winter-sakura"], cost: "스토브 열차권 1,000엔 + 쓰가루 철도 운임", note: "긴 하루" }
       ] },
-    { d: "12/25", w: "금", h: "센다이 북쪽 (고민 중)", pass: 1, note: "센다이 북쪽 (고민 중)", stay: "東横INN 仙台西口広瀬通",
+    { d: "12/25", w: "금", h: "센다이 북쪽 (고민 중)", pass: 1, note: "센다이 북쪽 (고민 중)", stay: "토요코인 센다이 니시구치 히로세 도오리",
       fixed: [],
       cands: [
         { k: "A", tag: "", title: "리조트 시라카미 5호 (동해 노을)", steps: [["09:30","센다이 → 고마치 아키타 (약 2시간 20분)"],["14:00","리조트 시라카미 5호 (아키타 14:00 → 아오모리 19:37)"],["16:30","해안 노을"],["20:00","신아오모리 → 센다이 (밤 늦게)"]], spots: ["resort-shirakami"], cost: "패스 + 지정석 무료", note: "12/25는 1·4·5호 운행 · 강풍 운휴 잦음" },
-        { k: "B", tag: "", title: "뇨토 온천 + 다자와코", steps: [["08:00","센다이 → 고마치 다자와코 (약 1시간 10분)"],["09:30","버스 약 50분 → 쓰루노유 등 설경 노천탕"],["14:00","다자와코 호반"],["17:00","센다이 복귀"],["18:00","빛의 페이젠트"]], spots: ["nyuto-onsen","lake-tazawa","sendaipageant"], cost: "버스·입욕 약 2,700엔 (추정)", note: "쓰루노유 마중 전화 확인 (할 일 · 선택)" },
-        { k: "C", tag: "", title: "모가미강 뱃놀이 + 나루코 온천", steps: [["07:30","센다이 → 후루카와 → 리쿠우토선 → 신조 (약 3시간)"],["11:30","리쿠우사이선 → 후루쿠치"],["12:50","모가미강 고타쓰 배 (약 1시간) → 草薙에서 버스로 후루쿠치"],["15:00","신조 → 리쿠우토선 나루코온센 공동탕"],["18:30","센다이 복귀"]], spots: ["mogamikyo","naruko"], cost: "배 3,200엔 + 입욕 약 500엔", note: "배·버스 시각은 전화로 확인 (할 일 · 선택)" },
-        { k: "D", tag: "", title: "하나마키 온천 (반나절)", steps: [["09:00","센다이 → 신하나마키"],["10:30","오사와 온천 강변 노천탕"],["15:00","센다이 복귀"],["18:00","빛의 페이젠트"]], spots: ["osawa-onsen","sendaipageant"], cost: "", note: "여유 있는 날" },
+        { k: "B", tag: "", title: "뉴토온천향 츠루노유 온천 + 다자와 호", steps: [["08:00","센다이 → 고마치 다자와코 (약 1시간 10분)"],["09:30","버스 약 50분 → 뉴토온천향 츠루노유 온천 등 설경 노천탕"],["14:00","다자와 호 호반"],["17:00","센다이 복귀"],["18:00","빛의 페이젠트"]], spots: ["nyuto-onsen","lake-tazawa","sendaipageant"], cost: "버스·입욕 약 2,700엔 (추정)", note: "쓰루노유 마중 전화 확인 (할 일 · 선택)" },
+        { k: "C", tag: "", title: "모가미강 뱃놀이 + 나루코 온천", steps: [["07:30","센다이 → 후루카와 → 리쿠우토선 → 신조 (약 3시간)"],["11:30","리쿠우사이선 → 후루쿠치"],["12:50","모가미강 고타쓰 배 (약 1시간) → 草薙에서 버스로 후루쿠치"],["15:00","신조 → 리쿠우토선 나루코온센 공동탕 (Taki no Yu 등)"],["18:30","센다이 복귀"]], spots: ["mogamikyo","naruko"], cost: "배 3,200엔 + 입욕 약 500엔", note: "배·버스 시각은 전화로 확인 (할 일 · 선택)" },
+        { k: "D", tag: "", title: "하나마키 온천 (반나절)", steps: [["09:00","센다이 → 신하나마키"],["10:30","Osawa Onsen - Tojiya 강변 노천탕"],["15:00","센다이 복귀"],["18:00","빛의 페이젠트"]], spots: ["osawa-onsen","sendaipageant"], cost: "", note: "여유 있는 날" },
         { k: "E", tag: "", title: "오나가와 바다 온천", steps: [["11:30","센다이 도착 · 점심"],["13:00","센세키토호쿠 라인·이시노마키선 오나가와 (약 1시간 30분)"],["15:00","역 안 온천 + 바닷가 노을"],["18:30","센다이 복귀 → 페이젠트"]], spots: ["onagawa","sendaipageant"], cost: "온천 약 500엔", note: "" }
       ] },
-    { d: "12/26", w: "토", h: "", pass: 1, note: "CDJ · A와", stay: "ホテルサンルート千葉 (A와 2인실 · 신치바)",
-      fixed: [["🚄","아침 센다이 → 도쿄 (신칸센 · 패스 예정 기간이라 둘 다 패스) → 지바 선루트에 캐리어 → 가이힌마쿠하리","이동"],["🎤","COUNTDOWN JAPAN Day1 · 마쿠하리 멧세 · 입장 9:30 / 12:00~20:40 · 꼭: 星街すいせい · Creepy Nuts · NOMELON NOLEMON","결제함"]],
+    { d: "12/26", w: "토", h: "", pass: 1, note: "CDJ · A와", stay: "호텔 선루트 지바 (A와 2인실 · 신치바)",
+      fixed: [["🚄","아침 센다이 → 도쿄 (신칸센 · 패스 예정 기간이라 둘 다 패스) → 호텔 선루트 지바에 캐리어 → 가이힌마쿠하리","이동"],["🎤","COUNTDOWN JAPAN Day1 · 마쿠하리 멧세 · 입장 9:30 / 12:00~20:40 · 꼭: 星街すいせい · Creepy Nuts · NOMELON NOLEMON","결제함"]],
       cands: [
-        { k: "A", tag: "", title: "CDJ 끝까지", steps: [["08:00","센다이 → 도쿄 (신칸센 약 1시간 30분, 패스)"],["09:40","도쿄 → 지바 (소부선 쾌속 약 40분, 패스) · 선루트 지바에 캐리어 맡기기"],["10:40","지바 → 가이힌마쿠하리 (약 20~30분, 패스)"],["11:15","입장 · 12:00 시작 · 첫 필수 무대 13:10 스이세이"],["20:40","끝 → 선루트 지바 (약 30분 + 역 혼잡 20~30분)"]], spots: [], cost: "", note: "스이세이 13:10 GALAXY · Creepy Nuts 18:40 EARTH · NOMELON NOLEMON 20:00 COSMO (ヨルシカ 19:45와 겹침)" }
+        { k: "A", tag: "", title: "CDJ 끝까지", steps: [["08:00","센다이 → 도쿄 (신칸센 약 1시간 30분, 패스)"],["09:40","도쿄 → 지바 (소부선 쾌속 약 40분, 패스) · 호텔 선루트 지바에 캐리어 맡기기"],["10:40","지바 → 가이힌마쿠하리 (약 20~30분, 패스)"],["11:15","입장 · 12:00 시작 · 첫 필수 무대 13:10 스이세이"],["20:40","끝 → 호텔 선루트 지바 (약 30분 + 역 혼잡 20~30분)"]], spots: [], cost: "", note: "스이세이 13:10 GALAXY · Creepy Nuts 18:40 EARTH · NOMELON NOLEMON 20:00 COSMO (ヨルシカ 19:45와 겹침)" }
       ] },
-    { d: "12/27", w: "일", h: "낮 미정", pass: 1, note: "A와 · 낮 미정", stay: "ホテルサンルート千葉 (2인실)",
-      fixed: [["🎤","ロクデナシ · LINE CUBE SHIBUYA · 개장 16:00 / 시작 17:00","결제함 9,380엔"]],
+    { d: "12/27", w: "일", h: "낮 미정", pass: 1, note: "A와 · 낮 미정", stay: "호텔 선루트 지바 (2인실)",
+      fixed: [["🎤","ロクデナシ · 시부야 공회당 (LINE CUBE SHIBUYA) · 개장 16:00 / 시작 17:00","결제함 9,380엔"]],
       cands: [] },
-    { d: "12/28", w: "월", h: "A 귀국 · 도호쿠 남쪽 (고민 중)", pass: 1, note: "A 귀국 (A 패스 마지막 날) · 이후 혼자 · 도호쿠 남쪽 고민 중", stay: "東横INN 千葉駅前 (혼자 · 6,056엔)",
+    { d: "12/28", w: "월", h: "A 귀국 · 도호쿠 남쪽 (고민 중)", pass: 1, note: "A 귀국 (A 패스 마지막 날) · 이후 혼자 · 도호쿠 남쪽 고민 중", stay: "토요코 인 지바에키마에 (혼자 · 6,056엔)",
       fixed: [],
       cands: [
         { k: "A", tag: "", title: "다다미선 설경 열차", steps: [["07:00","지바 → 도쿄 → 고리야마 → 아이즈와카마쓰 (패스)"],["10:00","다다미선 (설국 협곡·다리)"],["18:00","지바로 (늦게)"]], spots: ["tadamiline"], cost: "패스 범위", note: "하루 몇 편 안 돼서 시간표가 핵심 · 관광 탭의 직통 시각과 맞춰 볼 것 (확인 필요)" }
       ] },
-    { d: "12/29", w: "화", h: "", pass: 1, note: "CDJ · 혼자", stay: "東横INN 戸田公園 (이날부터 3박)",
+    { d: "12/29", w: "화", h: "", pass: 1, note: "CDJ · 혼자", stay: "토요코인 사이타마 토다코엔 에키 니시구치 (이날부터 3박)",
       fixed: [["🎤","COUNTDOWN JAPAN Day3 · 마쿠하리 멧세 · 12:00~ · 꼭: Eve · tuki. · amazarashi · TAKU INOUE × 超かぐや姫!","결제함"]],
       cands: [
-        { k: "A", tag: "", title: "CDJ 하루 (숙소 옮기는 날)", steps: [["08:30","지바 에키마에 체크아웃 · 밤에 찾을 수 있으면 프런트에, 아니면 지바역 로커에 맡기기"],["09:30","지바 → 가이힌마쿠하리 (약 20~30분) · 입장"],["20:40","종료 → 지바에서 캐리어 찾기 → 도다코엔 (약 1시간 20분, 추정) · 숙소 23시쯤"]], spots: [], cost: "", note: "클로크 안 삼 (12/8) · 지바 들러서 캐리어 찾고 도다코엔 · 늦은 체크인 미리 알리기" }
+        { k: "A", tag: "", title: "CDJ 하루 (숙소 옮기는 날)", steps: [["08:30","토요코 인 지바에키마에 체크아웃 · 밤에 찾을 수 있으면 프런트에, 아니면 지바역 로커에 맡기기"],["09:30","지바 → 가이힌마쿠하리 (약 20~30분) · 입장"],["20:40","종료 → 지바에서 캐리어 찾기 → 도다코엔 (약 1시간 20분, 추정) · 숙소 23시쯤"]], spots: [], cost: "", note: "클로크 안 삼 (12/8) · 지바 들러서 캐리어 찾고 도다코엔 · 늦은 체크인 미리 알리기" }
       ] },
-    { d: "12/30", w: "수", h: "니가타 당일치기", pass: 1, note: "혼자 · 니가타 당일치기", stay: "東横INN 戸田公園",
+    { d: "12/30", w: "수", h: "니가타 당일치기", pass: 1, note: "혼자 · 니가타 당일치기", stay: "토요코인 사이타마 토다코엔 에키 니시구치",
       fixed: [["🚄","니가타: 도다코엔 → 오미야 (사이쿄선 약 15분) → 조에쓰 신칸센 니가타 (약 1시간 40분) · 모두 추정 · 패스",""]],
       cands: [] },
-    { d: "12/31", w: "목", h: "나가노 당일치기 · 일찍 복귀", pass: 1, note: "일본 마지막 밤 · 나가노 당일치기 · 다음 날 07:50 출발", stay: "東横INN 戸田公園 (예약함)",
+    { d: "12/31", w: "목", h: "나가노 당일치기 · 일찍 복귀", pass: 1, note: "일본 마지막 밤 · 나가노 당일치기 · 다음 날 07:50 출발", stay: "토요코인 사이타마 토다코엔 에키 니시구치 (예약함)",
       fixed: [["🚄","나가노: 도다코엔 → 오미야 (사이쿄선 약 15분) → 호쿠리쿠 신칸센 나가노 (약 1시간 10분) · 모두 추정 · 패스",""]],
       cands: [] },
     { d: "1/1", w: "금", h: "귀국", note: "귀국 · 설날", stay: "—",
@@ -2391,6 +2540,16 @@ td { border-bottom-color: var(--surface-2); }
   ];
   const TT = {"1/1|A":{"title":"도다코엔 → 나리타공항 (11:25 출발, 09:25 공항 도착 목표, 휴일 시각표)","feasible":"가능","verdict":"추천은 07:50 출발 → 닛포리 08:25 스카이라이너117号 → 09:09 나리타공항(2,820엔, 환승 2회). 한 편 늦은 08:10 출발 → 스카이라이너19号 09:25 도착도 가능. N'EX는 도쿄역 07:56 7号(→09:02)를 타려면 07:10 전후 출발이라 불리하고, 9号는 09:29 도착. 12/19에 N'EX 왕복권을 샀다면 N'EX 쪽이 유리.","steps":[["07:50","도다코엔 사이쿄선(新宿行) → 아카바네 환승 게이힌토호쿠선 → 08:16 닛포리"],["08:25","닛포리 게이세이 스카이라이너117号(전석 지정, 미리 예매) → 09:09 나리타공항(제1터미널)"],["09:15","에어부산 체크인 (11:25 출발)"]],"legs":[{"from":"戸田公園","to":"日暮里","name":"埼京線 → 赤羽 京浜東北線(大船行)","dep":"07:50","arr":"08:16","pass":"패스 밖","fare":"253엔","prev":"07:41 → 池袋 山手線 → 08:16","next":"08:10 → 08:36 (스카이라이너19号 연결)","link":"https://transit.yahoo.co.jp/search/result?from=%E6%88%B8%E7%94%B0%E5%85%AC%E5%9C%92&to=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%28%E9%89%84%E9%81%93%29&y=2027&m=01&d=01&hh=09&m1=2&m2=5&type=4&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1&via=%E6%97%A5%E6%9A%AE%E9%87%8C","note":"1/1 휴일 시각표. 닛포리 JR→게이세이 환승 개찰 바로 연결, 여유 9분"},{"from":"日暮里","to":"成田空港(鉄道)","name":"京成 スカイライナー117号","dep":"08:25","arr":"09:09","pass":"패스 밖","fare":"2,567엔(운임 1,267+지정 1,300)","prev":"08:05 スカイライナー15号 → 08:44","next":"08:45 スカイライナー19号 → 09:25 / 09:05 21号 → 09:44(늦음)","link":"https://transit.yahoo.co.jp/search/result?from=%E6%97%A5%E6%9A%AE%E9%87%8C&to=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%28%E9%89%84%E9%81%93%29&y=2027&m=01&d=01&hh=08&m1=0&m2=0&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1","note":"설날 아침 수요 많을 수 있어 사전 예매 권장"},{"from":"東京","to":"成田空港(鉄道)","name":"[대안] JR 特急 成田エクスプレス9号","dep":"08:30","arr":"09:29","pass":"패스 밖","fare":"3,138엔(東京 기준 운임 1,408+지정 1,730), 도다코엔부터 통산 약 3,400엔(추정)","prev":"07:56 N'EX7号 → 09:02 (도다코엔 07:10경 출발 필요)","next":"(N'EX 다음 편 약 30분 뒤, 링크)","link":"https://transit.yahoo.co.jp/search/result?from=%E6%9D%B1%E4%BA%AC&to=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%28%E9%89%84%E9%81%93%29&y=2027&m=01&d=01&hh=08&m1=3&m2=0&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1","note":"도다코엔 07:35 → 08:10 도쿄(아카바네 환승). 도쿄역 N'EX 승강장(지하 5층 소부선)까지 도보 10~15분. N'EX 왕복권 소지 시 추가요금 없음(확인 필요)"},{"from":"戸田公園","to":"成田空港(鉄道)","name":"[최저가] 埼京線 → 武蔵浦和 武蔵野線 → 東松戸 京成アクセス特急","dep":"07:19","arr":"08:59","pass":"패스 밖","fare":"1,668엔","prev":"07:15 → 日暮里 경유 アクセス特急 → 08:59(1,520엔)","next":"(링크)","link":"https://transit.yahoo.co.jp/search/result?from=%E6%88%B8%E7%94%B0%E5%85%AC%E5%9C%92&to=%E6%88%90%E7%94%B0%E7%A9%BA%E6%B8%AF%28%E9%89%84%E9%81%93%29&y=2027&m=01&d=01&hh=09&m1=2&m2=5&type=4&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=0&hb=1&lb=1&sr=1","note":"특급요금 없음, 환승 2회"}],"costOutsidePass":"스카이라이너 루트 2,820엔 (N'EX 약 3,400엔 추정 / 최저가 1,668엔)","checked":"2026-10-27 Yahoo!路線情報(2027/1/1 휴일 시각표로 검색)"}};
   // ===== 관광 렌더링 =====
+  const stayLinks = [...document.querySelectorAll('#stay h3 .map-name')];
+  const staySummary = stay => stay.replace(/ \(예정 · [^)]*\)/g, ' (예정)').replace(/ \((?!예정\))[^)]*\)/g, '');
+  function stayHTML(stay) {
+    let text = esc(stay);
+    for (const a of stayLinks) {
+      const name = a.textContent.replace(/ ↗$/, '');
+      text = text.replace(esc(name), () => a.outerHTML);
+    }
+    return text;
+  }
   const SPOT = Object.fromEntries(SPOTS.map(s => [s.id, s]));
   const REGION = { yoko: '요코하마 (12/19~20)', south: '남부 도호쿠 · 미야기·야마가타·후쿠시마', north: '북부 도호쿠 · 이와테·아키타·아오모리', west: '니가타·나가노·북간토', kanto: '도쿄·간토 근교 (12/26~31)' };
   const FITCLS = { '매우 잘 맞음': 'ok', '잘 맞음': 'info', '조건부': 'warn', '백업': '' };
@@ -2401,11 +2560,16 @@ td { border-bottom-color: var(--surface-2); }
   try { PICKS = JSON.parse(localStorage.getItem('trip-picks') || '{}'); } catch (e) {}
   const savePicks = () => { try { localStorage.setItem('trip-picks', JSON.stringify(PICKS)); } catch (e) {} renderPicked(); };
   const pickBtn = (key, label) => `<button type="button" class="pick-btn" data-pick="${key}" aria-pressed="${!!PICKS[key]}" title="가고 싶어요">${PICKS[key] ? '★ 가고 싶어요' : '☆ 가고 싶어요'}</button>`;
+  function mapName(name, query) {
+    return `<a class="map-name" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;hl=ko&amp;query=${encodeURIComponent(query)}">${esc(name)} ↗</a>`;
+  }
   function spotCard(s) {
     return `<article class="spot" id="spot-${s.id}">
       ${s.img ? `<img src="${s.img}" alt="${esc(s.name)}" loading="lazy">` : '<div class="noimg">사진 없음</div>'}
       <div class="body">
-        <div class="top"><h3>${esc(s.name)}</h3><span class="chip ${FITCLS[s.fit] || ''}">${esc(s.fit)}</span></div>
+        <div class="top"><h3>${mapName(s.name, s.mapQuery)}</h3><span class="chip ${FITCLS[s.fit] || ''}">${esc(s.fit)}</span></div>
+        ${s.activity ? `<b>${esc(s.activity)}</b>` : ''}
+        ${s.nearby ? `<div class="places">${s.nearby.map(([name, query]) => mapName(name, query)).join('')}</div>` : ''}
         <div>${pickBtn('s:' + s.id)}</div>
         <div class="jp">${esc(s.jp)} · ${esc(s.sub)}</div>
         <p><b>뭐 하는 곳</b> ${esc(s.what)}</p>
@@ -2439,7 +2603,7 @@ td { border-bottom-color: var(--surface-2); }
   const TAGTXT = { go: '공연 갈 때', nogo: '공연 안 갈 때' };
   function spotMini(id) {
     const s = SPOT[id]; if (!s) return '';
-    return `<a class="mini-spot" href="#spots" data-spot="${s.id}">${s.img ? `<img src="${s.img}" alt="${esc(s.name)}" loading="lazy">` : '<div class="noimg">사진 없음</div>'}<span><b>${esc(s.name)}</b><br><span class="note">${esc(s.what)}</span></span></a>`;
+    return `<a class="mini-spot" href="#spots" data-spot="${s.id}">${s.img ? `<img src="${s.img}" alt="${esc(s.name)}" loading="lazy">` : '<div class="noimg">사진 없음</div>'}<span><b>${esc(s.name)}${s.activity ? " · " + esc(s.activity) : ""}</b><br><span class="note">${esc(s.what)}</span></span></a>`;
   }
   const FEASCLS = { '가능': 'ok', '조건부': 'warn', '어려움': 'bad' };
   function legsHTML(t) {
@@ -2456,6 +2620,22 @@ td { border-bottom-color: var(--surface-2); }
       ${t.costOutsidePass ? `<div class="note" style="margin-top:6px">패스 밖 비용: ${esc(t.costOutsidePass)}</div>` : ''}${vHTML}
       ${t.checked ? `<div class="note">확인: ${esc(t.checked)}</div>` : ''}`;
   }
+  const itineraryPlaces = {
+    "Sakurai Japanese Tea Experience": "櫻井焙茶研究所",
+    "스타벅스 리저브 로스터리 도쿄": "スターバックス リザーブ ロースタリー 東京",
+    "도요스 PIT": "豊洲PIT",
+    "K아레나 요코하마": "Kアリーナ横浜",
+    "시부야 공회당": "LINE CUBE SHIBUYA",
+    "마쿠하리 멧세": "幕張メッセ",
+    "피아 아레나 MM": "Pia Arena MM Yokohama"
+};
+  function itineraryText(text) {
+    let result = esc(text);
+    for (const [name, query] of Object.entries(itineraryPlaces)) {
+      if (text.includes(name)) result = result.replace(esc(name), () => mapName(name, query));
+    }
+    return result;
+  }
   function candHTML(c, day) {
     const t = TT[day + '|' + c.k];
     const steps = t && t.steps && t.steps.length ? t.steps : c.steps;
@@ -2463,8 +2643,9 @@ td { border-bottom-color: var(--surface-2); }
     return `<div class="cand ${c.tag || ''}">
       <div class="cand-h"><span class="ck">${c.k}</span><b>${esc(c.title)}</b>${pickBtn('c:' + day + '|' + c.k)}${c.tag ? `<span class="chip ${c.tag === 'go' ? 'gig' : 'info'}">${TAGTXT[c.tag]}</span>` : ''}${t ? `<span class="chip ${FEASCLS[t.feasible] || ''}">시간표 확인 · ${esc(t.feasible || '')}</span>` : '<span class="chip">시간 추정</span>'}</div>
       ${t && t.verdict ? `<div class="verdict">${esc(t.verdict)}</div>` : ''}
-      <ol class="steps">${steps.map(([tm, x]) => `<li><span class="t">${esc(tm)}</span><span>${esc(x)}</span></li>`).join('')}</ol>
+      <ol class="steps">${steps.map(([tm, x]) => `<li><span class="t">${esc(tm)}</span><span>${itineraryText(x)}</span></li>`).join('')}</ol>
       ${c.cost || c.note ? `<div class="note">${c.cost ? '비용: ' + esc(c.cost) : ''}${c.cost && c.note ? ' · ' : ''}${esc(c.note || '')}</div>` : ''}
+      ${photos.length ? `<div class="places">${photos.map(id => mapName(SPOT[id].name, SPOT[id].mapQuery)).join('')}</div>` : ''}
       ${photos.length ? `<details class="fold"><summary>사진·설명 (${photos.length})</summary><div class="mini-spots">${photos.map(spotMini).join('')}</div></details>` : ''}
       ${t ? `<details class="fold"><summary>열차·버스 시간표 (${(t.legs || []).length}구간 · 앞뒤 편 · 링크)</summary>${legsHTML(t)}</details>` : '<details class="fold"><summary>열차·버스 시간표</summary><p class="note">아직 조사 전. 위 시간은 추정.</p></details>'}
     </div>`;
@@ -2472,9 +2653,9 @@ td { border-bottom-color: var(--surface-2); }
   function dayHTML(x, i) {
     return `<article class="day2${x.pass ? ' passday' : ''}" data-i="${i}">
       <header><h3>${x.d} (${x.w})</h3><span class="note">${esc(x.note)}${x.pass ? ' · <span class="chip pass">패스</span>' : ''}</span></header>
-      ${x.fixed.length ? `<div class="fixed">${x.fixed.map(([ic, tx, st]) => `<div class="fx"><span class="ic">${ic}</span><span>${esc(tx)}</span>${st ? `<span class="chip ${/아직|안 삼|확인 필요|예약 전|미정/.test(st) ? 'warn' : /결제|예약함|발권/.test(st) ? 'ok' : ''}">${esc(st)}</span>` : ''}</div>`).join('')}</div>` : '<div class="fixed empty note">고정 일정 없음</div>'}
+      ${x.fixed.length ? `<div class="fixed">${x.fixed.map(([ic, tx, st]) => `<div class="fx"><span class="ic">${ic}</span><span>${itineraryText(tx)}</span>${st ? `<span class="chip ${/아직|안 삼|확인 필요|예약 전|미정/.test(st) ? 'warn' : /결제|예약함|발권/.test(st) ? 'ok' : ''}">${esc(st)}</span>` : ''}</div>`).join('')}</div>` : '<div class="fixed empty note">고정 일정 없음</div>'}
       ${x.cands.length ? `<div class="cands-h">후보 ${x.cands.length}개</div><div class="cands">${x.cands.map(c => candHTML(c, x.d)).join('')}</div>` : ''}
-      <div class="stay">숙소: ${esc(x.stay)}</div>
+      <div class="stay">숙소: ${stayHTML(x.stay)}</div>
     </article>`;
   }
   (function () {
@@ -2484,7 +2665,7 @@ td { border-bottom-color: var(--surface-2); }
     const nav = document.getElementById('plan-daynav');
     const label = document.getElementById('plan-daylabel');
     sub.innerHTML = '<button type="button" role="tab" data-i="-1">개요<small>전체</small></button>' + DAYS.map((x, i) => `<button type="button" role="tab" data-i="${i}" class="${x.pass ? 'pass' : ''}">${x.d}<small>${x.w}</small></button>`).join('');
-    ov.innerHTML = `<div class="mini">${DAYS.map((x, i) => `<div class="row${x.pass ? ' passday' : ''}" data-i="${i}"><div class="d">${x.d} <small>${x.w}</small></div><div class="t">${[x.h ? esc(x.h) : '', ...x.fixed.filter(f => f[0] === '🎤').map(f => `<b>${esc(f[1].split(' · ')[0])}</b>`)].filter(Boolean).join(' · ')}${x.cands.length ? ` <span class="note">후보 ${x.cands.length}개</span>` : ''}</div><div class="s">${esc(x.stay.split(' (')[0])}</div></div>`).join('')}</div>`;
+    ov.innerHTML = `<div class="mini">${DAYS.map((x, i) => `<div class="row${x.pass ? ' passday' : ''}" data-i="${i}"><div class="d">${x.d} <small>${x.w}</small></div><div class="t">${[x.h ? esc(x.h) : '', ...x.fixed.filter(f => f[0] === '🎤').map(f => `<b>${esc(f[1].split(' · ')[0])}</b>`)].filter(Boolean).join(' · ')}${x.cands.length ? ` <span class="note">후보 ${x.cands.length}개</span>` : ''}</div><div class="s">${esc(staySummary(x.stay))}</div></div>`).join('')}</div>`;
     box.innerHTML = DAYS.map(dayHTML).join('');
     const days = [...box.children];
     let cur = -1;
@@ -2513,6 +2694,9 @@ td { border-bottom-color: var(--surface-2); }
       show('spots');
       const el = document.getElementById('spot-' + a.dataset.spot); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); }
     }, true);
+    document.querySelectorAll('#home .mini .row .s').forEach((el, i) => {
+      el.innerHTML = stayHTML(staySummary(DAYS[i].stay));
+    });
     view(-1);
     const now = new Date(), md = (now.getMonth() + 1) + '/' + now.getDate();
     document.querySelectorAll('#home .mini .row, #plan-overview .mini .row').forEach((r, i) => { const x = DAYS[r.dataset.i != null ? +r.dataset.i : i]; if (x && x.d === md) r.classList.add('today'); });
@@ -2524,7 +2708,7 @@ td { border-bottom-color: var(--surface-2); }
   function pickedList() {
     const out = [];
     Object.keys(PICKS).filter(k => PICKS[k]).forEach(k => {
-      if (k.startsWith('s:')) { const s = SPOT[k.slice(2)]; if (s) out.push({ kind: '관광', label: s.name, sub: s.sub, key: k }); }
+      if (k.startsWith('s:')) { const s = SPOT[k.slice(2)]; if (s) out.push({ kind: '관광', label: [s.name, s.activity, ...(s.nearby || []).map(p => p[0])].filter(Boolean).join(" · "), sub: s.sub, key: k }); }
       else if (k.startsWith('c:')) { const [d, ck] = k.slice(2).split('|'); const day = DAYS.find(x => x.d === d); const c = day && day.cands.find(x => x.k === ck); if (c) out.push({ kind: '일정 ' + d, label: ck + ' ' + c.title, sub: '', key: k }); }
     });
     return out.sort((a, b) => a.kind < b.kind ? -1 : 1);
