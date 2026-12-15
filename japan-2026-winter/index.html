@@ -122,6 +122,36 @@ ul.tight li { margin: 2px 0; }
 .daynav button:disabled { opacity: .35; cursor: default; }
 .daynav span { font-weight: 650; }
 #plan-days .day { font-size: 16px; }
+#plan-mode { display:flex; gap:4px; padding:4px; border-radius:12px; background:var(--surface-2); margin-bottom:12px; }
+#plan-mode button { flex:1; background:none; color:var(--muted); font:inherit; font-weight:650; padding:7px; border:0; border-radius:9px; cursor:pointer; }
+#plan-mode button[aria-pressed="true"] { background:var(--surface); color:var(--accent); box-shadow:var(--shadow); }
+.trip-sheet { min-width:0; margin-bottom:14px; }
+.trip-sheet .scroll { max-height:72vh; }
+.trip-sheet table { min-width:1130px; font-size:13px; font-variant-numeric:tabular-nums; }
+.trip-sheet th,.trip-sheet td { padding:8px 7px; vertical-align:middle; word-break:keep-all; }
+.trip-sheet thead th { position:sticky; top:0; z-index:2; color:var(--text); }
+.trip-sheet .group th { background:var(--accent-soft); color:var(--accent); font-size:14px; text-align:left; }
+.trip-sheet td:first-child,.trip-sheet thead th:first-child { position:sticky; left:0; background:var(--surface); font-weight:650; width:100px; border-right:1px solid var(--line); }
+.trip-sheet thead th:first-child { background:var(--surface-2); z-index:3; }
+.trip-sheet td:nth-child(6),.trip-sheet td:nth-child(8) { font-weight:650; white-space:nowrap; color:var(--accent); }
+.trip-sheet td:nth-child(12) { min-width:160px; max-width:220px; }
+.trip-sheet td:nth-child(13) { color:var(--warn); font-weight:600; }
+.trip-sheet tbody tr:hover td { background:var(--surface-2); }
+@media (max-width:720px) {
+  .trip-sheet .scroll { max-height:none; border:0; overflow:visible; background:none; box-shadow:none; }
+  .trip-sheet table,.trip-sheet tbody { display:block; min-width:0; }
+  .trip-sheet thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+  .trip-sheet tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px 10px; margin-bottom:8px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .trip-sheet tr.group { display:block; padding:0; margin-top:16px; border:0; }
+  .trip-sheet .group th { display:block; white-space:normal; border-radius:9px; }
+  .trip-sheet tr td,.trip-sheet tr td:first-child,.trip-sheet tr td:nth-child(12) { position:static; padding:0; border:0; width:auto; min-width:0; max-width:none; white-space:normal; text-align:left; overflow-wrap:anywhere; }
+  .trip-sheet td:first-child { grid-column:1/-1; font-size:15px; }
+  .trip-sheet td:nth-child(4),.trip-sheet td:nth-child(12),.trip-sheet td:nth-child(13) { grid-column:1/-1; }
+  .trip-sheet td:nth-child(n+5):not(.blank)::before { content:attr(data-field) " "; font-size:12px; color:var(--muted); font-weight:400; }
+  .trip-sheet td.blank { display:none; }
+  .trip-sheet td:nth-child(5),.trip-sheet td:nth-child(7) { grid-column:1; }
+  .trip-sheet td:nth-child(6),.trip-sheet td:nth-child(8) { grid-column:2; }
+}
 
 .alt { font-size: 14px; border-radius: 8px; padding: 6px 10px; background: var(--surface-2); }
 .alt .tag { display: inline-block; font-size: 12px; font-weight: 650; margin-right: 6px; padding: 2px 8px; border-radius: 999px; background: var(--surface); color: var(--muted); }
@@ -466,10 +496,12 @@ td { border-bottom-color: var(--surface-2); }
 <section class="panel" id="plan" role="tabpanel">
   <h2>일정</h2>
   <div class="subnav" id="plan-sub" role="tablist" aria-label="일정 보기"></div>
-  <p class="note" id="plan-hint">노란 줄 = suis JR EAST PASS 쓸 날 (예정 12/22~31 · A는 12/19~28 · 아직 안 삼). 날짜를 누르면 그날 세부 일정: 초록 칸 = 정해진 일정, 그 아래 후보. 관광지 사진·설명은 <a href="#spots">관광 탭</a>. 이동 시간·요금은 추정.</p>
+  <p class="note" id="plan-hint">JR EAST PASS 예정 · suis 12/22~31 (노란 줄) · A 12/19~28 · <a href="#spots">관광지 사진·설명</a></p>
   <div id="plan-overview"></div>
   <div class="daynav" id="plan-daynav" hidden><button type="button" data-step="-1">← 전날</button><span id="plan-daylabel"></span><button type="button" data-step="1">다음 날 →</button></div>
+  <div id="plan-mode" role="group" aria-label="날짜별 보기" hidden><button type="button" aria-pressed="true" aria-controls="plan-days">개요</button><button type="button" aria-pressed="false" aria-controls="plan-sheet">상세표</button></div>
   <div id="plan-days"></div>
+  <div id="plan-sheet" class="trip-sheet" hidden></div>
 </section>
 
 <!-- ===== 관광 ===== -->
@@ -2832,6 +2864,233 @@ td { border-bottom-color: var(--surface-2); }
       ${t ? `<details class="fold"><summary>열차·버스 시간표 (${(t.legs || []).length}구간 · 앞뒤 편 · 링크)</summary>${legsHTML(t)}</details>` : checked ? '' : '<details class="fold"><summary>열차·버스 시간표</summary><p class="note">아직 조사 전. 위 시간은 추정.</p></details>'}
     </div>`;
   }
+  // 여행표 B~N열. 승·특은 구간별 조회가, 추가요금은 패스 적용 후 따로 드는 비용.
+  const sheetHeaders = ['개요','종별','열차명','출발','시간','도착','시간','걸리는 시간','승','특','합계','특이사항','추가요금'];
+  function leg(summary,kind,name,from,dep,to,arr,base,special,note,extra) {
+    const minutes = time => Number(time.slice(0,2))*60 + Number(time.slice(3));
+    const gap = dep && arr ? minutes(arr)-minutes(dep) : 0;
+    const duration = gap ? `${gap>=60 ? Math.floor(gap/60)+'시간 ' : ''}${gap%60 ? gap%60+'분' : ''}`.trim() : '';
+    return [summary,kind,name,from,dep,to,arr,duration,base,special,base==null ? null : base+(special||0),note,extra];
+  }
+  const visit = (title,place,start,end,note,extra) => leg(title,'','',place,start,'',end,null,null,note,extra);
+  const rail = (title,name,from,dep,to,arr,base,note) => leg(title,'JR',name,from,dep,to,arr,base,null,note,'패스');
+  const bullet = (title,name,from,dep,to,arr,base,special,note) => leg(title,'신칸센',name,from,dep,to,arr,base,special,note,'패스');
+  const shuttle = (n,from,dep,to,arr) => leg('셔틀','합승택시',`나마하게 ${n}편`,from,dep,to,arr,1100,null,'전날 21시 웹 마감',1100);
+  const ogaMorning = [
+    bullet('아키타행','고마치 1호','센다이','08:05','아키타','10:24',5720,4760,'12번 → 11번'),
+    visit('캐리어 보관','아키타역','10:24','10:38','대형 로커 2칸 · 환승 포함 14분','로커 별도'),
+    rail('오가반도','오가선','아키타','10:38','오가','11:32',803,'1번 승강장 · 에키벤')
+  ];
+  const sheets = {
+    '12/19': [
+      '입국 · 발권 완료',
+      leg('suis·B','항공','에어부산','김해','08:20','나리타 T1','10:25',null,null,'예상 시각 · 발권 내역 확인'),
+      leg('A','항공','RF322','청주','09:45','나리타 T3','11:55',null,null,'공항 제2빌딩역으로 이동'),
+      'A안 · 셋이 도쿄 시내',
+      leg('suis·B','게이세이','액세스 특급','나리타 T1','13:09','오시아게','14:14',1194,null,'1번 → 1번',1194),
+      leg('환승','메트로','한조몬선','오시아게','14:21','오모테산도','14:49',252,null,'3번 도착',252),
+      leg('A 합류','JR 특급','N’EX 24호','공항 제2빌딩','13:17','시부야','14:34',1595,1730,'오모테산도로 이동','A 패스'),
+      visit('차 체험','Sakurai Japanese Tea Experience','15:30','','스파이럴 5층 · 예약 확인','화과자 세트 2,500~ / 코스 5,950~'),
+      visit('카페','스타벅스 리저브 로스터리 도쿄','17:45','','당일 07시 정리권 · 20일과 택일'),
+      leg('숙소 이동','도큐선','','나카메구로','19:00','요코하마','',null,null,'약 30~40분 예상'),
+      'B안 · 미세스 표를 구한 경우만 (suis)',
+      leg('먼저 이동','JR 쾌속','나리타선','나리타 T1','11:58','요코하마','14:08',2090,null,'사쿠라기초로 이동',2090),
+      visit('점심·짐','리조트 캡슐 사쿠라기초','14:30','','짐 보관 확인'),
+      visit('Mrs. GREEN APPLE','피아 아레나 MM','17:00','','16시 개장 · 티켓 미확인',15000),
+      visit('다시 합류','아카렌가 크리스마스 마켓','20:00','','공연 종료 후 A·B와 만날 예정')
+    ],
+    '12/20': [
+      '셋이 시내 · 전날 방문했다면 조정',
+      visit('카페','스타벅스 리저브 로스터리 도쿄','08:00','','07시부터 시간대 정리권'),
+      visit('차 체험','Sakurai Japanese Tea Experience','11:00','','예약 확인','화과자 세트 2,500~ / 코스 5,950~'),
+      visit('점심','오모테산도','13:00','','요코하마까지 이동 약 40분 예상'),
+      visit('공연장 도착','K아레나 요코하마','15:30','16:00','16:00 개장'),
+      visit('tuki. × 星街すいせい','K아레나 요코하마','17:30','','suis · 결제 완료','결제 9,900')
+    ],
+    '12/21': [
+      '셋이 우쓰노미야 · 일반열차 기준',
+      leg('시부야행','도큐','신요코하마선 급행','신요코하마','08:49','시부야','09:17',358,null,'4번 → 5번 · 세 명 모두 별도',358),
+      leg('우쓰노미야행','JR','쇼난신주쿠선','시부야','09:32','우쓰노미야','11:39',2090,null,'3번 → 7번 · A만 패스','suis·B 각 2,090'),
+      visit('짐·교자 점심','우쓰노미야역','11:39','','12시 전 중복 숙소 날짜 변경 완료 확인'),
+      visit('시내 관광','우쓰노미야','오후','','셋이 구경 · 저녁 아시카가 플라워 파크 선택','선택 약 1,500'),
+      'B · 신요코하마 복귀',
+      leg('이케부쿠로행','JR','쇼난신주쿠선','우쓰노미야','18:02','이케부쿠로','19:51',2090,null,'8번 → 2번',2090),
+      leg('숙소 복귀','메트로·도큐','후쿠토신선 → 신요코하마선','이케부쿠로','20:02','신요코하마','20:43',567,null,'히요시 경유',567)
+    ],
+    '12/22': [
+      'B · 귀국',
+      leg('공항 이동','철도','시로카네타카나와·미타 경유','신요코하마','06:17','나리타 T1','08:32',1824,null,'항공 시각 재확인',1824),
+      leg('귀국','항공','에어부산','나리타','11:25','김해','',null,null,'예상 시각 · 발권 완료'),
+      'A안 · 닛코',
+      rail('닛코행','닛코선','우쓰노미야','08:46','닛코','09:28',803),
+      visit('산책·점심','신쿄 → 닛코 도쇼구','09:28','14:00','역으로 복귀 · 입장료 별도','버스 220 + 350'),
+      rail('복귀','닛코선','닛코','14:19','우쓰노미야','15:01',803),
+      bullet('도쿄행','야마비코 214호','우쓰노미야','15:21','도쿄','16:16',2090,2510,'4번 → 22번 · 자유석 기준'),
+      rail('환승','게이힌토호쿠선','도쿄','16:29','유라쿠초','16:30',null,'6번 → 4번'),
+      'B안 · 도치기시 구라노마치',
+      bullet('오야마행','나스노 268호','우쓰노미야','08:33','오야마','08:44',530,880,'자유석 기준'),
+      rail('도치기행','료모선','오야마','08:56','도치기','09:07',253,'8번 승강장'),
+      visit('운하 산책','구라노마치','10:00','','유람선 약 30분 · 창고 거리와 점심','유람선 선택 1,000'),
+      rail('복귀','료모선','도치기','14:13','오야마','14:24'),
+      rail('도쿄 방면','우에노도쿄선','오야마','14:43','아카바네','15:59'),
+      rail('환승','게이힌토호쿠선','아카바네','16:03','유라쿠초','16:30',null,'환승 4분'),
+      'A·B 공통 · tayori 관람 시',
+      leg('공연장 이동','메트로','유라쿠초선','유라쿠초','16:39','도요스','16:46',178,null,'도요스 PIT까지 도보 약 12분',178),
+      visit('내일 코스 결정','오가 날씨 확인','17시 전','','후나카와 택시 17시 마감 · 셔틀 21시 전 예약·취소'),
+      visit('tayori','도요스 PIT','19:00','','18시 개장 · 표 확인 필요 · 21시경 종료 예상','S 12,000 / A 8,000'),
+      bullet('숙소 복귀','나스노 277호','도쿄','22:00','우쓰노미야','22:53',2090,2510,'자유석 기준 · 막차 22:24 → 23:14')
+    ],
+    '12/23': [
+      '공통 · 전날 날씨로 A·B·C 중 하나 선택',
+      bullet('첫 이동','야마비코 51호','우쓰노미야','06:53','센다이','07:58',4620,3530,'자유석 기준 · 11번 → 12번 환승 7분'),
+      'A·B 공통 · 오가로 이동', ...ogaMorning,
+      'A · 맑으면 서해안 노을',
+      shuttle(7,'오가역','11:50','신잔','12:15'),
+      visit('나마하게관','오가 신잔 전승관','12:15','14:05','13:30 시연 후 바로 승차',1100),
+      shuttle(9,'신잔','14:05','GAO','14:25'),
+      visit('수족관','오가 수족관 GAO','14:25','15:35','대수조·북극곰',1300),
+      leg('해안 노을','관광택시','후나카와 2시간','GAO','15:35','오가역','17:35',3600,null,'16:05~16:25 고질라 바위 → 몬젠 → 우노사키 해안 · 배차 확인',3600),
+      rail('짐 회수','오가선','오가','18:05','아키타','18:56',803,'환승 14분'),
+      bullet('센다이행','고마치 44호','아키타','19:10','센다이','21:30',5720,4760,'12번 → 13번'),
+      visit('이브 전야','니시키초 공원','21:30','22:00','이동 포함 30분 · 규탕 주문 마감 확인'),
+      'B · 흐리고 시야 양호',
+      leg('해안 드라이브','관광택시','우키타 산코 서해안편','오가역','11:45','GAO','12:45',2500,null,'배차·시각 확인 필요',2500),
+      visit('수족관','오가 수족관 GAO','12:45','14:00','셔틀 출발 전까지',1300),
+      shuttle(8,'GAO','14:00','신잔','14:20'),
+      visit('나마하게관','오가 신잔 전승관','14:20','16:05','14:30 시연 · 예비 15:30',1100),
+      shuttle(10,'신잔','16:05','오가역','16:35'),
+      rail('짐 회수','오가선','오가','17:03','아키타','17:56',803,'환승 20분'),
+      bullet('센다이행','고마치 42호','아키타','18:16','센다이','20:29',5720,4760,'12번 → 13번'),
+      visit('야경·규탕','조젠지도리','20:29','','21시 소등 · 니시키초 공원 마켓 22시까지'),
+      'C · 해안 강풍 시 내륙선 종단',
+      bullet('짐 보관','고마치 1호','센다이','08:05','가쿠노다테','09:35',4620,4310,'로커 이용 · 짐 휴대 시 그대로 아키타 10:24까지'),
+      bullet('아키타행','고마치 3호','가쿠노다테','10:40','아키타','11:25',1410,1130,'가쿠노다테 하차 시만 · 2번 → 11번'),
+      rail('다카노스행','오우본선','아키타','11:40','다카노스','13:15',1600,'6번 · 도착 후 점심과 현금 발권'),
+      leg('설경 종단','사철 급행','모리요시 3호','다카노스','14:40','가쿠노다테','16:41',1700,320,'아니아이 15:28~15:32 · 하차 없이 직통',2020),
+      bullet('센다이행','고마치 36호','가쿠노다테','17:18','센다이','18:55',4620,4310,'출발 전 짐 회수'),
+      visit('규탕·야경','조젠지도리','19:00','22:00','20시 윙크 → 니시키초 공원 마켓')
+    ],
+    '12/24': [
+      '플랜 A · 핫코다와 스카유',
+      bullet('아오모리행','하야부사 95호','센다이','06:40','신아오모리','09:02',6600,4840,'12번 → 13번 · D·E석 확인'),
+      visit('짐 보관','신아오모리역','09:02','09:30','동쪽 1층 대형 로커 2칸','칸당 약 700~900'),
+      leg('산록 이동','JR버스','핫코다 4호','신아오모리','09:40','산록역','10:45',null,null,'동쪽 1번 · 패스와 WILLER 메일 제시','예약료 300'),
+      visit('왕복 설경','핫코다 로프웨이','10:45','12:15','대기 포함 · 안개·강풍 시 산록만',2500),
+      leg('온천행','JR버스','핫코다 6호','산록역','12:15','스카유','12:30',null,null,'마지막 버스 · 선착순','패스'),
+      visit('입욕·점심','스카유 온천','12:30','14:45','현금 · 수건 포함 · 기멘안 소바 별도',1500),
+      leg('시내 복귀','JR버스','핫코다 5호','스카유','14:50','아오모리','15:58',null,null,'막차','패스'),
+      '아오모리 이브 · 불꽃놀이 후 하치노헤',
+      visit('워터프론트','네부타 뮤지엄 와랏세','16:00','17:30','A-FACTORY와 서쪽 광장 등불 포함',620),
+      visit('마켓·불꽃놀이','아오모리현 관광물산관 아스팜','17:30','19:25','19시경 불꽃놀이 → 역으로 이동'),
+      rail('짐 회수','오우본선','아오모리','19:57','신아오모리','20:02',199,'3번 → 2번 · 대안 20:18 → 20:22'),
+      bullet('호텔 이동','하야부사 96호','신아오모리','20:40','하치노헤','21:07',1600,1870,'11번 → 12번 · 체크인 우선'),
+      '선택 · 체력이 남으면 미로쿠 요코쵸',
+      rail('중심가','하치노헤선','하치노헤','21:21','혼하치노헤','21:29',200,'체크인 후 늦으면 택시 또는 역 앞 식사'),
+      visit('야식','미로쿠 요코쵸','21:39','23:00','예상 · 역에서 도보 10분 · 복귀 막차 21:49','귀로 택시 별도')
+    ],
+    '12/25': [
+      '시모키타반도 · 오마자키와 시모후로',
+      leg('북상','쾌속','시모키타','하치노헤','09:33','시모키타','11:07',2820,null,'아오이모리 철도·JR · 버스 환승 8분','패스'),
+      leg('최북단','버스','사이선','시모키타','11:15','오마자키','12:56',2090,null,'사이 방면 · 버스 3구간 총 4,410엔',2090),
+      visit('해안 산책','오마곶','12:56','16:18','겨울 레스트하우스 휴업'),
+      leg('온천행','버스','사이선','오마자키','16:18','시모후로','16:47',1080,null,'',1080),
+      visit('입욕·아귀 저녁','시모후로 온천','16:47','18:27','영업 및 메뉴 확인 · 버스 대기 포함','식사·입욕 별도'),
+      leg('역 복귀','버스','사이선','시모후로','18:27','시모키타','19:35',1240,null,'평일 막차',1240),
+      rail('노헤지행','오미나토선','시모키타','20:12','노헤지','21:08',1230,'환승 8분'),
+      leg('숙소 복귀','철도','아오이모리 철도','노헤지','21:16','하치노헤','22:01',1590,null,'','패스')
+    ],
+    '12/26': [
+      '첫차 · 호텔을 거치지 않고 CDJ 직행',
+      bullet('도쿄행','하야부사 4호','하치노헤','06:42','도쿄','09:23',10230,6800,'12번 → 20번 · 게이요선 환승 17분'),
+      rail('공연장 이동','게이요선','도쿄','09:40','가이힌마쿠하리','10:17',616,'게이요 4번 · 대안 10:04 → 10:33'),
+      visit('짐·입장','마쿠하리 멧세','10:25경','','도보 약 10분 · 캐리어 보관처 확인'),
+      'CDJ Day 1 · 입장권 결제 완료',
+      visit('NELKE','마쿠하리 멧세','12:00','','넬케'),
+      visit('星街すいせい','GALAXY','13:10','','일반 구역 · 전방 추가 당첨 확인'),
+      visit('MAISONdes','COSMO','16:00','',''),
+      visit('Creepy Nuts','EARTH','18:40','',''),
+      visit('ヨルシカ','EARTH','19:45','','20:00 NOMELON NOLEMON(COSMO)과 겹침'),
+      visit('공연 종료','마쿠하리 멧세','20:40','','역 혼잡에 따라 다음 열차 조정'),
+      '귀로 예시 · 호텔 선루트 지바',
+      rail('지바 방면','게이요선','가이힌마쿠하리','21:19','지바미나토','21:27',209),
+      leg('숙소 이동','모노레일','지바 모노레일','지바미나토','21:37','지바','21:41',199,null,'패스 제외',199)
+    ],
+    '12/27': [
+      '낮 미정 · 지바 출발 시 이동 예시',
+      rail('도쿄 방면','소부선 쾌속','지바','13:52','신바시','14:39',803,'10번 → 지하 1번'),
+      leg('시부야행','메트로','긴자선','신바시','14:47','시부야','15:00',178,null,'패스 제외',178),
+      visit('ロクデナシ','시부야 공회당','17:00','','16시 개장 · 결제 완료 · TK 부도칸과 겹침','결제 9,380'),
+      leg('숙소 복귀','철도','','시부야','','지바','',null,null,'공연 종료 후 · 시각 미정')
+    ],
+    '12/28': [
+      'A · 이날 귀국하는 경우만',
+      rail('공항 이동','나리타선 쾌속','지바','08:51','공항 제2빌딩','09:39',715,'10번 · T3로 이동'),
+      leg('귀국','항공','RF321','나리타','12:55','청주','15:25',null,null,'귀국 날짜 확인 필요'),
+      'N안 · suis 나가노 당일치기 예정',
+      visit('짐 보관','토요코 인 지바에키마에','아침','','체크인 전 보관 문의 · 불가 시 역 로커'),
+      rail('도쿄행','소부선 쾌속','지바','08:17','도쿄','08:58',715,'4번 → 소부 1번'),
+      bullet('나가노행','가가야키 507호','도쿄','09:20','나가노','10:44',4180,4670,'20번 → 12번 · 전석 지정'),
+      visit('자유 일정','나가노','10:44','17:05','12/31과 별도'),
+      bullet('도쿄행','가가야키 510호','나가노','17:05','도쿄','18:28',4180,4670,'13번 → 23번 · 전석 지정'),
+      rail('숙소 복귀','소부선 쾌속','도쿄','18:49','지바','19:34',715,'소부 3번 → 5번'),
+      'A안 · 다다미선 대안 (시간표 확인 전)',
+      rail('설경 열차','고리야마 경유','지바','','아이즈와카마쓰','',null,'아침 출발 구상 · 다다미선 연결과 귀로 미정')
+    ],
+    '12/29': [
+      'CDJ Day 3 · 혼자 이동, 열차는 예시',
+      visit('체크아웃','토요코 인 지바에키마에','08:30','','밤 짐 수령 가능 여부 확인 · 불가 시 역 로커'),
+      leg('환승','모노레일','지바 모노레일','지바','08:56','지바미나토','09:00',199,null,'3번 · 패스 제외',199),
+      rail('공연장 이동','게이요선','지바미나토','09:08','가이힌마쿠하리','09:17',209,'마쿠하리 멧세까지 도보 약 10분'),
+      visit('tuki.','EARTH','12:10','','입장권 결제 완료'),
+      visit('amazarashi','GALAXY','13:10','',''),
+      visit('Eve','EARTH','14:20','',''),
+      visit('TAKU INOUE × 超かぐや姫!','GALAXY','16:25','',''),
+      '20:40 종료 후 · 짐 회수와 숙소 이동 예시',
+      rail('지바 복귀','게이요선 → 소토보선','가이힌마쿠하리','21:19','지바','21:45',341,'소가 21:36 / 21:40 환승'),
+      visit('짐 회수','지바역','21:45','22:05','숙소에 늦은 체크인 연락'),
+      rail('도쿄행','소부선 쾌속','지바','22:05','도쿄','22:46',null,'7번 → 소부 1번'),
+      rail('환승','게이힌토호쿠선','도쿄','22:59','아카바네','23:24',null,'3번 → 2번'),
+      rail('체크인','사이쿄선','아카바네','23:32','도다코엔','23:39',null,'지바부터 통산 1,034엔')
+    ],
+    '12/30': [
+      '니가타 당일치기 · 열차 예시 (예약 확인 필요)',
+      rail('환승','사이쿄선 쾌속','도다코엔','08:13','오미야','08:29',null,'2번 → 21번'),
+      bullet('니가타행','도키 307호','오미야','08:47','니가타','10:21',5720,4300,'18번 → 12번 · 자유석 기준'),
+      visit('자유 일정','니가타','10:21','17:04','세부 코스 미정'),
+      bullet('오미야행','도키 332호','니가타','17:04','오미야','18:35',5720,4300,'11번 → 13번 · 자유석 기준'),
+      rail('숙소 복귀','사이쿄선 쾌속','오미야','18:49','도다코엔','19:05',null,'20번 → 1번')
+    ],
+    '12/31': [
+      '나가노 당일치기 · 일찍 복귀하는 열차 예시 (예약 확인 필요)',
+      rail('환승','사이쿄선','도다코엔','08:03','오미야','08:23',null,'2번 승강장'),
+      bullet('나가노행','가가야키 505호','오미야','08:36','나가노','09:38',3520,3570,'18번 → 12번 · 전석 지정'),
+      visit('자유 일정','나가노','09:38','15:03','세부 코스 미정'),
+      bullet('오미야행','아사마 644호','나가노','15:03','오미야','16:15',3520,2640,'11번 · 자유석 기준'),
+      rail('숙소 복귀','사이쿄선 쾌속','오미야','16:29','도다코엔','16:45',null,'20번 → 1번 · 귀국 준비')
+    ],
+    '1/1': [
+      '귀국 · JR 패스 종료 후 교통비 2,820엔',
+      leg('공항 방면','JR','사이쿄선 → 게이힌토호쿠선','도다코엔','07:50','닛포리','08:16',253,null,'아카바네 환승',253),
+      leg('공항행','게이세이 특급','스카이라이너 117호','닛포리','08:25','나리타 T1','09:09',1267,1300,'환승 9분 · 전석 지정',2567),
+      visit('체크인','나리타 T1','09:15','','항공 시각 재확인'),
+      leg('귀국','항공','에어부산','나리타','11:25','김해','13:55',null,null,'발권 완료 · 시각 확인 필요')
+    ]
+  };
+  function sheetHTML(day) {
+    const headings = sheetHeaders.map((name,i) => `<th scope="col" class="${i>=8 && i<=10?'price':''}" title="${i===8?'승차권':i===9?'특급권':name}">${name}</th>`).join('');
+    const rows = sheets[day.d].map(row => {
+      if (typeof row === 'string') return `<tr class="group"><th colspan="13">${esc(row)}</th></tr>`;
+      return '<tr>'+row.map((v,i) => {
+        const field = ({3:row[5]?'출발':'장소',4:row[5]?'출발 시각':'시작',6:row[5]?'도착 시각':'종료',8:'승차권',9:'특급권'})[i] || sheetHeaders[i];
+        const text = typeof v==='number' ? v.toLocaleString('ko-KR') : v;
+        return `<td data-field="${field}" class="${!text?'blank':i>=8 && i<=10?'price':''}">${text ? itineraryText(text) : '—'}</td>`;
+      }).join('')+'</tr>';
+    }).join('');
+    return `<h3>${day.d} (${day.w}) · ${esc(day.note)}</h3>
+      <p class="note">1인 기준 · 엔 ｜ 승 = 승차권, 특 = 특급권 · 합계는 패스 적용 전 구간별 참고가 · — 미확인 또는 해당 없음</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="${day.d} 상세표"><table><thead><tr>${headings}</tr></thead><tbody>${rows}</tbody></table></div>
+      <p>숙소: ${stayHTML(day.stay)}</p>`;
+  }
   function dayHTML(x, i) {
     return `<article class="day2${x.pass ? ' passday' : ''}" data-i="${i}">
       <header><h3>${x.d} (${x.w})</h3><span class="note">${esc(x.note)}${x.pass ? ' · <span class="chip pass">패스</span>' : ''}</span></header>
@@ -2850,9 +3109,29 @@ td { border-bottom-color: var(--surface-2); }
     ov.innerHTML = `<div class="mini">${DAYS.map((x, i) => `<div class="row${x.pass ? ' passday' : ''}" data-i="${i}"><div class="d">${x.d} <small>${x.w}</small></div><div class="t">${[x.h ? esc(x.h) : '', ...x.fixed.filter(f => f[0] === '🎤').map(f => `<b>${esc(f[1].split(' · ')[0])}</b>`)].filter(Boolean).join(' · ')}${x.confirmed ? '' : x.cands.length ? ` <span class="note">후보 ${x.cands.length}개</span>` : ''}</div><div class="s">${esc(staySummary(x.stay))}</div></div>`).join('')}</div>`;
     box.innerHTML = DAYS.map(dayHTML).join('');
     const days = [...box.children];
+    const mode = document.getElementById('plan-mode');
+    const sheet = document.getElementById('plan-sheet');
     let cur = -1;
+    let detailed = false;
+    function displayMode() {
+      mode.hidden = cur === -1;
+      box.hidden = detailed || cur === -1;
+      sheet.hidden = !detailed || cur === -1;
+      for (const button of mode.children) {
+        button.setAttribute('aria-pressed', String(button.getAttribute('aria-controls') === (detailed ? sheet.id : box.id)));
+      }
+      if (!sheet.hidden) sheet.innerHTML = sheetHTML(DAYS[cur]);
+    }
+    mode.addEventListener('click', e => {
+      const button = e.target.closest('button');
+      if (!button) return;
+      detailed = button.getAttribute('aria-controls') === sheet.id;
+      displayMode();
+    });
     function view(i) {
       cur = i;
+      if (i === -1) detailed = false;
+      displayMode();
       sub.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.i === i)));
       ov.hidden = i !== -1; nav.hidden = i === -1;
       days.forEach((el, k) => el.hidden = k !== i);
