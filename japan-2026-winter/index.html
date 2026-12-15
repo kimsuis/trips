@@ -283,7 +283,6 @@ td { border-bottom-color: var(--surface-2); }
 @media (max-width:700px) {
   nav.tabs .wrap { display:grid; grid-template-columns:repeat(10,1fr); padding:0 8px; }
   nav.tabs button { grid-column:span 2; padding:9px 0 7px; }
-  nav.tabs button:nth-child(6) { grid-column:2 / span 2; }
   .bookings { grid-template-columns:minmax(0,1fr); gap:12px; }
   .booking { padding:16px; }
   .leg b { font-size:16px; }
@@ -298,6 +297,19 @@ td { border-bottom-color: var(--surface-2); }
 .spot .jp { margin:3px 0; font-size:13px; }
 .places { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:14px; }
 .cand .places { margin:10px 0; }
+.wx-head, .wx-row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.wx-head h2, #weather h3 { margin:0; }
+#weather button { font:inherit; font-weight:600; color:var(--accent); background:var(--accent-soft); border:0; border-radius:10px; padding:8px 14px; cursor:pointer; }
+#weather button:disabled { opacity:.6; }
+#wx-days { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:14px; align-items:start; }
+#wx-days article { padding:16px; font-variant-numeric:tabular-nums; }
+#wx-days article.today { outline:2px solid var(--accent); }
+#wx-days h3 { color:var(--accent); font-size:16px; }
+.wx-place { border-top:1px solid var(--line); margin-top:12px; padding-top:10px; }
+.wx-range { font-size:18px; font-weight:700; }
+.wx-range span { color:var(--accent); }
+.wx-detail { display:flex; flex-wrap:wrap; gap:3px 14px; margin-top:5px; color:var(--muted); font-size:14px; }
+.wx-detail strong { color:var(--warn); }
 </style>
 </head>
 <body>
@@ -337,6 +349,7 @@ td { border-bottom-color: var(--surface-2); }
   <button role="tab" data-tab="flight">항공</button>
   <button role="tab" data-tab="stay">숙소</button>
   <button role="tab" data-tab="move">교통</button>
+  <button role="tab" data-tab="weather">날씨</button>
   <button role="tab" data-tab="gigs">공연</button>
   <button role="tab" data-tab="settle">정산</button>
   <button role="tab" data-tab="spots">관광</button>
@@ -686,6 +699,12 @@ td { border-bottom-color: var(--surface-2); }
   </details>
 </section>
 
+<section class="panel" id="weather" role="tabpanel">
+  <div class="wx-head"><h2>날짜별 여행지 날씨</h2><button type="button" id="wx-refresh">새로고침</button></div>
+  <p id="wx-status" role="status"></p>
+  <div id="wx-days"></div>
+  <p><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · 일본 현지 기준 · <a href="https://www.jma.go.jp/bosai/warning/" target="_blank" rel="noopener">일본 기상청 경보</a></p>
+</section>
 <section class="panel" id="move" role="tabpanel">
   <h2>JR EAST PASS <span class="chip pass">예정: suis 10일권 12/22~31 · A 10일권 12/19~28</span> <span class="chip warn">아직 안 삼</span></h2>
   <div class="grid">
@@ -835,6 +854,88 @@ td { border-bottom-color: var(--surface-2); }
   const tabs = [...document.querySelectorAll('nav.tabs button')];
   const GROUP = { cdj: 'gigs' };
   const ids = [...document.querySelectorAll('.panel')].map(p => p.id);
+  const wxCities = {
+    '나리타공항':[35.77,140.39], '시부야':[35.66,139.70], '요코하마':[35.46,139.63],
+    '신요코하마':[35.51,139.62], '우쓰노미야':[36.56,139.90], '닛코':[36.76,139.60],
+    '구라노마치':[36.38,139.73], '도요스 PIT':[35.65,139.79], '센다이':[38.26,140.88],
+    '아키타':[39.72,140.13], '아오모리':[40.83,140.74], '히로사키':[40.61,140.46],
+    '뉴토 온천':[39.80,140.80], '마쿠하리 멧세':[35.65,140.04], '지바':[35.61,140.11],
+    '나가노':[36.64,138.19], '도다코엔':[35.81,139.68], '니가타':[37.91,139.06]
+  };
+  const wxRoute = [
+    ['입국','나리타공항','시부야','요코하마'], ['K아레나','요코하마','신요코하마'],
+    ['우쓰노미야 이동','신요코하마','우쓰노미야'], ['낮 후보 두 곳 · 저녁 공연','닛코','구라노마치','도요스 PIT'],
+    ['아키타 희망','센다이','아키타'], ['아오모리','아오모리','히로사키'],
+    ['센다이 출발 · 후보','센다이','아키타','뉴토 온천'], ['CDJ 1일차','센다이','마쿠하리 멧세','지바'],
+    ['ロクデナシ','시부야','지바'], ['나가노 예정 · A 귀국일 확인','지바','나가노','나리타공항'],
+    ['CDJ 3일차','마쿠하리 멧세','도다코엔'], ['니가타 당일치기','니가타','도다코엔'],
+    ['나가노 당일치기','나가노','도다코엔'], ['귀국','도다코엔','나리타공항']
+  ];
+  const wxButton = document.getElementById('wx-refresh');
+  const wxStatus = document.getElementById('wx-status');
+  let wxUpdated = 0;
+  function wxLabel(code) {
+    if (!Number.isFinite(code)) return '예보 미제공';
+    if (code <= 3) return ['☀️ 맑음','🌤️ 대체로 맑음','⛅ 구름 조금','☁️ 흐림'][code];
+    if (code <= 48) return '🌫️ 안개';
+    if ([56,57,66,67].includes(code)) return '🧊 어는 비';
+    if (code < 60) return '🌦️ 이슬비';
+    if (code < 70) return '🌧️ 비';
+    if (code < 80 || code === 85 || code === 86) return '❄️ 눈';
+    return code < 85 ? '🌦️ 소나기' : '⛈️ 뇌우';
+  }
+  function wxPlace(name, daily, date) {
+    const i = daily.time.indexOf(date);
+    if (i < 0) return `<div class="wx-place">${name} · ${date > daily.time.at(-1) ? '예보 발표 전' : '예보 기간 지남'}</div>`;
+    const value = (key, unit) => Number.isFinite(daily[key]?.[i]) ? Math.round(daily[key][i]) + unit : '—';
+    const snow = daily.snowfall_sum?.[i];
+    return `<div class="wx-place">
+      <div class="wx-row"><b>${name}</b><span>${wxLabel(daily.weather_code[i])}</span></div>
+      <div class="wx-range"><span>${value('temperature_2m_min','°')}</span> / ${value('temperature_2m_max','°')}</div>
+      <div class="wx-detail"><span>강수 ${value('precipitation_probability_max','%')}</span>
+      ${snow > 0 ? `<strong>예상 강설 ${snow}cm</strong>` : ''}
+      <span>최대 풍속 ${value('wind_speed_10m_max','m/s')}</span></div></div>`;
+  }
+  async function loadWeather() {
+    if (wxButton.disabled) return;
+    wxButton.disabled = true;
+    wxStatus.textContent = '여행지 예보를 불러오는 중…';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const names = Object.keys(wxCities);
+      const query = new URLSearchParams({
+        latitude:names.map(n => wxCities[n][0]).join(','), longitude:names.map(n => wxCities[n][1]).join(','),
+        timezone:'Asia/Tokyo', forecast_days:16, wind_speed_unit:'ms',
+        daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,wind_speed_10m_max'
+      });
+      const res = await fetch('https://api.open-meteo.com/v1/forecast?' + query, { signal:controller.signal });
+      if (!res.ok) throw Error(res.status);
+      const data = await res.json();
+      if (data.length !== names.length) throw Error('지역 수 불일치');
+      const daily = Object.fromEntries(names.map((n,i) => [n,data[i].daily]));
+      const today = new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'});
+      let first = 0;
+      const cards = wxRoute.map(([title,...places], i) => {
+        const day = new Date(Date.UTC(2026,11,19+i));
+        const date = day.toISOString().slice(0,10);
+        if (date === today) first = i;
+        const label = `${day.getUTCMonth()+1}/${day.getUTCDate()} (${'일월화수목금토'[day.getUTCDay()]})`;
+        return `<article class="card ${date === today ? 'today' : ''}">
+          <h3>${date === today ? '오늘 · ' : ''}${label} · ${title}</h3>
+          ${places.map(n => wxPlace(n,daily[n],date)).join('')}</article>`;
+      });
+      document.getElementById('wx-days').innerHTML = cards.slice(first).join('') + cards.slice(0,first).join('');
+      wxUpdated = Date.now();
+      wxStatus.textContent = `${new Date().toLocaleTimeString('ko-KR',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'})} 조회 · 최저 / 최고 기온 · 최대 16일 예보`;
+    } catch {
+      wxStatus.textContent = wxUpdated ? '갱신 실패 · 이전 조회 결과를 표시하고 있어요.' : '예보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.';
+    } finally {
+      clearTimeout(timer);
+      wxButton.disabled = false;
+    }
+  }
+  wxButton.addEventListener('click', loadWeather);
   function show(id) {
     let sub = null;
     if (id === 'budget') id = 'settle';
@@ -844,6 +945,7 @@ td { border-bottom-color: var(--surface-2); }
     tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
     document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', (GROUP[p.id] || p.id) === tab));
     if (id === 'settle' && window.setSettleWho) window.setSettleWho(sub);
+    if (id === 'weather' && Date.now() - wxUpdated > 1800000) loadWeather();
     const want = sub && id === 'settle' ? 'settle-' + sub : id;
     if (location.hash.slice(1) !== want) history.replaceState(null, '', '#' + want);
     if (id !== tab) window.scrollTo(0, document.getElementById(id).getBoundingClientRect().top + window.scrollY - document.querySelector('nav.tabs').offsetHeight - 8);
