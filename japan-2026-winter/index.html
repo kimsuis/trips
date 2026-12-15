@@ -397,8 +397,8 @@ td { border-bottom-color: var(--surface-2); }
   <div class="mini">
     <div class="row"><div class="d">12/19 <small>토</small></div><div class="t">입국 · 셋이 시내 · <b>Mrs. GREEN APPLE 17:00</b> (표 구하는 중, suis 혼자)</div><div class="s">사쿠라기초</div></div>
     <div class="row"><div class="d">12/20 <small>일</small></div><div class="t">셋이 시내 · <b>tuki.×스이세이 17:30</b> 요코하마</div><div class="s">신요코하마</div></div>
-    <div class="row"><div class="d">12/21 <small>월</small></div><div class="t">셋이 우쓰노미야 구경 (B는 밤에 신요코하마로)</div><div class="s">우쓰노미야 (예정)</div></div>
-    <div class="row passday"><div class="d">12/22 <small>화</small></div><div class="t">B 귀국 · 닛코 또는 구라노마치 · <b>tayori 19:00</b> 도요스 (표 사는 중) · 22:00 신칸센으로 복귀</div><div class="s">우쓰노미야 (예정)</div></div>
+    <div class="row"><div class="d">12/21 <small>월</small></div><div class="t">셋이 우쓰노미야 구경 (B는 밤에 신요코하마로)</div><div class="s">우쓰노미야 (결제 완료)</div></div>
+    <div class="row passday"><div class="d">12/22 <small>화</small></div><div class="t">B 귀국 · 닛코 또는 구라노마치 · <b>tayori 19:00</b> 도요스 (표 사는 중) · 22:00 신칸센으로 복귀</div><div class="s">우쓰노미야 (결제 완료)</div></div>
     <div class="row passday"><div class="d">12/23 <small>수</small></div><div class="t">06:53 출발 · A 오가 노을 / B 오가 표준 / C 아키타 내륙선</div><div class="s">센다이</div></div>
     <div class="row passday"><div class="d">12/24 <small>목</small></div><div class="t">핫코다 · 스카유 온천 · <b>아오모리 이브 불꽃놀이 19시경</b> · 미로쿠 요코쵸 선택</div><div class="s">하치노헤역 앞</div></div>
     <div class="row passday"><div class="d">12/25 <small>금</small></div><div class="t">시모후로 온천·아귀 점심 → 오마곶 참치 → 무쓰 다나부 저녁</div><div class="s">하치노헤역 앞</div></div>
@@ -416,7 +416,7 @@ td { border-bottom-color: var(--surface-2); }
   <div class="scroll"><table>
     <tbody>
       <tr><td class="num"><a href="#flight">항공</a></td><td>suis 에어부산 김해 ↔ 나리타 12/19 → 1/1 <span class="chip ok">발권 완료</span> · B 에어부산 12/19 → 12/22 <span class="chip ok">발권 완료</span> · A 청주 ↔ 나리타 왕복 <span class="chip ok">예약함</span><div class="note">suis·B 시각은 조사 때 기준 08:20 → 10:25 · 귀국 11:25 → 13:55 (확인 필요) · A: 12/19 청주 09:45 → 나리타 11:55</div></td></tr>
-      <tr><td class="num"><a href="#stay">숙소</a></td><td>12/19 리조트 캡슐 사쿠라기초 · 12/20 신 요코하마 고쿠사이 호텔 · 12/21~22 우쓰노미야 · 12/23 센다이 · 12/24~25 하치노헤역 앞 <span class="chip warn">예약 변경·신규 확인 필요</span> · 12/26~27 호텔 선루트 지바 · 12/28 토요코 인 지바에키마에 · 12/29~31 토요코인 사이타마 토다코엔 에키 니시구치</td></tr>
+      <tr><td class="num"><a href="#stay">숙소</a></td><td>12/19 리조트 캡슐 사쿠라기초 · 12/20 신 요코하마 고쿠사이 호텔 · 12/21~22 우쓰노미야 · 12/23 센다이 · 12/24~25 하치노헤역 앞 <span class="chip warn">하치노헤 예약 확인 필요</span> · 12/26~27 호텔 선루트 지바 · 12/28 토요코 인 지바에키마에 · 12/29~31 토요코인 사이타마 토다코엔 에키 니시구치</td></tr>
       <tr><td class="num"><a href="#gigs">공연</a></td><td>12/20 tuki.×스이세이 · 12/26 CDJ Day1 · 12/27 ロクデナシ · 12/29 CDJ Day3 <span class="chip ok">결제함</span></td></tr>
       <tr><td class="num"><a href="#settle">정산</a></td><td>suis 몫 <b id="home-settle"></b> <span class="note">(예정 포함, 식비 제외)</span></td></tr>
     </tbody>
@@ -444,7 +444,7 @@ td { border-bottom-color: var(--surface-2); }
   <details class="fold"><summary>선택</summary><div class="todo" id="todo-opt"></div></details>
   <details class="fold"><summary>끝난 것</summary><div class="todo" id="todo-done"></div></details>
   <div class="todo" id="todo-list" hidden>
-    <div class="item" data-key="stay-hachinohe"><div class="when">지금 바로<small>숙소 변경 전</small></div><div><b>12/24~26 하치노헤역 앞 2인 2박 확보</b> · 예약서에서 지점·날짜·금액 확인. 미예약이면 먼저 예약하고 21시 이후 도착 알리기</div></div>
+    <div class="item" data-key="stay-hachinohe"><div class="when">지금 바로<small>예약 확인</small></div><div><b>12/24~26 하치노헤역 앞 2인 2박 확보</b> · 예약서에서 지점·날짜·금액 확인. 미예약이면 먼저 예약하고 21시 이후 도착 알리기</div></div>
     <div class="item" data-key="hakkoda-bus" data-due="2026-12-24"><div class="when">지금 · 출국 전<small>12/24 09:20 마감</small></div><div><b><a href="https://travel.willer.co.jp/bus_search/aomori/all/aomori/all/day_24/?simpleRouteCode=1482004&amp;kkf=1" target="_blank" rel="noopener">WILLER 12/24 핫코다 4편 · 2명 예약 확인</a></b><div class="note">新青森駅 09:40 → ロープウェー駅前 10:45 · 예약료 1인 300엔 / 둘 600엔 · 전날 받은 메일과 JR EAST PASS 제시</div></div></div>
     <div class="item" data-key="jrpass"><div class="when">지금 바로<small>패스 구매 확인</small></div><div><b><a href="https://www.eki-net.com/en/jreast-train-reservation/Top/Index" target="_blank" rel="noopener">JR EAST PASS 10일권 2장</a> · 구매 내역 확인 후 미구매분 발권</b><div class="note">각 50,000엔 · suis 12/22~31 · A 12/19~28 · A 여권 정보 필요. 지정석은 아래 구간별로 체크</div></div></div>
     <div class="item" data-key="seats26"><div class="when">12/26 첫차<small>2명 · CDJ</small></div><div><b>하야부사 4호 지정석 예약</b> · 하치노헤 06:42 → 도쿄 09:23 · 게이요선은 예약 없이 09:45 탑승</div></div>
@@ -456,7 +456,7 @@ td { border-bottom-color: var(--surface-2); }
     <div class="item" data-key="flight-info"><div class="when">e티켓 보고</div><div><b>항공 시각 확인</b> · suis·B 에어부산 출발·도착 시각 (조사 때 08:20 → 10:25 / 귀국 11:25 → 13:55) · A 귀국 날짜</div></div>
     <div class="item" data-key="sky11"><div class="when">1/1 공항행</div><div><b>귀국 항공 시각 확인 후 <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/kr/" target="_blank" rel="noopener">스카이라이너 117호</a> 좌석 확보</b> · 닛포리 08:25 → 나리타 09:09 · JR 패스 종료 후 별도 구매</div></div>
     <div class="item" data-key="cancel1217" data-due="2026-12-17"><div class="when">12/17 (목)<small>일정 그대로면 할 일 없음</small></div><div><b>12/19~20 숙소 무료 취소 마감</b> (바꿀 때만)<div class="note">리조트 캡슐 사쿠라기초 12/17 12:00 (현지) · 신 요코하마 고쿠사이 호텔 12/17 23:59 (취소하면 KB 쿠폰은 사라짐)</div></div></div>
-    <div class="item" data-key="stay-split" data-due="2026-12-21"><div class="when">12/21 (월) 12:00<small>놓치면 1박 약 9,000~11,000엔 손해 (추정)</small></div><div><b>우쓰노미야·센다이 예약 날짜 변경</b> · 기존 각 5박<div class="note">하치노헤역 앞 12/24~26 확보 확인 → 우쓰노미야 12/21~23 · 센다이 12/23~24로 변경. 금액 확인 후 취소 없이 날짜만 변경</div></div></div>
+    <div class="item" data-done="1" data-key="stay-split"><div class="when">12/16</div><div><b>우쓰노미야 2박 예약·결제 및 센다이 1박 변경 완료</b> · 우쓰노미야 155,519원 정산 반영</div></div>
     <div class="item" data-key="prep"><div class="when">12/18까지<small>출발 준비</small></div><div><b>출발 준비물</b><div class="note">Visit Japan Web 등록 · eSIM 또는 로밍 · 여행자보험 · 엔화 현금 (시골 버스·온천은 현금만인 곳 많음) · 입국 심사 때 상륙허가 스티커 받기 (패스 기계 수령용) · CDJ 입장용 여권</div></div></div>
     <div class="item" data-key="locker24"><div class="when">12/24 짐<small>사전 예약 선택</small></div><div><b><a href="https://multiecube.com/location/1164" target="_blank" rel="noopener">신아오모리역 동쪽 L 로커 2칸</a> 확인</b> · 예약 시 약 2,400엔 / 현장 약 1,400~1,800엔. 만석이면 핫코다 버스 트렁크 적재 가능 여부 문의</div></div>
     <div class="item" data-key="cdj-bag"><div class="when">출발 전</div><div><b>12/26 역 로커 또는 클로크 사전 구매 결정</b> · 지바 호텔은 공연 후 이동 · <a href="https://countdownjapan.jp/2627/ticket/cloak/">CDJ 클로크</a> 미구매 · 당일 봉투 1,500엔(대형 2장 필요 시 3,000엔) · 매진 가능. 역 남쪽 대형 로커 800~900엔</div></div>
@@ -558,7 +558,7 @@ td { border-bottom-color: var(--surface-2); }
 <!-- ===== 숙소 ===== -->
 <section class="panel" id="stay" role="tabpanel">
   <h2>숙소 · 예약과 변경 일정</h2>
-  <div class="callout"><b>12/21 낮 12시까지 · 중복 예약 날짜 변경</b><br>우쓰노미야와 센다이 모두 5박씩 예약 중. 하치노헤역 앞 2박 확보 후 우쓰노미야 12/21~23, 센다이 12/23~24로 변경. 금액 확인 필요.<br><b>12/23</b> 호텔 선루트 지바 약 31만 원 자동 결제 예정</div>
+  <div class="callout"><b>우쓰노미야 2박 결제 완료 · 센다이 1박 변경 완료</b><br>센다이 변경 금액과 하치노헤역 앞 12/24~26 예약 확인 필요.<br><b>12/23</b> 호텔 에버홈 지바(구 선루트) 약 31만 원 자동 결제 예정</div>
   <div class="bookings">
     <article class="card booking">
       <div class="top"><span>12/19~21 · <span class="note">2박 · 트윈</span></span><span class="chip ok">결제함</span></div>
@@ -585,20 +585,20 @@ td { border-bottom-color: var(--surface-2); }
       <details><summary>예약·결제 상세</summary>R&amp;B ホテル新横浜駅前<div class="note">B · 12/22 귀국</div><div class="note">B</div></details>
     </article>
     <article class="card booking">
-      <div class="top"><span>12/21~23 · 2박 예정 · <span class="note">트윈</span></span><span class="chip ok">기존 12/21~26</span></div>
+      <div class="top"><span>12/21~23 · 2박 · <span class="note">트윈</span></span><span class="chip ok">결제 완료</span></div>
       <h3><a class="map-name" href="https://www.google.com/maps/search/?api=1&amp;hl=ko&amp;query=%E6%9D%B1%E6%A8%AAINN%E5%AE%87%E9%83%BD%E5%AE%AE%E9%A7%85%E5%89%8D1" target="_blank" rel="noopener">토요코인 우쓰노미야 에키마에1 ↗</a></h3>
-      <div class="leg"><span>suis·A</span><span class="price">기존 5박 약 399,200원</span></div>
-      <div>무료 취소 · 체크인 당일 12:00<div class="note">12/21 12:00까지 날짜 바꾸기 (취소 후 재예약 금지)</div></div>
+      <div class="leg"><span>suis·A</span><span class="price">155,519원 (18,810엔)</span></div>
+      <div>suis 선결제 · suis 77,759원 / A 77,760원</div>
       <p class="bag"><b>짐 보관</b> · 체크인 당일 아침부터 공간이 있으면 가능 · 체크아웃 후 지점 확인 필요</p>
-      <details><summary>예약·결제 상세</summary><a href="https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00056&amp;start=2026-12-21&amp;end=2026-12-26&amp;room=1&amp;people=2&amp;smoking=noSmoking&amp;tab=roomType&amp;sort=recommend" target="_blank" rel="noopener">東横INN 宇都宮駅前1</a> 트윈 110cm×2<div class="note">suis·A · 도쿄 50분 · <b>12/21~23 · 2박으로 변경 확인 필요</b></div><div class="note">46,750엔 · 2박이면 약 159,700원 (추정)</div></details>
+      <details><summary>예약·결제 상세</summary><a href="https://www.toyoko-inn.com/korea/search/result/room_plan/?hotel=00056&amp;start=2026-12-21&amp;end=2026-12-23&amp;room=1&amp;people=2&amp;smoking=noSmoking&amp;tab=roomType&amp;sort=recommend" target="_blank" rel="noopener">東横INN 宇都宮駅前1</a> 트윈 110cm×2<div class="note">suis·A · 도쿄 50분 · <b>12/21~23 · 2박 예약 완료</b></div><div class="note">1인 9,405엔 · 실제 청구액 기준 정산</div></details>
     </article>
     <article class="card booking">
-      <div class="top"><span>12/23~24 · 1박 예정 · <span class="note">트윈</span></span><span class="chip ok">기존 12/21~26</span></div>
+      <div class="top"><span>12/23~24 · 1박 · <span class="note">트윈</span></span><span class="chip ok">변경 완료</span></div>
       <h3><a class="map-name" href="https://www.google.com/maps/search/?api=1&amp;hl=ko&amp;query=%E6%9D%B1%E6%A8%AAINN%E4%BB%99%E5%8F%B0%E8%A5%BF%E5%8F%A3%E5%BA%83%E7%80%AC%E9%80%9A" target="_blank" rel="noopener">토요코인 센다이 니시구치 히로세 도오리 ↗</a></h3>
-      <div class="leg"><span>suis·A</span><span class="price">기존 5박 약 462,000원</span></div>
-      <div>무료 취소 · 체크인 당일 12:00<div class="note">2박째부터 그날 10:00</div></div>
+      <div class="leg"><span>suis·A</span><span class="price">11,390엔 (추정)</span></div>
+      <div>변경 후 금액·결제 조건 확인 필요</div>
       <p class="bag"><b>짐 보관</b> · 체크인 당일 아침부터 공간이 있으면 가능 · 체크아웃 후 지점 확인 필요</p>
-      <details><summary>예약·결제 상세</summary>東横INN 仙台西口広瀬通 금연 트윈 110cm×2<div class="note">suis·A · 예약번호 6387253 · 역 4분 · 24시간 세탁 · 조식 · <b>12/23~24 · 1박으로 변경 확인 필요</b></div><div class="note">54,100엔 · 현장 결제 · 반씩 · 1박 조회가 11,390엔 (변경가 확인 필요)</div></details>
+      <details><summary>예약·결제 상세</summary>東横INN 仙台西口広瀬通 금연 트윈 110cm×2<div class="note">suis·A · 예약번호 6387253 · 역 4분 · 24시간 세탁 · 조식 · <b>12/23~24 · 1박으로 변경 완료</b></div><div class="note">반씩 · 1박 조회가 11,390엔 (변경가 확인 필요)</div></details>
     </article>
     <article class="card booking">
       <div class="top"><span>12/24~26 · 2박</span><span class="chip warn">신규 예약 확인 필요</span></div>
@@ -639,14 +639,14 @@ td { border-bottom-color: var(--surface-2); }
     <tbody>
       <tr><td class="num">12/19 <small>토</small></td><td>리조트 캡슐 사쿠라기초<div class="note">76,977원</div></td><td>신 요코하마 고쿠사이 호텔 트윈<div class="note">약 73,100원</div></td><td>신 요코하마 고쿠사이 호텔 트윈<div class="note">약 73,100원</div></td></tr>
       <tr><td class="num">12/20 <small>일</small></td><td>신 요코하마 고쿠사이 호텔 트윈<div class="note">약 73,100원</div></td><td>신 요코하마 고쿠사이 호텔 트윈<div class="note">약 73,100원</div></td><td>R&B호텔 신요코하마에키마에<div class="note">64,000원</div></td></tr>
-      <tr><td class="num">12/21~22<br><small>2박</small></td><td>토요코인 우쓰노미야 에키마에1 <span class="chip warn">예정</span><div class="note">약 79,800원 (추정) · 예약은 아직 5박 그대로</div></td><td>토요코인 우쓰노미야 에키마에1 <span class="chip warn">예정</span><div class="note">약 79,800원 (추정)</div></td><td>R&B호텔 신요코하마에키마에<div class="note">64,000원</div></td></tr>
+      <tr><td class="num">12/21~22<br><small>2박</small></td><td>토요코인 우쓰노미야 에키마에1<div class="note">77,759원 · 선결제</div></td><td>토요코인 우쓰노미야 에키마에1<div class="note">77,760원 · suis에게 송금</div></td><td>R&B호텔 신요코하마에키마에<div class="note">64,000원</div></td></tr>
       <tr><td class="num">12/23</td><td>토요코인 센다이 니시구치 히로세 도오리<div class="note">약 48,600원 (추정)</div></td><td>토요코인 센다이 니시구치 히로세 도오리<div class="note">약 48,600원 (추정)</div></td><td class="note">12/22 귀국</td></tr>
       <tr><td class="num">12/24~25</td><td>하치노헤역 앞 호텔<div class="note">약 90,700원 (추정)</div></td><td>하치노헤역 앞 호텔<div class="note">약 90,700원 (추정)</div></td><td class="note">12/22 귀국</td></tr>
       <tr><td class="num">12/26~27</td><td>호텔 에버홈 지바 (구 선루트 · 2인실)<div class="note">약 155,000원</div></td><td>호텔 에버홈 지바 (구 선루트 · 2인실)<div class="note">약 155,000원</div></td><td class="note">—</td></tr>
       <tr><td class="num">12/28</td><td>토요코 인 지바에키마에<div class="note">약 51,700원 (6,056엔)</div></td><td class="note">귀국 예정</td><td class="note">—</td></tr>
       <tr><td class="num">12/29~30<br><small>2박</small></td><td>토요코인 사이타마 토다코엔 에키 니시구치<div class="note">약 132,200원</div></td><td class="note">—</td><td class="note">—</td></tr>
       <tr><td class="num">12/31 <small>목</small></td><td>토요코인 사이타마 토다코엔 에키 니시구치<div class="note">약 81,100원</div></td><td class="note">—</td><td class="note">—</td></tr>
-      <tr class="sum"><td class="num">합계</td><td><b>약 789,200원</b></td><td><b>약 520,400원</b></td><td><b>약 201,100원</b></td></tr>
+      <tr class="sum"><td class="num">합계</td><td><b>약 787,100원</b></td><td><b>약 518,300원</b></td><td><b>약 201,100원</b></td></tr>
     </tbody>
   </table></div>
 
@@ -1064,8 +1064,8 @@ td { border-bottom-color: var(--surface-2); }
     { cat: '숙박', what: '신 요코하마 고쿠사이 호텔 트윈 12/20 밤 (2박 US$217의 절반)', cur: 'USD', amt: 108.5, payer: 'suis', for: { suis: 1, front: 1 }, st: 'paid', note: '이 밤에 잔 suis·A가 반씩' },
     { cat: '숙박', what: '리조트 캡슐 사쿠라기초 12/19 밤 (트립닷컴)', cur: 'KRW', amt: 76977, payer: 'suis', for: { suis: 1 }, st: 'paid', note: 'suis 혼자' },
     { cat: '숙박', what: 'R&B호텔 신요코하마에키마에 12/20~22 (2박)', cur: 'KRW', amt: 128000, payer: 'baek', for: { baek: 1 }, st: 'paid', note: 'B 혼자' },
-    { cat: '숙박', what: '토요코인 우쓰노미야 에키마에1 트윈 12/21~23 (2박)', cur: 'JPY', amt: 18700, payer: null, for: { suis: 1, front: 1 }, st: 'plan', note: '예정 · 예약은 아직 5박 그대로 · 2박분 추정 · 반씩' },
-    { cat: '숙박', what: '토요코인 센다이 니시구치 히로세 도오리 트윈 12/23~24 (1박)', cur: 'JPY', amt: 11390, payer: null, for: { suis: 1, front: 1 }, st: 'plan', note: '12/15 조회가 · 날짜 변경액 확인 필요 · 반씩' },
+    { cat: '숙박', what: '토요코인 우쓰노미야 에키마에1 트윈 12/21~23 (2박)', cur: 'KRW', amt: 155519, payer: 'suis', for: { suis: 77759, front: 77760 }, st: 'paid', note: '18,810엔 · suis 선결제 155,519원 · 반씩 (1원 차이)' },
+    { cat: '숙박', what: '토요코인 센다이 니시구치 히로세 도오리 트윈 12/23~24 (1박)', cur: 'JPY', amt: 11390, payer: null, for: { suis: 1, front: 1 }, st: 'plan', note: '1박 변경 완료 · 12/15 조회가 기준 추정 · 실제 금액 확인 필요 · 반씩' },
     { cat: '숙박', what: '하치노헤역 앞 호텔 12/24~26 (2박)', cur: 'JPY', amt: 21250, payer: null, for: { suis: 1, front: 1 }, st: 'plan', note: '토요코인 12/15 조회가 기준 · 지점·예약 확인 필요 · 반씩' },
     { cat: '숙박', what: '토요코인 도쿄 에키 신오하시 마에 12/22 (1박)', cur: 'JPY', amt: 10800, payer: null, for: { suis: 1, front: 1 }, st: 'maybe', note: 'tayori 보고 도쿄에서 잘 때만' },
     { cat: '숙박', what: '토요코인 사이타마 토다코엔 에키 니시구치 싱글 12/29~31 (2박)', cur: 'JPY', amt: 15480, payer: null, for: { suis: 1 }, st: 'plan', note: '체크인 12/26 → 12/29 변경 후' },
@@ -2709,18 +2709,18 @@ td { border-bottom-color: var(--surface-2); }
       cands: [
         { k: "A", tag: "", title: "셋이 시내: 스타벅스 리저브 로스터리 도쿄 + Sakurai Japanese Tea Experience → 공연 (A가 가고 싶은 곳)", steps: [["08:00","스타벅스 리저브 로스터리 도쿄 (나카메구로 · 8:00 개장 · 일요일은 당일 7:00부터 시간대 정리권, 미리 예약은 안 됨)"],["11:00","Sakurai Japanese Tea Experience (오모테산도 · 카운터 8석 · 예약)"],["13:00","점심 → 요코하마로 (약 40분, 추정)"],["15:30","K아레나 요코하마 (suis 공연)"]], spots: [], cost: "차 코스 5,950엔~ / 차+화과자 2,500엔~", note: "12/19에 갔으면 시내 다른 곳 · 신요코하마 → 나카메구로는 도큐선 약 30분 (추정)" }
       ] },
-    { d: "12/21", w: "월", h: "셋이 우쓰노미야 구경", note: "셋이 우쓰노미야 구경 · A 패스 3일차 · B는 밤에 신요코하마로", stay: "토요코인 우쓰노미야 에키마에1 (예정 · 예약은 아직 12/21~26 그대로) / B: R&B호텔 신요코하마에키마에",
+    { d: "12/21", w: "월", h: "셋이 우쓰노미야 구경", note: "셋이 우쓰노미야 구경 · A 패스 3일차 · B는 밤에 신요코하마로", stay: "토요코인 우쓰노미야 에키마에1 (2박 결제 완료) / B: R&B호텔 신요코하마에키마에",
       fixed: [["🚄","셋이 일반열차로 가면 5,254엔 · 신칸센 이용 시 10,520엔 (08:32 출발 → 요코하마·도쿄 경유 → 10:28 도착)","편도 합계"]],
       cands: [
         { k: "A", tag: "", title: "우쓰노미야 구경 (셋이)", steps: [["08:49","신요코하마 → 시부야 09:17 → 09:32 쇼난신주쿠선 우쓰노미야행"],["11:39","우쓰노미야 도착 · 숙소에 짐 · 교자 점심"],["오후","우쓰노미야 구경"],["18:02","B는 이케부쿠로·히요시 경유 신요코하마 20:43 (2,657엔)"]], spots: ["ashikagaillum"], cost: "", note: "저녁에 아시카가 플라워 파크 일루미네이션도 가능 (오야마 경유 약 1시간 · 입장 약 1,500엔)" }
       ] },
-    { d: "12/22", w: "화", h: "B 귀국 · 닛코 또는 구라노마치", pass: 1, note: "B 귀국 · 닛코 또는 구라노마치 + tayori · suis 패스 1일차", stay: "토요코인 우쓰노미야 에키마에1 (예정)",
+    { d: "12/22", w: "화", h: "B 귀국 · 닛코 또는 구라노마치", pass: 1, note: "B 귀국 · 닛코 또는 구라노마치 + tayori · suis 패스 1일차", stay: "토요코인 우쓰노미야 에키마에1 (결제 완료)",
       fixed: [["✈","B 귀국: 나리타 11:25 → 김해 (에어부산 · 시각 확인 필요) · 신요코하마 06:17 → 시로카네타카나와·미타 경유 → T1 08:32 (1,824엔)","발권 완료"],["🚄","두 코스 모두 유라쿠초 16:39 → 도요스 16:46 (메트로 178엔 별도) → 도요스 PIT 도보 약 12분",""],["🎤","tayori LIVE “Mirage” · 도요스 PIT · 18:00 개장 / 19:00 시작 · 끝 21:00쯤","표 아직 안 삼"],["🚄","돌아오기: 도쿄 22:00 なすの277 → 우쓰노미야 22:53 (막차 22:24 なすの279 → 23:14, 패스) · 막차 놓치면 도쿄 근처 1박 (약 1만 엔, 추정)","좌석 아직"]],
       cands: [
         { k: "A", tag: "", title: "닛코 · 신쿄와 도쇼구", steps: [["08:46","우쓰노미야 JR 닛코선 → 닛코 09:28"],["오전","신쿄 → 닛코 도쇼구 → 점심 · 14시까지 역 복귀"],["14:19","닛코 → 우쓰노미야 15:01 → 15:21 야마비코 214호 → 도쿄 16:16 → 유라쿠초"]], spots: [], cost: "JR 패스 · 신쿄행 버스 220엔, 도쇼구 근처에서 복귀 350엔 · 입장료 별도", note: "공연일이라 주젠지호까지는 가지 않는 안" },
         { k: "B", tag: "", title: "도치기시 구라노마치 · 운하 산책", steps: [["08:33","우쓰노미야 나스노 268호 → 오야마 08:44 → 08:56 료모선 → 도치기 09:07"],["10:00","역에서 도보 10분 · 우즈마강 유람선 약 30분 → 창고 거리와 점심"],["14:13","도치기 → 오야마 14:24 → 14:43 우에노도쿄선 → 아카바네 15:59 → 16:03 게이힌토호쿠선 → 유라쿠초"]], spots: [], cost: "JR 패스 · 유람선 선택 시 1인 1,000엔", note: "겨울 10~15시 · 날씨와 수위에 따라 결항" }
       ] },
-    { d: "12/23", w: "수", h: "오가 노을·표준 / 아키타 내륙선", pass: 1, note: "12/22 17시 전 예보로 하나 선택", stay: "토요코인 센다이 니시구치 히로세 도오리 (1박 · 변경 확인 필요)",
+    { d: "12/23", w: "수", h: "오가 노을·표준 / 아키타 내륙선", pass: 1, note: "12/22 17시 전 예보로 하나 선택", stay: "토요코인 센다이 니시구치 히로세 도오리 (1박 · 변경 완료)",
       fixed: [["🌤","맑으면 A · 흐려도 시야가 좋으면 B · 해안 강풍이나 시야 불량이면 C. 택시 문의 후 귀로 지정석 확인","A 전날 17시 마감"],["🚐","A·B 셔틀 2명씩 두 구간 · 12/22 21시 이후 취소료 둘 합계 4,400엔","예약 확인 필요"],["🚄","06:53 우쓰노미야 야마비코 51호 → 센다이 07:58 11번 → 08:05 12번 고마치 1호 · 짐 맡길 시간 없음","환승 7분"],["🧳","A·B 아키타 10:24 도착 → 대형 로커 2칸(환승 포함 14분, 지연 시 셔틀·택시에 연락) → 10:38 오가선 1번 승강장 → 11:32 오가. C는 가쿠노다테에 보관","로커 잔여 미확인"]],
       cands: [
         { k:"A", title:"오가 노을 · 센다이 21:30", steps:[["11:50","오가역 셔틀 7편 → 신잔 12:15"],["12:15","나마하게관 → 13:30 오가 신잔 전승관 시연 · 종료 후 바로 승차"],["14:05","셔틀 9편 → 오가 수족관 GAO 14:25 · 대수조와 북극곰 · 식당 13:30 주문 마감이라 점심은 미리"],["15:35","GAO 정문에서 2시간 전세택시 · 서해안 절벽길"],["16:05","고질라 바위 일몰 ~16:25 → 몬젠 나마하게 입상 → 우노사키 해안 → 오가역 17:35 목표"],["18:05","오가 → 아키타 18:56 · 짐 회수 14분"],["19:10","고마치 44호 → 센다이 21:30"],["21:30","니시키초 공원 크리스마스 마켓 무료 ~22:00 · 이동 포함 30분뿐이라 규탕 주문 마감 확인"]], cost:"교통 5,800엔(셔틀 2,200 + 택시 3,600) + 공통권 1,100 + GAO 1,300 = 1인 8,200엔 / 둘 16,400엔", note:"GAO 출발 정액 배차 확인 필요 · 페이지언트는 21시 종료" },
@@ -2999,7 +2999,7 @@ td { border-bottom-color: var(--surface-2); }
       '셋이 우쓰노미야 · 일반열차 기준',
       leg('시부야행','도큐','신요코하마선 급행','신요코하마','08:49','시부야','09:17',358,null,'4번 → 5번 · 세 명 모두 별도',358),
       leg('우쓰노미야행','JR','쇼난신주쿠선','시부야','09:32','우쓰노미야','11:39',2090,null,'3번 → 7번 · A만 패스','suis·B 각 2,090'),
-      visit('짐·교자 점심','우쓰노미야역','11:39','','12시 전 중복 숙소 날짜 변경 완료 확인'),
+      visit('짐·교자 점심','우쓰노미야역','11:39','','우쓰노미야 2박 결제 완료 · 짐 보관 문의'),
       visit('시내 관광','우쓰노미야','오후','','셋이 구경 · 저녁 아시카가 플라워 파크 선택','선택 약 1,500'),
       'B · 신요코하마 복귀',
       leg('이케부쿠로행','JR','쇼난신주쿠선','우쓰노미야','18:02','이케부쿠로','19:51',2090,null,'8번 → 2번',2090),
