@@ -1154,9 +1154,9 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
   const ALL3 = { suis: 1, front: 1, baek: 1 };
   // payer: 낸 사람 (null = 각자 현장 결제) · amt null = 금액 모름 · st: paid 결제함 / plan 예정 / maybe 미정
   const EXP = [
-    { cat: '항공', what: 'suis 에어부산 김해↔나리타 12/19 → 1/1 · 트립닷컴 KBMCF15', cur: 'USD', amt: 325.4, payer: 'suis', for: { suis: 1 }, st: 'paid', note: '11/5 결제' },
-    { cat: '항공', what: 'B 에어부산 김해↔나리타 12/19 → 12/22 · 트립닷컴 KBMCF15', cur: 'USD', amt: 329.8, payer: 'suis', for: { baek: 1 }, st: 'paid', note: '11/5 결제' },
-    { cat: '항공', what: 'A 청주↔나리타 왕복 (에어로케이 · 12/19 출발)', cur: 'KRW', amt: null, payer: 'front', for: { front: 1 }, st: 'plan', note: '예약함 (12/9 확인) · 금액 확인 필요' },
+    { cat: '항공', what: 'suis 에어부산 김해↔나리타 12/19 → 1/1 · 트립닷컴 KBMCF15', cur: 'USD', amt: 325.4, payer: 'suis', for: { suis: 1 }, st: 'paid', settled: true, note: '11/5 결제' },
+    { cat: '항공', what: 'B 에어부산 김해↔나리타 12/19 → 12/22 · 트립닷컴 KBMCF15', cur: 'USD', amt: 329.8, payer: 'suis', for: { baek: 1 }, st: 'paid', settled: true, note: '11/5 결제 · 선입금과 별도로 정산 완료' },
+    { cat: '항공', what: 'A 청주↔나리타 왕복 (에어로케이 · 12/19 출발)', cur: 'KRW', amt: null, payer: 'front', for: { front: 1 }, st: 'paid', settled: true, note: '금액 미확인 · 총 여행비에서 제외' },
     { cat: '숙박', what: '신 요코하마 고쿠사이 호텔 트윈 12/19~21 (2박)', cur: 'USD', amt: 217, payer: 'front', for: { front: 2, baek: 1, suis: 1 }, st: 'paid', note: 'A가 2박 전액 결제 · 19일 B → A, 20일 suis → A (각 1박의 절반)' },
     { cat: '숙박', what: '리조트 캡슐 사쿠라기초 12/19 밤 (트립닷컴)', cur: 'KRW', amt: 76977, payer: 'suis', for: { suis: 1 }, st: 'paid', note: 'suis 혼자' },
     { cat: '숙박', what: 'R&B호텔 신요코하마에키마에 12/20~22 (2박)', cur: 'KRW', amt: 128000, payer: 'baek', for: { baek: 1 }, st: 'paid', note: 'B 혼자' },
@@ -1191,14 +1191,14 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     const original = e.originalJPY ? CUR.JPY(e.originalJPY * amount / e.amt) : e.cur !== 'KRW' ? CUR[e.cur](amount) : '';
     return wonOf(e.cur, amount) + (original ? `<div class="note">(${original})</div>` : '');
   }
-  const payment = e => e.st === 'paid' ? `<b>${nm(e.payer)} 결제</b><div>${money(e, e.amt)}</div>` : ST[e.st];
+  const payment = e => e.st === 'paid' ? `<b>${nm(e.payer)} 결제${e.settled ? ' · 정산 완료' : ''}</b><div>${e.amt == null ? '금액 미확인' : money(e, e.amt)}</div>` : ST[e.st];
+  const outstanding = EXP.filter(e => e.st === 'paid' && e.payer && !e.settled);
   const advances = {front:720000, baek:500000};
   function advanceCards(person) {
-    const paid = EXP.filter(e => e.st === 'paid' && e.payer);
     return Object.entries(advances).filter(([k]) => !person || person === 'suis' || person === k).map(([k,deposit]) => {
       let balance = deposit;
       const lines = [];
-      for (const e of paid) {
+      for (const e of outstanding) {
         const sign = e.payer === 'suis' ? -1 : e.payer === k ? 1 : 0;
         const amount = shareOf(e, sign < 0 ? k : 'suis');
         if (!sign || !amount) continue;
@@ -1206,13 +1206,13 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
         lines.push(`<div class="s">${sign < 0 ? '−' : '+'} ${e.cat} · ${nm(e.payer)} 결제 중 ${sign < 0 ? nm(k) : 'suis'} 몫 ${money(e,amount)}</div>`);
       }
       const direction = balance >= 0 ? `suis → ${nm(k)} 환급 예상` : `${nm(k)} → suis 추가 부담`;
-      return `<div class="card stat"><div class="k">${direction}</div><div class="v">약 ${CUR.KRW(Math.abs(balance))}</div><div class="s"><b>${nm(k)} 선입금 ${CUR.KRW(deposit)} 수령 완료</b></div>${lines.join('')}</div>`;
+      return `<div class="card stat"><div class="k">${direction}</div><div class="v">${lines.length ? '약 ' : ''}${CUR.KRW(Math.abs(balance))}</div><div class="s"><b>${nm(k)} 선입금 ${CUR.KRW(deposit)} 수령 완료</b></div>${lines.join('')}</div>`;
     }).join('');
   }
   // 제3자 간 대납은 선입금에서 차감하지 않는다.
   function transferCards(person) {
     const pairs = {};
-    for (const e of EXP.filter(e => e.st === 'paid' && e.payer)) {
+    for (const e of outstanding) {
       for (const from of Object.keys(e.for)) {
         if (from === e.payer || from === 'suis' || e.payer === 'suis' || (person && person !== from && person !== e.payer)) continue;
         (pairs[from + '>' + e.payer] ??= []).push(e);
@@ -1227,7 +1227,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
       return `<div class="card stat"><div class="k">${label}</div><div class="v">${foreign ? fmtSums(sums) : breakdown}</div>${foreign ? `<div class="s">(${breakdown})</div>` : ''}<div class="s">${[...new Set(rows.map(e => e.cat))].join('·')}</div></div>`;
     }).join('');
     return `<h2>선입금 잔액 · 결제 완료분 기준</h2><div class="grid">${advanceCards(person)}</div>
-      <p class="note">남은 결제 후 차액만 반환 · 외화는 원 단위로 환산한 예상 잔액</p>
+      <p class="note">항공권은 모두 정산 완료 · 선입금에서 차감하지 않음. 남은 결제 후 차액만 반환 · 외화는 원 단위로 환산한 예상 잔액</p>
       ${separate ? `<h2>별도 송금 · 선입금과 별개</h2><div class="grid">${separate}</div>` : ''}`;
   }
   const whoBox = document.getElementById('settle-who');
@@ -1235,7 +1235,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
   let who = 'all';
   function renderSettle() {
     whoBox.innerHTML = [{ k: 'all', name: '전체', when: '세 명 다' }].concat(PEOPLE).map(p => `<button type="button" role="tab" data-who="${p.k}" aria-selected="${p.k === who}">${p.name}<small>${p.when}</small></button>`).join('');
-    const amtOf = (e, k) => !e.for[k] ? '' : e.amt == null ? '미정' : money(e, shareOf(e, k));
+    const amtOf = (e, k) => !e.for[k] ? '' : e.amt == null ? '금액 미확인' : money(e, shareOf(e, k));
     if (who === 'all') {
       const cards = PEOPLE.map(p => {
         const mine = sumBy(EXP.filter(counted), e => shareOf(e, p.k));
