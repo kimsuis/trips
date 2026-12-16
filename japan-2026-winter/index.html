@@ -372,6 +372,10 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
 .trip-sheet [lang="ja"] { display:block; margin-top:3px; font:400 13px/1.4 "Yu Gothic UI","Meiryo",sans-serif; word-break:normal; white-space:normal; }
 .trip-sheet thead [lang="ja"] { font-size:12px; color:#d8e3f5; }
 .trip-sheet tbody [lang="ja"] { color:var(--text); }
+.trip-sheet .platform { display:inline-block; margin:4px 0 0; padding:3px 6px; background:#164c98; color:white; border-radius:5px; font-weight:700; font-size:12px; line-height:1.3; }
+.trip-sheet .platform.off { background:#12604e; }
+.trip-sheet .platform.check { background:var(--surface-2); color:var(--text); border:1px dashed var(--muted); }
+.trip-sheet tbody .platform [lang="ja"] { color:inherit; margin:1px 0 0; font-size:12px; }
 .trip-sheet :is(.group,td:nth-child(3),td:nth-child(4),td:nth-child(6)) [lang="ja"] { font-weight:600; }
 @media (max-width:900px) {
   .trip-sheet tbody [lang="ja"] { font-size:14px; }
@@ -520,7 +524,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
 
 <!-- ===== 정산 ===== -->
 <section class="panel" id="settle" role="tabpanel">
-  <h2>정산 <span class="note">사람마다 낼 돈</span></h2>
+  <h2>정산 <span class="note">선입금과 실제 부담액</span></h2>
   <div class="subnav" id="settle-who" role="tablist" aria-label="사람 고르기"></div>
   <div id="settle-body"></div>
   <p class="note" style="margin-top:14px">각자 자기가 쓰는 것(잔 곳, 탄 비행기, 산 표)만 계산한 금액이에요. <b>전부 원화로 바꿔 적음</b>: 1달러 1,348원 · 100엔 854원 (11/6 환율, 100원 단위 반올림). 달러 결제는 카드 청구액이 나오면 실제 금액으로 바꿀게요. 작은 글씨는 원래 결제 통화. <b>예정</b> = 아직 결제 전 (합계에 들어감) · <b>미정</b> = 할지 말지 모르는 것 (합계에서 빠짐). 자기 화면 링크: <a href="#settle-suis">suis</a> · <a href="#settle-front">A</a> · <a href="#settle-baek">B</a></p>
@@ -649,7 +653,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
 <!-- ===== 숙소 ===== -->
 <section class="panel" id="stay" role="tabpanel">
   <h2>숙소 · 예약과 변경 일정</h2>
-  <div class="callout"><b>12/19~1/1 · 13박 모두 결제 완료</b><br>suis 숙소 결제액 1,143,989원 · A에게 받을 숙박비 413,690원<br>고쿠사이 호텔은 A 결제 · suis와 B가 각각 A에게 약 73,100원<div class="note">(각 US$54.25)</div></div>
+  <div class="callout"><b>12/19~1/1 · 13박 모두 결제 완료</b><br>suis 숙소 결제액 1,143,989원 · A 몫 413,690원은 선입금에서 차감<br>고쿠사이 호텔은 A 결제 · suis 몫은 A 환급액에 포함, B는 A에게 약 73,100원 별도 송금<div class="note">(각 US$54.25)</div></div>
   <div class="bookings">
     <article class="card booking">
       <div class="top"><span>12/19~21 · <span class="note">2박 · 트윈</span></span><span class="chip ok">A 전액 결제</span></div>
@@ -1188,23 +1192,43 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     return wonOf(e.cur, amount) + (original ? `<div class="note">(${original})</div>` : '');
   }
   const payment = e => e.st === 'paid' ? `<b>${nm(e.payer)} 결제</b><div>${money(e, e.amt)}</div>` : ST[e.st];
-  // 제3자에게 송금이 넘어가지 않도록 실제 결제자별로 묶는다.
+  const advances = {front:720000, baek:500000};
+  function advanceCards(person) {
+    const paid = EXP.filter(e => e.st === 'paid' && e.payer);
+    return Object.entries(advances).filter(([k]) => !person || person === 'suis' || person === k).map(([k,deposit]) => {
+      let balance = deposit;
+      const lines = [];
+      for (const e of paid) {
+        const sign = e.payer === 'suis' ? -1 : e.payer === k ? 1 : 0;
+        const amount = shareOf(e, sign < 0 ? k : 'suis');
+        if (!sign || !amount) continue;
+        balance += sign * amount * RATE[e.cur];
+        lines.push(`<div class="s">${sign < 0 ? '−' : '+'} ${e.cat} · ${nm(e.payer)} 결제 중 ${sign < 0 ? nm(k) : 'suis'} 몫 ${money(e,amount)}</div>`);
+      }
+      const direction = balance >= 0 ? `suis → ${nm(k)} 환급 예상` : `${nm(k)} → suis 추가 부담`;
+      return `<div class="card stat"><div class="k">${direction}</div><div class="v">약 ${CUR.KRW(Math.abs(balance))}</div><div class="s"><b>${nm(k)} 선입금 ${CUR.KRW(deposit)} 수령 완료</b></div>${lines.join('')}</div>`;
+    }).join('');
+  }
+  // 제3자 간 대납은 선입금에서 차감하지 않는다.
   function transferCards(person) {
     const pairs = {};
     for (const e of EXP.filter(e => e.st === 'paid' && e.payer)) {
       for (const from of Object.keys(e.for)) {
-        if (from === e.payer || (person && person !== from && person !== e.payer)) continue;
+        if (from === e.payer || from === 'suis' || e.payer === 'suis' || (person && person !== from && person !== e.payer)) continue;
         (pairs[from + '>' + e.payer] ??= []).push(e);
       }
     }
-    return Object.entries(pairs).map(([key, rows]) => {
+    const separate = Object.entries(pairs).map(([key, rows]) => {
       const [from, to] = key.split('>');
       const sums = sumBy(rows, e => shareOf(e, from));
       const label = !person ? `${nm(from)} → ${nm(to)}` : person === to ? `${nm(from)}에게 받을 돈` : `${nm(to)}에게 줄 돈`;
       const breakdown = Object.entries(sums).map(([c,v]) => CUR[c](v)).join(' + ');
       const foreign = rows.some(e => e.cur !== 'KRW');
       return `<div class="card stat"><div class="k">${label}</div><div class="v">${foreign ? fmtSums(sums) : breakdown}</div>${foreign ? `<div class="s">(${breakdown})</div>` : ''}<div class="s">${[...new Set(rows.map(e => e.cat))].join('·')}</div></div>`;
-    }).join('') || '<p>정산할 돈 없음</p>';
+    }).join('');
+    return `<h2>선입금 잔액 · 결제 완료분 기준</h2><div class="grid">${advanceCards(person)}</div>
+      <p class="note">남은 결제 후 차액만 반환 · 외화는 원 단위로 환산한 예상 잔액</p>
+      ${separate ? `<h2>별도 송금 · 선입금과 별개</h2><div class="grid">${separate}</div>` : ''}`;
   }
   const whoBox = document.getElementById('settle-who');
   const body = document.getElementById('settle-body');
@@ -1215,11 +1239,11 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     if (who === 'all') {
       const cards = PEOPLE.map(p => {
         const mine = sumBy(EXP.filter(counted), e => shareOf(e, p.k));
-        return `<a class="card stat" href="#settle-${p.k}"><div class="k">${p.name} 낼 돈</div><div class="v">${fmtSums(mine)}</div><div class="s">${p.when}</div></a>`;
+        return `<a class="card stat" href="#settle-${p.k}"><div class="k">${p.name} 부담액</div><div class="v">${fmtSums(mine)}</div><div class="s">${p.when}</div></a>`;
       }).join('');
       const rows = EXP.map(e => `<tr class="${e.st === 'maybe' ? 'dim' : ''}"><td class="num">${e.cat}</td><td>${e.what}${e.note ? `<div class="note">${e.note}</div>` : ''}</td><td class="price">${payment(e)}</td>${PEOPLE.map(p => `<td class="price">${amtOf(e, p.k)}</td>`).join('')}</tr>`).join('');
-      body.innerHTML = `<h2 style="margin-top:4px">보낼 사람 → 받을 사람 <span class="note">결제 완료분만</span></h2><div class="grid">${transferCards()}</div>
-        <h2>각자 낼 돈 (예정 포함)</h2><div class="grid">${cards}</div>
+      body.innerHTML = `${transferCards()}
+        <h2>각자 총 여행비 (예정 포함)</h2><div class="grid">${cards}</div>
         <h2>항목별 결제자와 각자 부담액</h2><div class="scroll"><table><thead><tr><th>항목</th><th>내용</th><th>결제자·금액</th>${PEOPLE.map(p => `<th class="price">${p.name}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
       return;
     }
@@ -1230,7 +1254,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
       const n = Object.keys(e.for).length;
       return `<tr class="${e.st === 'maybe' ? 'dim' : ''}"><td class="num">${e.cat}</td><td>${e.what}${n > 1 ? `<div class="note">${n}명이 나눔</div>` : ''}${e.note ? `<div class="note">${e.note}</div>` : ''}</td><td class="price">${payment(e)}</td><td class="price">${amtOf(e, who) || '0원 (대납)'}</td></tr>`;
     }).join('');
-    body.innerHTML = `<h2>${p.name} 받을 돈·줄 돈</h2><div class="grid">${transferCards(who)}</div><div class="grid">
+    body.innerHTML = `${transferCards(who)}<div class="grid">
         <div class="card stat"><div class="k">${p.name} 부담액 합계</div><div class="v">${fmtSums(mine)}</div><div class="s">결제함 + 예정 · 미정 빼고 · 식비 제외</div></div>
       </div>
       <h2>${p.name} 결제·부담 내역</h2><div class="scroll"><table><thead><tr><th>항목</th><th>내용</th><th>결제자·금액</th><th class="price">본인 부담</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -3882,6 +3906,53 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
   function jaLine(text) {
     return text ? `<span lang="ja">${esc(text)}</span>` : '';
   }
+  // 출발역·출발 시각·도착역 기준. 환승역 안에서의 이동 번호와 구분한다.
+  const platforms = {
+    '나리타 T1 13:09 오시아게':[1,1], '오시아게 14:21 오모테산도':[null,3],
+    '나리타 T1 11:58 요코하마':[null,9],
+    '신요코하마 08:49 시부야':[4,5], '시부야 09:32 우쓰노미야':[3,7],
+    '우쓰노미야 18:02 이케부쿠로':[8,2],
+    '우쓰노미야 08:46 닛코':[5,1], '닛코 14:19 우쓰노미야':[1,5],
+    '우쓰노미야 15:21 도쿄':[4,22], '도쿄 16:29 유라쿠초':[6,4],
+    '우쓰노미야 08:33 오야마':[4,4], '오야마 08:56 도치기':[8,null],
+    '도치기 14:13 오야마':[null,8], '도쿄 22:00 우쓰노미야':[20,1],
+    '우쓰노미야 06:53 센다이':[1,11], '센다이 08:05 아키타':[12,11],
+    '센다이 08:05 가쿠노다테':[12,2], '아키타 10:38 오가':[1,null],
+    '오가 18:05 아키타':[null,2], '오가 17:03 아키타':[null,1],
+    '아키타 19:10 센다이':[12,13], '아키타 18:16 센다이':[12,13],
+    '가쿠노다테 10:40 아키타':[2,11], '아키타 11:40 다카노스':[6,null],
+    '가쿠노다테 17:18 센다이':[1,13], '센다이 06:40 신아오모리':[12,13],
+    '신아오모리 09:40 산록역':['동쪽 1',null], '아오모리 19:57 신아오모리':[3,2],
+    '신아오모리 20:40 하치노헤':[11,12], '하치노헤 21:21 혼하치노헤':[1,null],
+    '하치노헤 06:42 도쿄':[12,20], '도쿄 09:45 가이힌마쿠하리':['게이요 4',3],
+    '가이힌마쿠하리 21:19 지바미나토':[1,1], '지바 13:52 신바시':[10,'지하 1'],
+    '지바 08:51 공항 제2빌딩':[10,null], '지바 07:10 도쿄':[4,'소부 1'],
+    '도쿄 08:11 나가노':[23,12], '도다코엔 07:53 오미야':[2,19],
+    '오미야 08:36 나가노':[18,12], '나가노 19:05 도쿄':[13,20],
+    '도쿄 20:51 지바':['소부 4',7], '나가노 19:05 오미야':[13,13],
+    '오미야 20:22 도다코엔':[20,1], '지바 08:56 지바미나토':[3,null],
+    '지바미나토 09:08 가이힌마쿠하리':[2,4], '가이힌마쿠하리 19:44 지바미나토':[1,1],
+    '지바 20:49 도쿄':[7,'소부 1'], '도쿄 21:45 아카바네':[7,4],
+    '아카바네 22:08 도다코엔':[null,2], '도다코엔 07:52 오미야':[2,21],
+    '오미야 08:29 에치고유자와':[18,11], '에치고유자와 18:32 오미야':[13,13],
+    '에치고유자와 19:05 오미야':[13,13], '오미야 19:49 도다코엔':[20,1],
+    '오미야 20:09 도다코엔':[20,1], '도다코엔 07:46 신주쿠':[1,1],
+    '신주쿠 08:30 고후':[9,1], '고후 14:46 야마나시시':[2,2],
+    '야마나시시 17:12 신주쿠':[1,9], '신주쿠 19:07 도다코엔':[2,2],
+    '도다코엔 07:50 닛포리':[1,null], '닛포리 08:25 나리타 T1':[1,null]
+  };
+  function platformLabel(row,i) {
+    if ((i !== 3 && i !== 5) || !row[5] || /택시|항공/.test(row[1])) return '';
+    const board = i === 3;
+    const bus = /버스|알피코/.test(row[1]);
+    const number = platforms[`${row[3]} ${row[4]} ${row[5]}`]?.[board ? 0 : 1];
+    if (!number) {
+      if (bus) return '';
+      return `<span class="platform check">${board?'승차':'하차'} 홈 확인${jaLine('番線要確認')}</span>`;
+    }
+    const jp = String(number).replace('게이요 ','京葉').replace('소부 ','総武').replace('지하 ','地下').replace('동쪽 ','東口');
+    return `<span class="platform ${board?'':'off'}">${board?'승차':'하차'} ${number}번${jaLine(jp+(bus?'番のりば':'番線')+(board?' 乗車':' 下車'))}</span>`;
+  }
   function sheetCell(text, i, row) {
     if (!text) return '—';
     let ja = sheetKo[text] ? text : sheetJa[text];
@@ -3889,7 +3960,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     // JR과 내륙선은 같은 환승역의 한자 표기가 다르다.
     if (text === '다카노스') ja = row[1] === 'JR' ? '鷹ノ巣' : '鷹巣';
     if (row[1] === 'JR버스' && text === '신아오모리') ja = '新青森駅前';
-    return itineraryText(sheetKo[text] || text) + jaLine(ja);
+    return itineraryText(sheetKo[text] || text) + jaLine(ja) + platformLabel(row,i);
   }
   function sheetHTML(day) {
     const labels = ['概要','種別','列車名','出発・場所','時刻','到着','時刻','所要時間','乗車券','特急券','合計','備考','追加料金'];
@@ -3911,6 +3982,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     }).join('');
     return `<h3>${day.d} (${day.w}) · ${esc(day.note)}${jaLine(sheetJa[day.note])}</h3>
       <p class="note">1인 기준 · 엔 ｜ 승 = 승차권, 특 = 특급권 · 합계는 패스 적용 전 구간별 참고가 · — 미확인 또는 해당 없음${jaLine('1人分・円｜合計はパス適用前の区間ごとの参考額。— は未確認または該当なし')}</p>
+      <p>승강장은 당일 역 전광판 우선 · <a href="https://timetables.jreast.co.jp/" target="_blank" rel="noopener">JR 시간표 ↗</a>${jaLine('当日の発車標で番線をご確認ください。')}</p>
       <div class="scroll" tabindex="0" role="region" aria-label="${day.d} 상세표"><table><thead><tr>${headings}</tr></thead><tbody>${rows}</tbody></table></div>
       <p>숙소: ${stayHTML(day.stay)}${jaLine('宿泊先：' + (sheetJa[day.stay] || day.stay))}</p>`;
   }
