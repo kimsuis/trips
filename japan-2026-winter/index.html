@@ -565,7 +565,7 @@ td { border-bottom-color: var(--surface-2); }
       <div class="top"><span>12/19~21 · <span class="note">2박 · 트윈</span></span><span class="chip ok">결제함</span></div>
       <h3><a class="map-name" href="https://www.google.com/maps/search/?api=1&amp;hl=ko&amp;query=%E6%96%B0%E6%A8%AA%E6%B5%9C%E5%9B%BD%E9%9A%9B%E3%83%9B%E3%83%86%E3%83%AB" target="_blank" rel="noopener">신 요코하마 고쿠사이 호텔 ↗</a></h3>
       <div class="leg"><span>19일 A·B / 20일 suis·A</span><span class="price">약 292,500원</span></div>
-      <div>A 선결제 US$217 · B와 suis가 A에게 각각 US$54.25</div>
+      <div>A 선결제 · B와 suis가 A에게 각각 약 73,100원<div class="note">(총 US$217 · 각 US$54.25)</div></div>
       <div>무료 취소 · 확인 메일 참고<div class="note">취소하면 쿠폰은 사용 처리</div></div>
       <p class="bag caution"><b>짐 보관</b> · 체크인 전·체크아웃 후 모두 불가. <a href="https://www.cubicplaza.com/facilities/coin-locker/">신요코하마역 로커</a> 이용</p>
       <details><summary>예약·결제 상세</summary><a href="https://hotel.travel.rakuten.co.jp/hotelinfo/plan/921" target="_blank" rel="noopener">新横浜国際ホテル</a> 금연 트윈<div class="note">12/19 B·A · 12/20 suis·A · 신요코하마역 도보 1~3분</div><div class="note">US$217 · A 결제 · 라쿠텐 KB 쿠폰</div></details>
@@ -1063,22 +1063,22 @@ td { border-bottom-color: var(--surface-2); }
     { cat: '항공', what: 'suis 에어부산 김해↔나리타 12/19 → 1/1 · 트립닷컴 KBMCF15', cur: 'USD', amt: 325.4, payer: 'suis', for: { suis: 1 }, st: 'paid', note: '11/5 결제' },
     { cat: '항공', what: 'B 에어부산 김해↔나리타 12/19 → 12/22 · 트립닷컴 KBMCF15', cur: 'USD', amt: 329.8, payer: 'suis', for: { baek: 1 }, st: 'paid', note: '11/5 결제' },
     { cat: '항공', what: 'A 청주↔나리타 왕복 (에어로케이 · 12/19 출발)', cur: 'KRW', amt: null, payer: 'front', for: { front: 1 }, st: 'plan', note: '예약함 (12/9 확인) · 금액 확인 필요' },
-    { cat: '숙박', what: '신 요코하마 고쿠사이 호텔 트윈 12/19 밤 (2박 US$217의 절반)', cur: 'USD', amt: 108.5, payer: 'front', for: { front: 1, baek: 1 }, st: 'paid', note: '이 밤에 잔 A·B가 반씩' },
-    { cat: '숙박', what: '신 요코하마 고쿠사이 호텔 트윈 12/20 밤 (2박 US$217의 절반)', cur: 'USD', amt: 108.5, payer: 'front', for: { suis: 1, front: 1 }, st: 'paid', note: '이 밤에 잔 suis·A가 반씩' },
+    { cat: '숙박', what: '신 요코하마 고쿠사이 호텔 트윈 12/19 밤', cur: 'USD', amt: 108.5, payer: 'front', for: { front: 1, baek: 1 }, st: 'paid', note: '2박 중 첫날 · A·B가 반씩' },
+    { cat: '숙박', what: '신 요코하마 고쿠사이 호텔 트윈 12/20 밤', cur: 'USD', amt: 108.5, payer: 'front', for: { suis: 1, front: 1 }, st: 'paid', note: '2박 중 둘째 날 · suis·A가 반씩' },
     { cat: '숙박', what: '리조트 캡슐 사쿠라기초 12/19 밤 (트립닷컴)', cur: 'KRW', amt: 76977, payer: 'suis', for: { suis: 1 }, st: 'paid', note: 'suis 혼자' },
     { cat: '숙박', what: 'R&B호텔 신요코하마에키마에 12/20~22 (2박)', cur: 'KRW', amt: 128000, payer: 'baek', for: { baek: 1 }, st: 'paid', note: 'B 혼자' },
-    { cat: '숙박', what: '토요코인 우쓰노미야 에키마에1 트윈 12/21~23 (2박)', cur: 'KRW', amt: 155519, payer: 'suis', for: { suis: 77759, front: 77760 }, st: 'paid', note: '18,810엔 · suis 선결제 155,519원 · 반씩 (1원 차이)' },
+    { cat: '숙박', what: '토요코인 우쓰노미야 에키마에1 트윈 12/21~23 (2박)', cur: 'KRW', amt: 155519, originalJPY: 18810, payer: 'suis', for: { suis: 77759, front: 77760 }, st: 'paid', note: '실제 청구액 기준 반씩 (1원 차이)' },
     { cat: '숙박', what: '토요코인 센다이 니시구치 히로세 도오리 트윈 12/23~24 (1박)', cur: 'JPY', amt: 11390, payer: null, for: { suis: 1, front: 1 }, st: 'plan', note: '1박 변경 완료 · 12/15 조회가 기준 추정 · 실제 금액 확인 필요 · 반씩' },
-    { cat: '숙박', what: '하치노헤역 앞 호텔 12/24~26 (2박)', cur: 'KRW', amt: 183429, payer: 'suis', for: { suis: 91715, front: 91714 }, st: 'paid', note: '22,182엔 · suis 선결제 183,429원 · 우쓰노미야와 합쳐 정확히 반씩' },
+    { cat: '숙박', what: '하치노헤역 앞 호텔 12/24~26 (2박)', cur: 'KRW', amt: 183429, originalJPY: 22182, payer: 'suis', for: { suis: 91715, front: 91714 }, st: 'paid', note: '우쓰노미야와 합쳐 정확히 반씩' },
     { cat: '숙박', what: '토요코인 도쿄 에키 신오하시 마에 12/22 (1박)', cur: 'JPY', amt: 10800, payer: null, for: { suis: 1, front: 1 }, st: 'maybe', note: 'tayori 보고 도쿄에서 잘 때만' },
     { cat: '숙박', what: '토요코인 사이타마 토다코엔 에키 니시구치 싱글 12/29~31 (2박)', cur: 'JPY', amt: 15480, payer: null, for: { suis: 1 }, st: 'plan', note: '체크인 12/26 → 12/29 변경 후' },
     { cat: '숙박', what: '호텔 선루트 지바 2인실 12/26~28 (2박)', cur: 'KRW', amt: 310000, payer: 'suis', for: { suis: 1, front: 1 }, st: 'plan', note: '아고다 · 12/23 결제 예정 · 둘이 반씩' },
-    { cat: '숙박', what: '토요코 인 지바에키마에 12/28 (1박)', cur: 'JPY', amt: 6056, payer: null, for: { suis: 1 }, st: 'plan', note: '예약함 · 6,056엔 (12/9)' },
+    { cat: '숙박', what: '토요코 인 지바에키마에 12/28 (1박)', cur: 'JPY', amt: 6056, payer: null, for: { suis: 1 }, st: 'plan', note: '예약함 (12/9)' },
     { cat: '숙박', what: '토요코인 사이타마 토다코엔 에키 니시구치 12/31 1박 추가', cur: 'JPY', amt: 9500, payer: null, for: { suis: 1 }, st: 'plan', note: '예약함 · 현장 결제 · 1/1 귀국 확정' },
     { cat: '패스', what: 'JR EAST PASS 10일권 (suis · 12/22~31 예정)', cur: 'JPY', amt: 50000, payer: null, for: { suis: 1 }, st: 'plan', note: '12/8 사용자: 22일부터 31일까지 쓸 듯 · 아직 안 삼' },
     { cat: '패스', what: 'JR EAST PASS 10일권 (A · 12/19~28 예정)', cur: 'JPY', amt: 50000, payer: null, for: { front: 1 }, st: 'plan', note: '12/9 사용자: A는 19일부터 28일까지 · 아직 안 삼' },
     { cat: '교통', what: '패스 밖 교통 (12/19~21 공항·요코하마·우쓰노미야, 지하철, 1/1 나리타) · 추정', cur: 'JPY', amt: 15000, payer: null, for: { suis: 1 }, st: 'plan', note: '교통 탭 표 합계 약 1.1만~1.8만 엔의 중간쯤' },
-    { cat: '교통', what: '12/24 핫코다 4호 예약료', cur: 'JPY', amt: 600, payer: 'suis', for: { suis: 1, front: 1 }, st: 'paid', note: 'WILLER · suis 카드 선결제 · 1인 300엔' },
+    { cat: '교통', what: '12/24 핫코다 4호 예약료', cur: 'JPY', amt: 600, payer: 'suis', for: { suis: 1, front: 1 }, st: 'paid', note: 'WILLER · suis 카드 선결제' },
     { cat: '공연', what: 'COUNTDOWN JAPAN 12/26 + 12/29', cur: 'JPY', amt: 28550, payer: 'suis', for: { suis: 1 }, st: 'paid' },
     { cat: '공연', what: 'tuki.×星街すいせい', cur: 'JPY', amt: 9900, payer: 'suis', for: { suis: 1 }, st: 'paid' },
     { cat: '공연', what: 'ロクデナシ', cur: 'JPY', amt: 9380, payer: 'suis', for: { suis: 1 }, st: 'paid' }
@@ -1094,7 +1094,11 @@ td { border-bottom-color: var(--surface-2); }
   const won = v => (Math.round(v / 100) * 100).toLocaleString('ko-KR') + '원';
   const wonOf = (cur, v) => cur === 'KRW' ? Math.round(v).toLocaleString('ko-KR') + '원' : '약 ' + won(v * RATE[cur]);
   const fmtSums = s => Object.keys(s).length ? '약 ' + won(Object.entries(s).reduce((t, [c, v]) => t + v * RATE[c], 0)) : '0원';
-  const payment = e => e.st === 'paid' ? `<b>${nm(e.payer)} 결제</b><div>${CUR[e.cur](e.amt)}</div>` : ST[e.st];
+  function money(e, amount) {
+    const original = e.originalJPY ? CUR.JPY(e.originalJPY * amount / e.amt) : e.cur !== 'KRW' ? CUR[e.cur](amount) : '';
+    return wonOf(e.cur, amount) + (original ? `<div class="note">(${original})</div>` : '');
+  }
+  const payment = e => e.st === 'paid' ? `<b>${nm(e.payer)} 결제</b><div>${money(e, e.amt)}</div>` : ST[e.st];
   // 제3자에게 송금이 넘어가지 않도록 실제 결제자별로 묶는다.
   function transferCards(person) {
     const pairs = {};
@@ -1108,7 +1112,9 @@ td { border-bottom-color: var(--surface-2); }
       const [from, to] = key.split('>');
       const sums = sumBy(rows, e => shareOf(e, from));
       const label = !person ? `${nm(from)} → ${nm(to)}` : person === to ? `${nm(from)}에게 받을 돈` : `${nm(to)}에게 줄 돈`;
-      return `<div class="card stat"><div class="k">${label}</div><div class="v">${Object.entries(sums).map(([c,v]) => CUR[c](v)).join(' + ')}</div><div class="s">${fmtSums(sums)} · ${[...new Set(rows.map(e => e.cat))].join('·')}</div></div>`;
+      const breakdown = Object.entries(sums).map(([c,v]) => CUR[c](v)).join(' + ');
+      const foreign = rows.some(e => e.cur !== 'KRW');
+      return `<div class="card stat"><div class="k">${label}</div><div class="v">${foreign ? fmtSums(sums) : breakdown}</div>${foreign ? `<div class="s">(${breakdown})</div>` : ''}<div class="s">${[...new Set(rows.map(e => e.cat))].join('·')}</div></div>`;
     }).join('') || '<p>정산할 돈 없음</p>';
   }
   const whoBox = document.getElementById('settle-who');
@@ -1116,7 +1122,7 @@ td { border-bottom-color: var(--surface-2); }
   let who = 'all';
   function renderSettle() {
     whoBox.innerHTML = [{ k: 'all', name: '전체', when: '세 명 다' }].concat(PEOPLE).map(p => `<button type="button" role="tab" data-who="${p.k}" aria-selected="${p.k === who}">${p.name}<small>${p.when}</small></button>`).join('');
-    const amtOf = (e, k) => !e.for[k] ? '' : e.amt == null ? '미정' : wonOf(e.cur, shareOf(e, k)) + (e.cur === 'KRW' ? '' : `<div class="note">${CUR[e.cur](shareOf(e, k))}</div>`);
+    const amtOf = (e, k) => !e.for[k] ? '' : e.amt == null ? '미정' : money(e, shareOf(e, k));
     if (who === 'all') {
       const cards = PEOPLE.map(p => {
         const mine = sumBy(EXP.filter(counted), e => shareOf(e, p.k));
