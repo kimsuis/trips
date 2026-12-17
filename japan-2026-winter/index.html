@@ -660,7 +660,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     <div class="item" data-group="trip" data-optional="1" data-due="2026-12-30" data-key="hakuba31"><div class="when">12/30 밤<small>PLAN 1 하쿠바만</small></div><div><b><a href="https://www.highwaybus.com/gp/reservation/rsvPlanList?lineId=248" target="_blank" rel="noopener">알피코 24807·24818편 왕복 예약</a> · 7,000엔</b><div class="note">09:40 나가노 → 10:55 리조트 직행 / 16:00 같은 리조트 출발. 예약 마감은 예매 화면 확인. 곤돌라 3,300엔은 운행 확인 후 구매</div></div></div>
     <div class="item" data-group="trip" data-key="toda31" data-due="2026-12-31"><div class="when">12/31 아침</div><div><b>도다코엔 분리 예약 연박 처리</b><div class="note">07:12 출발 전 프런트에서 같은 방 연박 가능 여부 확인</div></div></div>
     <div class="item" data-group="trip" data-optional="1" data-due="2026-12-31" data-key="monkey31"><div class="when">12/31 아침<small>PLAN 2 지고쿠다니만</small></div><div><b>개원·원숭이 출현 확인 후 <a href="https://jigokudani-yaenkoen.co.jp/webticket/" target="_blank" rel="noopener">공원 웹 입장권 880엔 구매</a></b><div class="note">현장 1,000엔 · 방수 미끄럼 방지 신발과 수건 준비</div></div></div>
-    <div class="item" data-group="trip" data-optional="1" data-due="2026-12-31" data-key="kaede31"><div class="when">12/31 08:58<small>PLAN 2 입욕 시</small></div><div><b>나가노 전철 발매기에서 <a href="https://www.nagaden-net.co.jp/info/ticket" target="_blank" rel="noopener">日帰り「楓の湯」クーポン</a> 구입</b><div class="note">특급 왕복+입욕 2,920엔 · 09:53 출발. 가에데노유 입관 도장 필수, 1일권+입욕보다 400엔 절약</div></div></div>
+    <div class="item" data-group="trip" data-optional="1" data-due="2026-12-31" data-key="kaede31"><div class="when">12/31 08:58<small>아사마 09:13 · PLAN 2 입욕 시</small></div><div><b>나가노 전철 발매기에서 <a href="https://www.nagaden-net.co.jp/info/ticket" target="_blank" rel="noopener">日帰り「楓の湯」クーポン</a> 구입</b><div class="note">특급 왕복+입욕 2,920엔 · 09:53 출발. 가에데노유 입관 도장 필수, 1일권+입욕보다 400엔 절약</div></div></div>
     <div class="item" data-group="trip" data-due="2027-01-01" data-key="t-11"><div class="when">1/1 (금)</div><div><b>귀국 항공편 시각·터미널 재확인</b> · 11:25 출발 가정 시 도다코엔 07:30 → 닛포리 스카이라이너 08:25 → 09:09 나리타 · 닛포리 환승 29분</div></div>
     <div class="item" data-group="opt" data-key="cancel1217" data-due="2026-12-17"><div class="when">12/17 (목)<small>일정 그대로면 할 일 없음</small></div><div><b>12/19~20 숙소 무료 취소 마감</b> (바꿀 때만)<div class="note">리조트 캡슐 사쿠라기초 12/17 12:00 (현지) · 신 요코하마 고쿠사이 호텔 12/17 23:59 (취소하면 KB 쿠폰은 사라짐)</div></div></div>
     <div class="item" data-group="opt" data-key="sakurai"><div class="when">갈 날 정하면<small>12/19 (토) · 12/20 (일)</small></div><div><b>Sakurai Japanese Tea Experience 예약</b> (A가 가고 싶은 곳) · 차 코스 5,950엔~ / 차+화과자 2,500엔~<div class="note">카운터 8석 · TableCheck · 1팀 최대 4명 · 90분 · 주말 11:00~20:00 (L.O. 19:00) · 예약 18시간 전부터 취소하면 1인 2,500엔 · <a href="https://sakurai-tea.jp/en/access" target="_blank" rel="noopener">공식</a></div></div></div>
@@ -3377,7 +3377,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     ],
     '12/26': () => [
       bullet('도쿄행','하야부사 8호','하치노헤','07:17','도쿄','10:33',10230,6800,a ? 'A 예약 완료 · 게이요선 환승' : 'suis 미예약 · 게이요선 환승'),
-      rail('공연장 이동','게이요선 쾌속','도쿄','11:04','가이힌마쿠하리','11:33',null,'가즈사이치노미야행 · 11:33은 현지 출발 시각'),
+      rail('공연장 이동','게이요선 쾌속','도쿄','11:04','가이힌마쿠하리','11:33',616,'가즈사이치노미야행 · 11:33 도착'),
       visit('짐 보관','가이힌마쿠하리역','11:33','','대형 로커 확인 · 만실 시 CDJ 클로크 문의'),
       visit('NELKE','COSMO','12:00','','입장 지연 시 스이세이 우선'),
       visit('星街すいせい','GALAXY','13:10','',a ? '입장권 확인 필요' : '일반 구역 · 전방 추가 당첨 확인'),
@@ -4038,7 +4038,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     "첫차 · 호텔을 거치지 않고 CDJ 직행": "始発・ホテルに寄らずCDJへ直行",
     "하야부사 8호": "はやぶさ8号", "가가야키 523호":"かがやき523号",
     "A 예약 완료 · 게이요선 환승":"A予約済・京葉線に乗換", "suis 미예약 · 게이요선 환승":"suis未予約・京葉線に乗換",
-    "가즈사이치노미야행 · 11:33은 현지 출발 시각":"上総一ノ宮行・海浜幕張11:33発",
+    "가즈사이치노미야행 · 11:33 도착":"上総一ノ宮行・海浜幕張11:33着",
     "대형 로커 확인 · 만실 시 CDJ 클로크 문의":"大型ロッカーを確認・満杯ならCDJクロークに問い合わせ",
     "짐 회수 · 예비 21:29 → 21:37 / 21:44 → 지바 21:48":"荷物回収・予備21:29 → 21:37 / 21:44 → 千葉21:48",
     "미예약 · 대안 아사마 603호 자유석 07:49 → 09:13":"未予約・代替はあさま603号自由席 07:49 → 09:13",
@@ -4388,7 +4388,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
       '12/23':'센다이 환승 7분 · 짐 보관 없이 바로 고마치 탑승',
       '12/24':'11:40까지 하행 대기 · 산록 12:15를 놓치면 온천 생략, 15:03 귀로 잔여석 확인',
       '12/25':'버스 현금 · 16:18을 놓치면 다나부 저녁 생략',
-      '12/26':'도쿄 11:04를 놓치면 11:19 쾌속 → 가이힌마쿠하리 11:48경 · 짐 보관 불가 시 에버홈 경유, NELKE 생략 · 공연 종료는 예상 · 21:29도 놓치면 21:51 소가 경유 → 지바 22:21',
+      '12/26':'도쿄 11:04를 놓치면 11:19 쾌속 → 가이힌마쿠하리 11:47 · 짐 보관 불가 시 에버홈 경유, NELKE 생략 · 공연 종료는 예상 · 21:29도 놓치면 21:51 소가 경유 → 지바 22:21',
       '12/28':'버스 미배차·결빙 시 전망대 생략 · 14:11 아즈사 우선',
       '12/29':'소가 경유 19:57 → 지바 20:22 또는 20:07 → 20:34 · 늦으면 지바 21:06 → 도다코엔 22:35',
       '12/31':'버스 지연 시 저녁 생략 · 가가야키 전석 지정'
