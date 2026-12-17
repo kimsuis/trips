@@ -209,7 +209,12 @@ table.legs td { font-size: 13px; }
 .date-h { font-weight: 700; font-size: 14px; margin: 12px 0 6px; color: var(--accent); }
 #pack-pane label:not([hidden]) { display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 0;border-bottom:1px solid var(--line);cursor:pointer }
 #pack-pane input { width:20px;height:20px;flex:none;accent-color:var(--ok) }
-#pack-groups label:has(:checked) { opacity:.65;text-decoration:line-through }
+#pack-groups section > label:has(:checked), .pack-many.complete .pack-name { opacity:.65;text-decoration:line-through }
+.pack-many { padding:10px 0 3px;border-bottom:1px solid var(--line) }
+.pack-units { display:flex;align-items:center;flex-wrap:wrap }
+#pack-pane .pack-units label { width:44px;justify-content:center;border:0 }
+.pack-units input { margin:0 }
+.pack-units output { color:var(--accent);font-weight:600;font-size:14px;margin-left:4px }
 #pack-groups { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 24px }
 .todo-cb { width: 20px; height: 20px; margin: 0 8px 0 0; vertical-align: -4px; accent-color: var(--ok); cursor: pointer; }
 .todo .no { display: inline-block; min-width: 1.4em; font-weight: 700; color: var(--accent); }
@@ -566,7 +571,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
   <h2>준비물</h2>
   <div id="pack-pane">
     <h3>13박 14일 · 겨울 일본 <span class="chip" id="pack-progress" aria-live="polite"></span></h3>
-    <p>입고 갈 옷 포함 · 4~5일마다 세탁 기준 · 체크는 이 기기에 저장</p>
+    <p>입고 갈 옷 포함 · 4~5일마다 세탁 기준 · 한 칸에 하나씩 체크하면 이 브라우저에 저장</p>
     <label><input id="pack-filter" type="checkbox"> 남은 짐만 보기</label>
     <div id="pack-groups"></div>
     <h3>현지에서 매일 들고 나갈 것</h3>
@@ -579,9 +584,9 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
 <section class="panel" id="todo" role="tabpanel">
   <h2>할 일 <span id="todo-count" class="chip" aria-live="polite"></span></h2>
   <div class="route-tabs" role="group" aria-label="할 일 종류">
-    <button id="train-tab" type="button" aria-pressed="true">기차 예약</button>
+    <button id="general-tab" type="button" aria-pressed="true">중요도순</button>
+    <button id="train-tab" type="button" aria-pressed="false">기차 예약</button>
     <button id="pack-tab" type="button" aria-pressed="false">짐 싸기</button>
-    <button id="general-tab" type="button" aria-pressed="false">준비·여행 중</button>
   </div>
   <div id="train-pane">
     <div class="route-tabs" id="train-view" role="group" aria-label="기차 예약 보기">
@@ -615,8 +620,13 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     </div>
   </div>
   <div id="general-pane" hidden>
-  <div class="todo-sec"><h3>출발 준비·예매 마감</h3><div class="todo" id="todo-pre"></div></div>
+  <div class="todo-sec urgent"><h3>오늘 처리할 일</h3><div class="todo" id="todo-now"></div></div>
+  <div class="todo-sec"><h3>먼저 · 코스별 필수 예약</h3><div class="todo" id="todo-required"></div></div>
+  <div class="todo-sec"><h3>출국 준비 · 공항에서 할 일</h3><div class="todo" id="todo-pre"></div></div>
+  <div class="todo-sec"><h3>미리 확보 권장 · 좌석과 짐 보관</h3><div class="todo" id="todo-recommend"></div></div>
+  <div class="todo-sec"><h3>예약 없이 현장 이용 · 당일 정리권</h3><div class="todo" id="todo-onsite"></div></div>
   <div class="todo-sec"><h3>여행 중 · 날짜순</h3><div class="todo" id="todo-trip"></div></div>
+  <details class="fold"><summary>날짜가 지난 미체크 항목</summary><div class="todo" id="todo-past"></div></details>
   <details class="fold"><summary>선택 사항</summary><div class="todo" id="todo-opt"></div></details>
   <details class="fold"><summary>건너뛴 일</summary><div class="todo" id="todo-skip"></div></details>
   <details class="fold"><summary>완료 · 체크는 이 기기에 저장</summary><div class="todo" id="todo-done"></div></details>
@@ -637,39 +647,41 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     <div class="item" data-group="seat" data-rank="13" data-key="kagayaki523" data-travel="12/31" data-order="0"><div class="when">12/31<small>suis</small></div><div><b>가가야키 523호 · 예약 완료</b><div class="note">오미야 07:53 → 나가노 08:58 · 전석 지정 · 나가노 12번 도착</div></div></div>
     <div class="item" data-group="seat" data-rank="14" data-key="nagano31-seats" data-travel="12/31" data-order="1"><div class="when">12/31<small>suis</small></div><div><b>가가야키 514호</b><div class="note">나가노 19:05 → 오미야 20:00 · 전석 지정</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-key="nex19" data-travel="12/19" data-order="0"><div class="when">12/19<small>A만</small></div><div><b>N’EX 24호 예약 완료</b><div class="note">공항 제2빌딩 13:17 → 시부야 14:34 · 입국 지연 시 다음 편</div></div></div>
-    <div class="item" data-group="extra" data-optional="1" data-key="seats22" data-travel="12/22" data-order="0"><div class="when">12/22 선택</div><div><b>낮 이동 · 선택한 코스 한 편 지정석 예약</b><div class="note">PLAN 1 나스시오바라 15:03 / PLAN 2 우쓰노미야 15:21 야마비코 214호 → 도쿄 16:16 · PLAN 3 우쓰노미야 08:33 나스노 268호 → 오야마 08:44</div></div></div>
+    <div class="item" data-group="extra" data-optional="1" data-key="seats22" data-due="2026-12-22" data-travel="12/22" data-order="0"><div class="when">12/22 선택</div><div><b>낮 이동 · 선택한 코스 한 편 지정석 예약</b><div class="note">PLAN 1 나스시오바라 15:03 / PLAN 2 우쓰노미야 15:21 야마비코 214호 → 도쿄 16:16 · PLAN 3 우쓰노미야 08:33 나스노 268호 → 오야마 08:44</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-key="seats22-night" data-travel="12/22" data-order="1"><div class="when">12/22 귀로</div><div><b>tayori 공연 후 나스노 277호 · 2명 예약 완료</b><div class="note">도쿄 22:00 → 우쓰노미야 22:53 · 자유석 가능, 막차 22:24 나스노 279호</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-key="komachi3" data-travel="12/23" data-order="2"><div class="when">12/23<small>PLAN 3만</small></div><div><b>고마치 3호 · 가쿠노다테에 짐 맡길 때</b><div class="note">가쿠노다테 10:40 → 아키타 11:25 · 2명</div></div></div>
-    <div class="item" data-group="extra" data-optional="1" data-key="saza27" data-travel="12/27" data-order="0"><div class="when">12/27<small>PLAN 3만</small></div><div><b>신주쿠 사자나미 1호</b><div class="note">지바 08:38 → 하마카나야 09:40 · 전석 지정 · 탑승 인원 확인</div></div></div>
+    <div class="item" data-group="extra" data-optional="1" data-key="saza27" data-due="2026-12-27" data-travel="12/27" data-order="0"><div class="when">12/27<small>PLAN 3만</small></div><div><b>신주쿠 사자나미 1호</b><div class="note">지바 08:38 → 하마카나야 09:40 · 전석 지정 · 탑승 인원 확인</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-due="2026-12-27" data-key="seat27-other" data-travel="12/27" data-order="1"><div class="when">12/27 예비편</div><div><b>기미쓰 환승 실패 시 N’EX 30호 좌석 확보</b><div class="note">PLAN 1·3만 · 지바 15:20 → 시부야 16:05 신주쿠행 차량</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-due="2026-12-27" data-key="seat27-back" data-travel="12/27" data-order="2"><div class="when">12/27 공연 후</div><div><b>suis 1명 · N’EX 53호 지정석 예약</b><div class="note">시부야 → 지바 20:35 · 늦으면 20:12 또는 21:08 시나가와 경유</div></div></div>
-    <div class="item" data-group="extra" data-optional="1" data-key="snow-out" data-travel="12/31" data-order="1"><div class="when">12/31 PLAN 2</div><div><b><a href="https://nagaden-reserve.jp/">나가노 전철 특급 지정석 ↗</a> · 나가노 09:53 → 유다나카 10:37</b><div class="note">JR 외 · 쿠폰 자유석 포함, 지정석 선택 시 300엔 추가</div></div></div>
-    <div class="item" data-group="extra" data-optional="1" data-key="snow-back" data-travel="12/31" data-order="2"><div class="when">12/31 PLAN 2</div><div><b><a href="https://nagaden-reserve.jp/">나가노 전철 특급 지정석 ↗</a> · 유다나카 16:45 → 나가노 17:34</b><div class="note">JR 외 · 쿠폰 자유석 포함, 지정석 선택 시 300엔 추가</div></div></div>
-    <div class="item" data-group="extra" data-key="nex22b" data-travel="12/22" data-order="0"><div class="when">12/22 B</div><div><b>N’EX 7호 · 별도 구매</b><div class="note">무사시코스기 07:29 → 나리타 T1 09:02 · 승차권 포함 3,520엔 + 도큐 297엔 · 신바시 경유 시 신요코하마 06:17 출발</div></div></div>
+    <div class="item" data-group="extra" data-optional="1" data-key="snow-out" data-due="2026-12-31" data-travel="12/31" data-order="1"><div class="when">12/31 PLAN 2</div><div><b><a href="https://nagaden-reserve.jp/">나가노 전철 특급 지정석 ↗</a> · 나가노 09:53 → 유다나카 10:37</b><div class="note">JR 외 · 쿠폰 자유석 포함, 지정석 선택 시 300엔 추가</div></div></div>
+    <div class="item" data-group="extra" data-optional="1" data-key="snow-back" data-due="2026-12-31" data-travel="12/31" data-order="2"><div class="when">12/31 PLAN 2</div><div><b><a href="https://nagaden-reserve.jp/">나가노 전철 특급 지정석 ↗</a> · 유다나카 16:45 → 나가노 17:34</b><div class="note">JR 외 · 쿠폰 자유석 포함, 지정석 선택 시 300엔 추가</div></div></div>
+    <div class="item" data-group="extra" data-key="nex22b" data-due="2026-12-22" data-travel="12/22" data-order="0"><div class="when">12/22 B</div><div><b><a href="https://www.eki-net.com/ko/jreast-train-reservation/Top/Index">B 공항행 N’EX 7호 · 별도 구매</a></b><div class="note">무사시코스기 07:29 → 나리타 T1 09:02 · 승차권 포함 3,520엔 + 도큐 297엔 · 종이표는 B와 헤어지기 전 수령. 신바시 경유 시 신요코하마 06:17 출발</div></div></div>
     <div class="item" data-group="extra" data-key="nex28" data-travel="12/28" data-order="0"><div class="when">12/28 A</div><div><b>N’EX 7호 예약 완료</b> · 지바 08:30 → 공항 제2빌딩 08:58 → T3<div class="note">11호 09:29 → 09:54 변경 미확정 · 7호 기준으로 이동</div></div></div>
-    <div class="item" data-group="extra" data-key="sky11" data-travel="1/1" data-order="0"><div class="when">1/1 공항행</div><div><b><a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/ko/ticket/skyliner-ticket/index.php" target="_blank" rel="noopener">스카이라이너 17호</a> 좌석 확보</b> · 닛포리 08:05 → 나리타 08:44 · 할인권 2,310엔 · 별도 구매 후 열차·좌석 지정</div></div>
+    <div class="item" data-group="extra" data-key="sky11" data-due="2027-01-01" data-travel="1/1" data-order="0"><div class="when">1/1 suis 공항행</div><div><b><a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/ko/ticket/skyliner-ticket/index.php" target="_blank" rel="noopener">스카이라이너 17호</a> 좌석 확보</b> · 닛포리 08:05 → 나리타 08:44 · 할인권 2,310엔 · 구매만으로 좌석이 확정되지 않음. 열차·좌석 지정 후 체크</div></div>
+    <div class="item" data-group="trip" data-key="suwa-member" data-due="2026-12-28" data-optional="1"><div class="when">지금 가능<small>12/28 다테이시 공원</small></div><div><b><a href="https://www.city.suwa.lg.jp/site/bus/66264.html">스와 예약형 버스 회원 등록</a> · 예약 전 필수</b><div class="note"><a href="https://suwa.aisin-choisoko.com/consumer/user/new">온라인 등록</a> 후 회원번호 저장. 해외 주소·전화로 등록이 안 되면 콜센터 문의. 종이 신청은 약 2주 소요.</div></div></div>
+    <div class="item" data-group="trip" data-key="suwa-boat" data-due="2026-12-28"><div class="when">12/28 10:30<small>suis 1명</small></div><div><b><a href="https://www.suwako-kanko.com/cruise/">스와호 유람선</a> · 현장 발권 1,100엔</b><div class="note"><a href="https://www.suwako-kanko.com/faq/">10명 미만 사전 예약 불가</a> · 09:57 가미스와 도착 후 선착장으로. 결빙·지연이면 승선 생략, 11:15 가타쿠라칸 앞 버스 대기 우선.</div></div></div>
+    <div class="item" data-group="trip" data-key="canal22" data-optional="1" data-due="2026-12-22"><div class="when">12/22 10:00<small>PLAN 3만</small></div><div><b><a href="https://www.k-yuransen.com/">구라노마치 유람선</a> · 현장 운항 확인</b><div class="note">공식 예약 안내는 단체 대상. 겨울 10~15시 · 1인 1,000엔 / 둘 2,000엔. 대기 길거나 결항이면 운하 산책.</div></div></div>
     <div class="item" data-group="pre" data-due="2026-12-18" data-key="prep"><div class="when">12/18까지</div><div><b>여권 원본·항공권·숙소 예약 자료 챙기기</b><div class="note">JR 수령 QR과 공연 입장 자료를 폰에 저장</div></div></div>
     <div class="item" data-group="pre" data-due="2026-12-18" data-key="entry" data-legacy="prep"><div class="when">12/18까지</div><div><b>입국·세관 신고 준비 · <a href="https://www.vjw.digital.go.jp/">Visit Japan Web</a> 또는 종이 신고</b></div></div>
     <div class="item" data-group="pre" data-due="2026-12-18" data-key="sim" data-legacy="prep"><div class="when">12/18까지</div><div><b>eSIM 또는 로밍 준비</b></div></div>
     <div class="item" data-group="pre" data-due="2026-12-18" data-key="insurance" data-legacy="prep"><div class="when">12/18까지</div><div><b>여행자보험 가입 여부 확인</b></div></div>
     <div class="item" data-group="done" data-done="1" data-key="cash"><div class="when">12/17 확인</div><div><b>엔화 현금 준비 완료 · 지방 버스와 온천용</b></div></div>
     <div class="item" data-group="done" data-done="1" data-key="tayori-gen"><div class="when">12/17 확인</div><div><b>12/22 tayori A석 2명 예매 완료</b> · 합계 17,000엔 (1인 8,500엔)</div></div>
-    <div class="item" data-group="trip" data-optional="1" data-due="2026-12-19" data-key="t-roastery"><div class="when">12/19·20 아침 7:00<small>갈 날만</small></div><div><b>스타벅스 리저브 로스터리 도쿄 정리권</b> · 토·일은 당일 7:00부터 시간대 정리권 (Airウェイト, 이메일) · 미리 예약은 안 됨 · 8:00~22:00</div></div>
+    <div class="item" data-group="trip" data-optional="1" data-due="2026-12-19" data-key="t-roastery" data-until="2026-12-20"><div class="when">12/19·20 아침 7:00<small>갈 날만</small></div><div><b>스타벅스 리저브 로스터리 도쿄 정리권</b> · 토·일은 당일 7:00부터 시간대 정리권 (Airウェイト, 이메일) · 미리 예약은 안 됨 · 8:00~22:00</div></div>
     <div class="item" data-group="trip" data-due="2026-12-19" data-key="t-pass"><div class="when">12/19 나리타</div><div><b>A 패스 수령 · 여권 원본과 수령 QR</b><div class="note">공항 제2빌딩역 · 19일 개시. N’EX 이용 시 지정석권도 수령</div></div></div>
     <div class="item" data-group="trip" data-due="2026-12-19" data-key="pass-suis" data-legacy="t-pass"><div class="when">12/19 나리타</div><div><b>suis 패스 수령 · 12/22 개시일 확인</b><div class="note">T1 지하 1층 여권 판독 발매기 또는 JR 센터. 사전 수령 불가 시 21일까지 대체 수령처 확보. 19~21일 별도 결제</div></div></div>
     <div class="item" data-group="trip" data-due="2026-12-19" data-key="pass-seat"><div class="when">12/19 수령 시</div><div><b>예약한 지정석권까지 발권하고 대조</b><div class="note">두 사람 각각 날짜·열차·호차·좌석 확인. 나중에 예약한 표는 출발 전 별도 수령</div></div></div>
     <div class="item" data-group="trip" data-due="2026-12-20" data-key="tuki20"><div class="when">12/20 공연 전</div><div><b>tuki. × 星街すいせい 입장권 열기</b><div class="note">K아레나 요코하마 16:00 개장 · 17:30 시작</div></div></div>
     <div class="item" data-group="trip" data-due="2026-12-21" data-key="t-21"><div class="when">12/21 아침</div><div><b>우쓰노미야 이동용 IC 잔액 확인</b><div class="note">08:49 신요코하마 → 시부야 09:17 / 09:32 → 우쓰노미야 11:39 · suis·B 편도 2,448엔, A 도큐 358엔. B는 18:02 복귀</div></div></div>
-    <div class="item" data-group="trip" data-optional="1" data-due="2026-12-21" data-key="suwa-call"><div class="when">12/21 11:20</div><div><b>스와 버스 전화 예약 시작 · 온라인 이용 시 건너뛰기</b><div class="note"><a href="tel:+815020302655">050-2030-2655</a> · 12/28 11:20 片倉館前 → 立石町 · 1인 500엔</div></div></div>
+    <div class="item" data-group="trip" data-optional="1" data-due="2026-12-21" data-key="suwa-call" data-until="2026-12-28"><div class="when">12/21 11:20<small>전화 접수 시작</small></div><div><b>스와 버스 예약 · 전화 또는 웹 한 번만</b><div class="note"><a href="tel:+815020302655">050-2030-2655</a> · 12/28 11:20 가타쿠라칸 앞(片倉館前) → 다테이시초(立石町) · 500엔<br>전화 12/21 11:20 · <a href="https://www.city.suwa.lg.jp/site/bus/66259.html">웹 12/23 11:20</a>부터. 최종 마감 12/28 10:20 · 배차 확정 후 체크. 취소 무료.</div></div></div>
     <div class="item" data-group="trip" data-due="2026-12-22" data-key="t-22"><div class="when">12/22 (화) 아침</div><div><b>B 귀국</b> · BX718 나리타 T1 11:25 → 김해 13:55 · 신요코하마 06:47 → 무사시코스기 07:29 N’EX 7호 → 나리타 T1 09:02 · 별도 구매</div></div>
     <div class="item" data-group="trip" data-optional="1" data-key="shio-pass22" data-due="2026-12-22"><div class="when">12/22 첫 승차 전<small>① 07:45 / ② 09:35</small></div><div><b>니시나스노역 서쪽 출구 · JR EAST PASS 10일권으로 시오바라선 이용 가능한지 확인</b><div class="note">기사님께 패스를 보여주고 「このJR EAST PASSで塩原温泉まで行けますか？途中で降りて、また乗れますか？」 · 미적용 시 IC 1인 ① 2,390엔 / ② 2,270엔</div></div></div>
-    <div class="item" data-group="trip" data-key="oga-plan" data-due="2026-12-22"><div class="when">12/22 17:00<small>후나카와 예약 마감</small></div><div><b><a href="#weather">오가 예보</a> 보고 16시까지 한 코스 선택 · PLAN 1·2 선택 시 택시 배차 확정</b><div class="note">맑음 PLAN 1 · <a href="tel:+81185232211">후나카와 0185-23-2211</a> GAO 15:35 픽업 2시간 2명 · <a href="https://www.akita-chuoukotsu.co.jp/funakawa/" target="_blank" rel="noopener">7,200엔 · 연장 30분당 3,360엔</a><br>흐림·시야 양호 PLAN 2 · 오가역 11:45 서해안편 2명 <a href="tel:+81185477011">우키타 산코 0185-47-7011</a> 별도 문의<br>강풍·시야 불량 PLAN 3 · 내륙선 운행 확인, 택시·셔틀 불필요</div></div></div>
+    <div class="item" data-group="trip" data-key="oga-plan" data-due="2026-12-22"><div class="when">12/22 17:00<small>후나카와 예약 마감</small></div><div><b><a href="#weather">오가 예보</a> 보고 오가 관광택시 예약 · 12/23 2명</b><div class="note">지금 배차 문의 → 12/22 16시까지 코스 결정. 17시 마감은 후나카와만 해당.<br>PLAN 1 · <a href="tel:+81185232211">후나카와 0185-23-2211</a> GAO 15:35 픽업 2시간 2명 · <a href="https://www.akita-chuoukotsu.co.jp/funakawa/" target="_blank" rel="noopener">1인 3,600엔 / 둘 7,200엔 · 연장 30분당 3,360엔</a><br>흐림·시야 양호 PLAN 2 · 오가역 11:45 서해안편 2명 <a href="tel:+81185477011">우키타 산코 0185-47-7011</a> · <a href="https://oganavi.com/access_in_oga/">1인 2,500엔 / 둘 5,000엔</a> · 마감 별도 문의<br>강풍·시야 불량 PLAN 3 · 내륙선 운행 확인, 택시·셔틀 불필요</div></div></div>
     <div class="item" data-group="trip" data-due="2026-12-22" data-key="seats23-review"><div class="when">12/22 코스 확정 후</div><div><b>23일 고마치 예약 구간·귀로 최종 대조</b><div class="note">PLAN 1 아키타 19:10 / PLAN 2 아키타 18:16 / PLAN 3 가쿠노다테 17:18 · 바뀌면 기존 예약 변경</div></div></div>
-    <div class="item" data-group="trip" data-key="oga-shuttle" data-due="2026-12-22"><div class="when">12/22 21:00<small>전화는 17시까지</small></div><div><b><a href="https://oganavi.com/namahage_shuttle/search/" target="_blank" rel="noopener">나마하게 셔틀 웹 예약</a> · 2명씩 두 구간</b><div class="note">PLAN 1 7편 11:50 + 9편 14:05 / PLAN 2 8편 14:00 + 10편 16:05 / PLAN 3 기존 예약 시 취소 · <a href="https://oganavi.com/namahage_shuttle/ja/login" target="_blank" rel="noopener">예약 확인·취소</a><br>마감 후 취소료 100% · 1인 2,200엔 / 둘 4,400엔. tayori에 가면 공연 전 처리</div></div></div>
+    <div class="item" data-group="trip" data-key="oga-shuttle" data-due="2026-12-22"><div class="when">12/22 21:00<small>전화는 17시까지</small></div><div><b><a href="https://oganavi.com/namahage_shuttle/ja/search/" target="_blank" rel="noopener">12/23 나마하게 셔틀 웹 예약</a> · 2명씩 두 구간</b><div class="note">지금 예약 가능 · <a href="tel:+81185242100">0185-24-2100</a> · 공연 전 처리<br>PLAN 1 오가역 11:50 → 신잔 / 신잔 14:05 → GAO<br>PLAN 2 GAO 14:00 → 신잔 / 신잔 16:05 → 오가역<br>PLAN 3 기존 예약 시 취소 · <a href="https://oganavi.com/namahage_shuttle/ja/login" target="_blank" rel="noopener">예약 확인·취소</a><br>마감 전 취소 무료 · 이후 취소·노쇼 100% → 1인 2,200엔 / 둘 4,400엔</div></div></div>
     <div class="item" data-group="trip" data-due="2026-12-22" data-key="t-22-night"><div class="when">12/22 공연 전</div><div><b>tayori 입장권·드링크비 1인 600엔 준비</b><div class="note">도요스 PIT 18시 개장 · 19시 시작. 귀로 도요스 21:26 목표 · 늦어도 21:48 열차</div></div></div>
     <div class="item" data-group="trip" data-due="2026-12-23" data-key="oga23-check"><div class="when">12/23 아침</div><div><b>오가 셔틀·택시 예약 내역 또는 내륙선 운행 확인</b><div class="note">센다이 환승 7분, 아키타 로커 포함 14분. PLAN 1은 GAO 식당 주문 마감 13:30 전에 미리 식사</div></div></div>
-    <div class="item" data-group="trip" data-optional="1" data-key="suwa28-bus" data-due="2026-12-23"><div class="when">12/23 11:20</div><div><b><a href="https://www.city.suwa.lg.jp/site/bus/66259.html">전화 미예약 시 스와 버스 온라인 신청</a></b><div class="note"><a href="https://suwa.aisin-choisoko.com/consumer/user/new">회원가입</a> 후 12/28 11:20 가타쿠라칸 앞 → 立石町 요청 · 마감 28일 10:20. 해외 주소·전화 등록 확인</div></div></div>
-    <div class="item" data-group="trip" data-due="2026-12-23" data-key="hakkoda24-check"><div class="when">12/23 밤</div><div><b>WILLER 메일 저장 · 24일 아침 <a href="https://hakkoda-ropeway.jp/" target="_blank" rel="noopener">핫코다 운행 확인</a></b><div class="note">산록 12:15 스카유행은 선착순. 못 타면 온천 생략 후 <a href="https://www.jrbustohoku.co.jp/route/11/283/" target="_blank" rel="noopener">15:03 아오모리행</a> 잔여석 확인</div></div></div>
+    <div class="item" data-group="trip" data-due="2026-12-23" data-key="hakkoda24-check"><div class="when">12/23 밤</div><div><b>WILLER 메일 저장 · 24일 아침 <a href="https://hakkoda-ropeway.jp/" target="_blank" rel="noopener">핫코다 운행 확인</a></b><div class="note">신아오모리 09:40 4호 2명 예약 완료 · 산록 12:15 스카유행과 온천발 귀로는 예약 없이 선착순. 못 타면 온천 생략 후 <a href="https://www.jrbustohoku.co.jp/route/11/283/" target="_blank" rel="noopener">15:03 아오모리행</a> 잔여석 확인</div></div></div>
     <div class="item" data-group="trip" data-due="2026-12-24" data-key="onsen24"><div class="when">12/24 아침</div><div><b>당일 입욕 확인 후 스카유·조가쿠라 중 한 곳 선택</b> · <a href="https://sukayu.jp/information2/">스카유</a>는 소바 점심, <a href="https://www.jogakura.com/hotspring/">조가쿠라</a>는 수건·점심 준비 · <a href="tel:+81177380658">017-738-0658</a></div></div>
     <div class="item" data-group="trip" data-key="t-24-oma-call" data-due="2026-12-24"><div class="when">12/24 (목)</div><div><b>오마곶·시모후로 전화 확인</b> (大間んぞく <a href="tel:+81175375633">0175-37-5633</a> · 海峡の湯 <a href="tel:+81175332116">0175-33-2116</a>)<div class="note">12/25 오마곶 14:31 도착 후 참치 점심 주문 가능 여부(겨울 16시 마감) · 시모후로 당일 입욕 확인</div></div></div>
     <div class="item" data-group="trip" data-due="2026-12-25" data-key="mutsu25"><div class="when">12/25 아침</div><div><b>무쓰 <a href="https://shimoko.jp/?p=965" target="_blank" rel="noopener">승하차 위치</a> 저장 · 현금과 수건 준비</b><div class="note">버스·입욕 1인 4,830엔 / 둘 9,660엔 + 식비. 17:45 七福 앞 하차 → 19:25 おき薬局 쪽 대기실 앞 승차. 오마곶 16:18 놓치면 17:58 직행 · 시모키타 20:12 막차</div></div></div>
@@ -686,16 +698,16 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     <div class="item" data-group="trip" data-due="2026-12-28" data-key="bag28-get"><div class="when">12/28 20:50</div><div><b>지바 도착 후 토요코 인 체크인·짐 수령</b></div></div>
     <div class="item" data-group="trip" data-due="2026-12-29" data-key="t-29"><div class="when">12/29 아침</div><div><b>08:30 토요코 인 지바에키마에 체크아웃 · 프런트에 캐리어 맡기기</b> · <a href="tel:+81432271045">043-227-1045</a></div></div>
     <div class="item" data-group="trip" data-due="2026-12-29" data-key="bag29-pickup"><div class="when">12/29 저녁</div><div><b>스리이 직후 퇴장 → 토요코 인 지바에키마에에서 캐리어 찾기</b> · 가이힌마쿠하리 19:44 → 지바 20:05, 예비 19:57 → 20:22. 짐 회수 후 지바 20:49 출발 · 늦어지면 도다코엔 호텔에 연락</div></div>
-    <div class="item" data-group="trip" data-optional="1" data-key="yuzawa-web" data-due="2026-12-29"><div class="when">12/29까지<small>사전권 선택</small></div><div><b><a href="https://www.yuzawakogen.com/winter/tickets/" target="_blank" rel="noopener">유자와 고원 관광 로프웨이 왕복권</a> 결정</b><div class="note">웹 2,600~3,200엔으로 300~900엔 절약 · 구매 후 취소 불가. 강풍 예보면 당일 현장 3,500엔</div></div></div>
+    <div class="item" data-group="trip" data-optional="1" data-key="yuzawa-web" data-until="2026-12-30" data-due="2026-12-29"><div class="when">12/29까지<small>사전권 선택</small></div><div><b><a href="https://www.yuzawakogen.com/winter/tickets/" target="_blank" rel="noopener">유자와 고원 관광 로프웨이 왕복권</a> 결정</b><div class="note">웹 2,600~3,200엔으로 300~900엔 절약 · 구매 후 취소 불가. 강풍 예보면 당일 현장 3,500엔</div></div></div>
     <div class="item" data-group="trip" data-key="snow30" data-due="2026-12-29"><div class="when">12/29 밤</div><div><b>30일 아침에도 유자와 고원 로프웨이·조에쓰 신칸센 운행 확인</b> · 폭설이면 유자와역 중심. 현금·방수화·수건 준비</div></div>
     <div class="item" data-group="trip" data-key="nagano31-weather" data-due="2026-12-30"><div class="when">12/30 밤</div><div><b><a href="#weather">하쿠바 예보</a> 보고 31일 코스 결정</b><div class="note">PLAN 2 지고쿠다니 우선. PLAN 1은 시야·곤돌라 운행·왕복 좌석 모두 확인될 때만</div></div></div>
-    <div class="item" data-group="trip" data-optional="1" data-due="2026-12-30" data-key="hakuba31"><div class="when">12/30 밤<small>PLAN 1 하쿠바만</small></div><div><b><a href="https://www.highwaybus.com/gp/reservation/rsvPlanList?lineId=248" target="_blank" rel="noopener">알피코 24807·24818편 왕복 예약</a> · 7,000엔</b><div class="note">09:40 나가노 → 10:55 리조트 직행 / 16:00 같은 리조트 출발. 예약 마감은 예매 화면 확인. 곤돌라 3,300엔은 운행 확인 후 구매</div></div></div>
+    <div class="item" data-group="trip" data-optional="1" data-due="2026-12-30" data-key="hakuba31" data-until="2026-12-31"><div class="when">지금 잔여석 확인<small>12/31 PLAN 1만</small></div><div><b><a href="https://www.highwaybus.com/gp/reservation/rsvPlanList?lineId=248" target="_blank" rel="noopener">하쿠바 이와타케 · 알피코 24807·24818편 왕복 예약</a> · 7,000엔</b><div class="note">09:40 나가노 → 10:55 리조트 직행 / 16:00 같은 리조트 출발. <a href="https://www.alpico.co.jp/traffic/express/nagano_hakuba/">웹 마감 12/31 갈 때 08:55 · 올 때 14:45</a>. 기점 출발 30분 전 기준 · 왕복 미확보 시 PLAN 2. 곤돌라 3,300엔은 운행 확인 후 구매</div></div></div>
     <div class="item" data-group="trip" data-optional="1" data-due="2026-12-31" data-key="monkey31"><div class="when">12/31 아침<small>PLAN 2 지고쿠다니만</small></div><div><b>개원·원숭이 출현 확인 후 <a href="https://jigokudani-yaenkoen.co.jp/webticket/" target="_blank" rel="noopener">공원 웹 입장권 880엔 구매</a></b><div class="note">현장 1,000엔 · 방수 미끄럼 방지 신발과 수건 준비</div></div></div>
     <div class="item" data-group="trip" data-optional="1" data-due="2026-12-31" data-key="kaede31"><div class="when">12/31 08:58<small>아사마 09:13 · PLAN 2 입욕 시</small></div><div><b>나가노 전철 발매기에서 <a href="https://www.nagaden-net.co.jp/info/ticket" target="_blank" rel="noopener">日帰り「楓の湯」クーポン</a> 구입</b><div class="note">특급 왕복+입욕 2,920엔 · 09:53 출발. 가에데노유 입관 도장 필수, 1일권+입욕보다 400엔 절약</div></div></div>
     <div class="item" data-group="trip" data-due="2027-01-01" data-key="t-11"><div class="when">1/1 (금)</div><div><b>BX718 나리타 T1 11:25 → 김해 13:55</b> · 도다코엔 07:06 → 닛포리 스카이라이너 08:05 → 08:44 나리타 · 닛포리 환승 34분</div></div>
     <div class="item" data-group="opt" data-key="cancel1217" data-due="2026-12-17"><div class="when">12/17 (목)<small>일정 그대로면 할 일 없음</small></div><div><b>12/19~20 숙소 무료 취소 마감</b> (바꿀 때만)<div class="note">리조트 캡슐 사쿠라기초 12/17 12:00 (현지) · 신 요코하마 고쿠사이 호텔 12/17 23:59 (취소하면 KB 쿠폰은 사라짐)</div></div></div>
-    <div class="item" data-group="opt" data-key="sakurai"><div class="when">갈 날 정하면<small>12/19 (토) · 12/20 (일)</small></div><div><b>Sakurai Japanese Tea Experience 예약</b> (A가 가고 싶은 곳) · 차 코스 5,950엔~ / 차+화과자 2,500엔~<div class="note">카운터 8석 · TableCheck · 1팀 최대 4명 · 90분 · 주말 11:00~20:00 (L.O. 19:00) · 예약 18시간 전부터 취소하면 1인 2,500엔 · <a href="https://sakurai-tea.jp/en/access" target="_blank" rel="noopener">공식</a></div></div></div>
-    <div class="item" data-group="opt" data-key="locker24"><div class="when">12/24 짐<small>사전 예약 선택</small></div><div><b><a href="https://multiecube.com/location/1164" target="_blank" rel="noopener">신아오모리역 동쪽 L 로커 2칸</a> 확인</b> · 예약 시 약 2,400엔 / 현장 약 1,400~1,800엔. 만석이면 핫코다 버스 트렁크 적재 가능 여부 문의</div></div>
+    <div class="item" data-group="opt" data-key="sakurai" data-due="2026-12-20"><div class="when">갈 날 정하면<small>12/19 (토) · 12/20 (일)</small></div><div><b><a href="https://www.tablecheck.com/en/shops/sakurai-tea/reserve">사쿠라이 티 체험 · TableCheck 예약</a></b> (A가 가고 싶은 곳) · 차 코스 5,950엔~ / 차+화과자 2,500엔~<div class="note">카운터 8석 · TableCheck · 1팀 최대 4명 · 90분 · 주말 11:00~20:00 (L.O. 19:00) · 좌석만 예약 시 방문 18시간 이내 취소료 1인 2,500엔 / 셋 7,500엔 · <a href="https://sakurai-tea.jp/en/access" target="_blank" rel="noopener">공식</a></div></div></div>
+    <div class="item" data-group="opt" data-key="locker24" data-due="2026-12-24"><div class="when">12/24 짐<small>사전 예약 선택</small></div><div><b><a href="https://multiecube.com/location/1164" target="_blank" rel="noopener">신아오모리역 동쪽 L 로커 2칸</a> 확인</b> · 예약 시 약 2,400엔 / 현장 약 1,400~1,800엔. 만석이면 핫코다 버스 트렁크 적재 가능 여부 문의</div></div>
     <div class="item" data-group="opt" data-key="tk27" data-due="2026-12-26"><div class="when">12/26 18:00<small>공연 변경 시만</small></div><div><b>12/27 TK 부도칸 <a href="https://eplus.jp/sf/detail/1150890001" target="_blank" rel="noopener">e+ 잔여석·예매 확인</a></b><div class="note">suis 게스트 · 결제한 ロクデナシ와 겹침</div></div></div>
     <div class="item" data-group="done" data-done="1" data-key="stay-hachinohe"><div class="when">12/16</div><div><b>12/24~26 하치노헤 2인 2박 결제 완료</b> · 22,182엔 · 183,429원 정산 반영</div></div>
     <div class="item" data-group="done" data-done="1" data-key="hakkoda-bus"><div class="when">12/16</div><div><b>12/24 핫코다 4호 예약·결제 완료</b> · WILLER 45243299 · 2명 600엔</div></div>
@@ -1245,7 +1257,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
       id = 'todo';
     }
     if (id === 'todo') {
-      const train = sub !== 'todo-tasks';
+      const train = sub === 'todo-trains' || sub === 'todo-counter';
       if (train) {
         document.getElementById('train-counter').hidden = sub !== 'todo-counter';
         document.getElementById('train-view').dispatchEvent(new Event('syncview'));
@@ -4683,8 +4695,18 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     try { packed=JSON.parse(localStorage.getItem(key)) || {}; } catch {}
     for (const [title,items] of groups) {
       const section=document.createElement('section');
-      section.innerHTML=`<h3>${title} <span class="chip"></span></h3>` + items.map(item=>
-        `<label><input type="checkbox" value="${item}" ${packed[item]?'checked':''}>${item}</label>`).join('');
+      section.innerHTML=`<h3>${title} <span class="chip"></span></h3>` + items.map(item=>{
+        const quantity=item.match(/(\d+)(벌|장|켤레|세트|개)/);
+        if (!quantity) return `<label><input type="checkbox" value="${item}" ${packed[item]?'checked':''}>${item}</label>`;
+        const [,size,unit]=quantity;
+        const saved=packed[item];
+        const boxes=Array.from({length:Number(size)},(_,i)=>{
+          const checked=Array.isArray(saved) ? saved[i] : saved===true;
+          return `<label><input type="checkbox" value="${item}" aria-label="${item} 중 ${i+1}번째" ${checked?'checked':''}></label>`;
+        });
+        return `<div class="pack-many" role="group" aria-label="${item}" data-unit="${unit}">
+          <div class="pack-name">${item}</div><div class="pack-units">${boxes.join('')}<output></output></div></div>`;
+      }).join('');
       list.append(section);
     }
     function refresh() {
@@ -4696,12 +4718,20 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
         done+=count;
         section.querySelector('span').textContent=`${count}/${boxes.length}`;
         section.hidden=filter.checked && count===boxes.length;
-        for (const box of boxes) box.parentElement.hidden=filter.checked && box.checked;
+        for (const row of section.querySelectorAll(':scope > label, .pack-many')) {
+          const size=row.querySelectorAll('input').length;
+          const n=row.querySelectorAll(':checked').length;
+          row.hidden=filter.checked && n===size;
+          if (size===1) continue;
+          row.classList.toggle('complete',n===size);
+          row.querySelector('output').textContent=`${n}/${size} · `+(n===size?'완료':`${size-n}${row.dataset.unit} 남음`);
+        }
       }
       document.getElementById('pack-progress').textContent=`${done}/${total} 완료 · ${total-done}개 남음`;
     }
     list.onchange=e=>{
-      packed[e.target.value]=e.target.checked;
+      const row=e.target.closest('.pack-many');
+      packed[e.target.value]=row ? [...row.querySelectorAll('input')].map(box=>box.checked) : e.target.checked;
       try { localStorage.setItem(key,JSON.stringify(packed)); } catch {}
       refresh();
     };
@@ -4730,7 +4760,21 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     }
     try {localStorage.setItem(KEY,JSON.stringify(checks));} catch {}
     const today = new Date(); today.setHours(0, 0, 0, 0);
-    const BOX = { extra:'todo-extra', trainSkip:'todo-train-skip', seat:'todo-seat', skip:'todo-skip', pre: 'todo-pre', trip: 'todo-trip', opt: 'todo-opt' };
+    // 열차는 기차 탭과 같은 체크값으로 중요도 목록에도 표시한다.
+    const priority = {
+      required:['oga-plan','oga-shuttle','suwa-member','suwa-call','hakuba31'],
+      pre:['prep','entry','sim','insurance','t-pass','pass-suis','pass-seat'],
+      recommend:['sakurai','nex22b','locker24','sky11','seats22','seat27-back','saza27','seats30-out','snow-out','snow-back','yuzawa-web'],
+      onsite:['t-roastery','canal22','hakkoda24-check','onsen24','suwa-boat','monkey31','kaede31']
+    };
+    const order = Object.values(priority).flat();
+    const section = new Map(Object.entries(priority).flatMap(([id,keys])=>keys.map(k=>[k,id])));
+    if (checks['suwa28-bus']===1 && !checks['suwa-merged']) {
+      checks['suwa-call']=1;
+      checks['suwa-merged']=1;
+      try { localStorage.setItem(KEY,JSON.stringify(checks)); } catch {}
+    }
+    const BOX = { now:'todo-now', required:'todo-required', recommend:'todo-recommend', onsite:'todo-onsite', past:'todo-past', extra:'todo-extra', trainSkip:'todo-train-skip', seat:'todo-seat', skip:'todo-skip', pre: 'todo-pre', trip: 'todo-trip', opt: 'todo-opt' };
     const trainView = document.getElementById('train-view');
     const calendar = document.getElementById('train-calendar');
     const daily = document.getElementById('train-daily');
@@ -4825,6 +4869,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     const dueChip = el => {
       if (!el.dataset.due) return '';
       const left = Math.round((new Date(el.dataset.due + 'T00:00:00') - today) / 864e5);
+      if (left<0 && el.dataset.until) return '';
       const tag = left < 0 ? '지남' : left === 0 ? '오늘' : left === 1 ? '내일' : `D-${left}`;
       return `<span class="chip ${left <= 1 ? 'bad' : left <= 7 ? 'warn' : ''}">${tag}</span> `;
     };
@@ -4840,7 +4885,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
         cb.closest('details').querySelector('summary span').textContent = cb.checked ? '✓ ' : value==='skip' ? '해당 없음 · ' : '';
       }
       let booked = 0, passed = 0, remaining = 0, trains = 0;
-      const homeList = [], urgent = [];
+      const pending = [];
       src.forEach(el => {
         const k = el.dataset.key;
         const fixedDone = !!el.dataset.done;
@@ -4866,23 +4911,29 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
           document.getElementById(train ? BOX[group] : 'todo-done').appendChild(c);
           return;
         }
-        if (el.dataset.optional) when.insertAdjacentHTML('beforeend','<button type="button" class="todo-skip">해당 없음</button>');
-        if (group !== 'opt') {
-          if (train) trains++; else remaining++;
-          if (group==='extra' && k!=='sky11') {
-            document.getElementById(BOX.extra).appendChild(c);
-            return;
-          }
-          const due = el.dataset.due && new Date(el.dataset.due+'T00:00:00');
-          if (due && +due===+today) urgent.push(c.cloneNode(true));
-          else if (group !== 'trip' || !due || due>today) homeList.push(c.cloneNode(true));
+        if (el.dataset.optional || ['oga-plan','oga-shuttle','sakurai','locker24'].includes(k)) when.insertAdjacentHTML('beforeend','<button type="button" class="todo-skip">해당 없음</button>');
+        if (train) {
+          trains++;
+          document.getElementById(BOX[group]).appendChild(c);
+          if (!section.has(k)) return;
         }
-        document.getElementById(BOX[group]).appendChild(c);
+        let bucket = section.get(k) || group;
+        const due = el.dataset.due && new Date(el.dataset.due+'T00:00:00');
+        if (due && bucket!=='opt') {
+          if (+due===+today || (k==='suwa-call' && +today===+new Date(2026,11,23))) bucket='now';
+          else if (due<today && !el.dataset.until) bucket='past';
+          else if (el.dataset.until && today>new Date(el.dataset.until+'T00:00:00')) bucket='past';
+        }
+        if (!train && !['past','opt'].includes(bucket)) remaining++;
+        pending.push({bucket, row:train ? c.cloneNode(true) : c, rank:section.has(k)?order.indexOf(k):order.length});
       });
+      pending.sort((a,b)=>a.rank-b.rank);
+      for (const {bucket,row} of pending) document.getElementById(BOX[bucket]).appendChild(row);
       showTrainDates();
       document.getElementById('seat-progress').textContent = `우선 예약 ${booked} / 14 완료` + (passed ? ` · 제외 ${passed}` : '');
       document.getElementById('todo-count').textContent = `미체크 · 열차 ${trains} / 준비·여행 ${remaining}`;
-      [...urgent,...homeList].slice(0,3).forEach(c => document.getElementById('home-todo').appendChild(c));
+      const top = document.querySelectorAll('#general-pane .todo-sec .item');
+      [...top].slice(0,3).forEach(row=>document.getElementById('home-todo').appendChild(row.cloneNode(true)));
     };
     document.addEventListener('change', e => {
       const cb = e.target.closest('.todo-cb');
