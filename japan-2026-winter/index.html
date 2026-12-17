@@ -4662,7 +4662,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     const groups = [
       ['오늘 · 캐리어에 넣을 옷', [
         '상의 4벌 · 공연용 얇은 티 포함','하의 3벌 · 편한 바지와 방풍 바지 포함',
-        '히트텍 상의 3벌','히트텍 하의 2벌','러닝 5장','속옷 5장','두꺼운 양말 5켤레 · 외출용 여분 포함',
+        '히트텍 상의 3벌','히트텍 하의 3벌','러닝 5장','속옷 5장','두꺼운 양말 5켤레 · 외출용 여분 포함',
         '얇은 양말 2켤레','잠옷 상하 2세트','빨래 봉투 3장 · 세탁망·소분 세제'
       ]],
       ['오늘 · 눈길과 온천', [
@@ -4693,6 +4693,10 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     const filter=document.getElementById('pack-filter');
     let packed={};
     try { packed=JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+    if (!('히트텍 하의 3벌' in packed)) {
+      const old=packed['히트텍 하의 2벌'];
+      packed['히트텍 하의 3벌']=Array.isArray(old) ? [...old,false] : [old===true,old===true,false];
+    }
     for (const [title,items] of groups) {
       const section=document.createElement('section');
       section.innerHTML=`<h3>${title} <span class="chip"></span></h3>` + items.map(item=>{
