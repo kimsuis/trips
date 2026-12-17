@@ -103,6 +103,11 @@ table.who-stay td.num small { color: var(--muted); font-weight: 400; }
 #train-pane .item.done { border-left:4px solid var(--ok); }
 #train-pane .when { min-width:0; }
 #train-pane .no { white-space:nowrap; }
+#train-calendar { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; }
+#train-calendar button { padding:9px 1px; font-size:14px; }
+#train-calendar button:first-child { grid-column:1/-1; }
+#train-daily h3 { margin:18px 0 8px; }
+@media(max-width:480px){ #train-calendar button { font-size:12px; } }
 /* 지도 */
 .maps { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .maps figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
@@ -555,7 +560,12 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     <button id="general-tab" type="button" aria-pressed="false">준비·여행 중</button>
   </div>
   <div id="train-pane">
+    <div class="route-tabs" id="train-view" role="group" aria-label="기차 예약 보기">
+      <button type="button" data-view="priority" aria-pressed="true">우선 예약</button>
+      <button type="button" data-view="dates" aria-pressed="false">날짜별</button>
+    </div>
     <p><a href="https://www.eki-net.com/ko/jreast-train-reservation/Top/Index" target="_blank" rel="noopener">JR 동일본 지정석 예약 ↗</a> · suis·A 패스 구매 완료</p>
+    <div id="train-priority">
     <p><b>먼저 조회: 12/30 다니가와 403호·도키 321호 → 12/26 하야부사 4호.</b> <a href="https://media.jreast.co.jp/articles/7110">JR 연말 혼잡 예보</a></p>
     <p>★ suis 우선 14건은 날짜순 · 23일 오가, 27일 일주, 30일 니이가타 기준. 동행 구간은 각자 예약 후 두 자리 모두 확인하면 체크.</p>
     <p>미수령 한도는 패스 포함 15건. 다른 편을 먼저 잡았다면 발권 후 나머지 예약. <a href="https://www.eki-net.com/top/tr/guide/reserve/seat_ticket.html">JR 안내 ↗</a></p>
@@ -565,6 +575,11 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     <p>23일·27일 PLAN 3 선택 시 고마치 3호·사자나미 1호를 우선. 한도가 부족하면 야마비코 51호부터 발권 후 예약.</p>
     <div class="todo" id="todo-extra"></div>
     <details class="fold"><summary>건너뛴 열차</summary><div class="todo" id="todo-train-skip"></div></details>
+    </div>
+    <div id="train-dates" hidden>
+      <div class="route-tabs" id="train-calendar" role="group" aria-label="탑승일 선택"></div>
+      <div id="train-daily"></div>
+    </div>
   </div>
   <div id="general-pane" hidden>
   <div class="todo-sec"><h3>출발 준비·예매 마감</h3><div class="todo" id="todo-pre"></div></div>
@@ -574,28 +589,28 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
   <details class="fold"><summary>완료 · 체크는 이 기기에 저장</summary><div class="todo" id="todo-done"></div></details>
   </div>
   <div class="todo" id="todo-list" hidden>
-    <div class="item" data-group="seat" data-rank="1" data-key="yama51" data-legacy="seats23-out"><div class="when">12/23<small>suis·A</small></div><div><b>야마비코 51호</b><div class="note">우쓰노미야 06:53 → 센다이 07:58 · 자유석 가능, 환승 7분</div></div></div>
-    <div class="item" data-group="seat" data-rank="2" data-key="seats23-out"><div class="when">12/23<small>suis·A</small></div><div><b>고마치 1호</b><div class="note">센다이 08:05 → 아키타 10:24 · PLAN 3은 가쿠노다테 09:35 하차</div></div></div>
-    <div class="item" data-group="seat" data-rank="3" data-key="seats23-back"><div class="when">12/23<small>suis·A</small></div><div><b>귀로 고마치 한 편만 예약</b><div class="note">PLAN 1 아키타 19:10 → 센다이 21:30 (44호) / PLAN 2 아키타 18:16 → 20:29 (42호) / PLAN 3 가쿠노다테 17:18 → 18:55 (36호)</div></div></div>
-    <div class="item" data-group="seat" data-rank="4" data-key="eve-seats"><div class="when">12/24<small>suis·A</small></div><div><b>하야부사 95호</b><div class="note">센다이 06:40 → 신아오모리 09:02 · D·E석 희망</div></div></div>
-    <div class="item" data-group="seat" data-rank="5" data-key="eve-back" data-legacy="eve-seats"><div class="when">12/24<small>suis·A</small></div><div><b>하야부사 96호</b><div class="note">신아오모리 20:40 → 하치노헤 21:07</div></div></div>
-    <div class="item" data-group="seat" data-rank="6" data-key="seats26"><div class="when">12/26<small>suis·A</small></div><div><b>하야부사 4호</b><div class="note">하치노헤 06:42 → 도쿄 09:23 · CDJ 첫차</div></div></div>
-    <div class="item" data-group="seat" data-rank="7" data-key="suwa28-seats"><div class="when">12/28<small>suis</small></div><div><b>아즈사 3호</b><div class="note">지바 06:38 → 가미스와 09:57 · 마쓰모토행 차량</div></div></div>
-    <div class="item" data-group="seat" data-rank="8" data-key="azusa34" data-legacy="suwa28-seats"><div class="when">12/28<small>suis</small></div><div><b>아즈사 34호</b><div class="note">가미스와 14:11 → 고후 14:54</div></div></div>
-    <div class="item" data-group="seat" data-rank="9" data-key="azusa50" data-legacy="suwa28-seats"><div class="when">12/28<small>suis</small></div><div><b>아즈사 50호</b><div class="note">오쓰키 19:05 → 지바 20:50</div></div></div>
-    <div class="item" data-group="seat" data-rank="10" data-key="seats30-out"><div class="when">12/30<small>suis</small></div><div><b>다니가와 403호</b><div class="note">오미야 08:29 → 에치고유자와 09:33</div></div></div>
-    <div class="item" data-group="seat" data-rank="11" data-optional="1" data-key="niigata321"><div class="when">12/30<small>suis · PLAN 1만</small></div><div><b>도키 321호</b><div class="note">에치고유자와 13:57 → 니이가타 14:42</div></div></div>
-    <div class="item" data-group="seat" data-rank="12" data-key="niigata-back"><div class="when">12/30<small>suis</small></div><div><b>귀로 도키 한 편만 선택</b><div class="note">오미야행 · PLAN 1 니이가타 20:31 → 22:03 (344호) 또는 21:40 → 23:14 (346호) / PLAN 2 에치고유자와 18:32 → 19:27 (336호) 또는 19:05 → 19:47 (338호)</div></div></div>
-    <div class="item" data-group="seat" data-rank="13" data-key="asama603" data-legacy="nagano31-seats"><div class="when">12/31<small>suis</small></div><div><b>아사마 603호</b><div class="note">오미야 07:49 → 나가노 09:13</div></div></div>
-    <div class="item" data-group="seat" data-rank="14" data-key="nagano31-seats"><div class="when">12/31<small>suis</small></div><div><b>가가야키 514호</b><div class="note">나가노 19:05 → 오미야 20:00 · 전석 지정</div></div></div>
-    <div class="item" data-group="extra" data-optional="1" data-key="nex19"><div class="when">12/19<small>A만</small></div><div><b>N’EX 24호 이용 시 좌석 확보</b><div class="note">공항 제2빌딩 13:17 → 시부야 14:34 · 입국 지연 시 다음 편</div></div></div>
-    <div class="item" data-group="extra" data-optional="1" data-key="seats22"><div class="when">12/22 선택</div><div><b>낮 이동 · 자유석 또는 지정석 선택</b><div class="note">PLAN 1 나스시오바라 15:03 / PLAN 2 우쓰노미야 15:21 야마비코 214호 → 도쿄 16:16 · PLAN 3 우쓰노미야 08:33 나스노 268호 → 오야마 08:44</div></div></div>
-    <div class="item" data-group="extra" data-optional="1" data-key="seats22-night" data-legacy="seats22"><div class="when">12/22 귀로</div><div><b>tayori 관람 시 나스노 277호 좌석 확인</b><div class="note">도쿄 22:00 → 우쓰노미야 22:53 · 자유석 가능, 막차 22:24 나스노 279호</div></div></div>
-    <div class="item" data-group="extra" data-optional="1" data-key="komachi3" data-legacy="seats23-back"><div class="when">12/23<small>PLAN 3만</small></div><div><b>고마치 3호 · 가쿠노다테에 짐 맡길 때</b><div class="note">가쿠노다테 10:40 → 아키타 11:25 · 2명</div></div></div>
-    <div class="item" data-group="extra" data-optional="1" data-key="saza27"><div class="when">12/27<small>PLAN 3만</small></div><div><b>신주쿠 사자나미 1호</b><div class="note">지바 08:38 → 하마카나야 09:40 · 전석 지정 · 탑승 인원 확인</div></div></div>
-    <div class="item" data-group="extra" data-optional="1" data-due="2026-12-27" data-key="seat27-other"><div class="when">12/27 예비편</div><div><b>기미쓰 환승 실패 시 N’EX 30호 좌석 확보</b><div class="note">PLAN 1·3만 · 지바 15:20 → 시부야 16:05 신주쿠행 차량</div></div></div>
-    <div class="item" data-group="extra" data-optional="1" data-due="2026-12-27" data-key="seat27-back"><div class="when">12/27 공연 후</div><div><b>19:45 탑승 가능할 때만 N’EX 53호 지정석 확인</b><div class="note">시부야 → 지바 20:35 · 늦으면 20:12 또는 21:08 시나가와 경유</div></div></div>
-    <div class="item" data-group="extra" data-key="sky11"><div class="when">1/1 공항행</div><div><b>귀국 항공 시각 확인 후 <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/kr/" target="_blank" rel="noopener">스카이라이너 119호</a> 좌석 확보</b> · 닛포리 08:25 → 나리타 09:09 · JR 패스 종료 후 별도 구매</div></div>
+    <div class="item" data-group="seat" data-rank="1" data-key="yama51" data-travel="12/23" data-order="0" data-legacy="seats23-out"><div class="when">12/23<small>suis·A</small></div><div><b>야마비코 51호</b><div class="note">우쓰노미야 06:53 → 센다이 07:58 · 자유석 가능, 환승 7분</div></div></div>
+    <div class="item" data-group="seat" data-rank="2" data-key="seats23-out" data-travel="12/23" data-order="1"><div class="when">12/23<small>suis·A</small></div><div><b>고마치 1호</b><div class="note">센다이 08:05 → 아키타 10:24 · PLAN 3은 가쿠노다테 09:35 하차</div></div></div>
+    <div class="item" data-group="seat" data-rank="3" data-key="seats23-back" data-travel="12/23" data-order="3"><div class="when">12/23<small>suis·A</small></div><div><b>귀로 고마치 한 편만 예약</b><div class="note">PLAN 1 아키타 19:10 → 센다이 21:30 (44호) / PLAN 2 아키타 18:16 → 20:29 (42호) / PLAN 3 가쿠노다테 17:18 → 18:55 (36호)</div></div></div>
+    <div class="item" data-group="seat" data-rank="4" data-key="eve-seats" data-travel="12/24" data-order="0"><div class="when">12/24<small>suis·A</small></div><div><b>하야부사 95호</b><div class="note">센다이 06:40 → 신아오모리 09:02 · D·E석 희망</div></div></div>
+    <div class="item" data-group="seat" data-rank="5" data-key="eve-back" data-travel="12/24" data-order="1" data-legacy="eve-seats"><div class="when">12/24<small>suis·A</small></div><div><b>하야부사 96호</b><div class="note">신아오모리 20:40 → 하치노헤 21:07</div></div></div>
+    <div class="item" data-group="seat" data-rank="6" data-key="seats26" data-travel="12/26" data-order="0"><div class="when">12/26<small>suis·A</small></div><div><b>하야부사 4호</b><div class="note">하치노헤 06:42 → 도쿄 09:23 · CDJ 첫차</div></div></div>
+    <div class="item" data-group="seat" data-rank="7" data-key="suwa28-seats" data-travel="12/28" data-order="0"><div class="when">12/28<small>suis</small></div><div><b>아즈사 3호</b><div class="note">지바 06:38 → 가미스와 09:57 · 마쓰모토행 차량</div></div></div>
+    <div class="item" data-group="seat" data-rank="8" data-key="azusa34" data-travel="12/28" data-order="1" data-legacy="suwa28-seats"><div class="when">12/28<small>suis</small></div><div><b>아즈사 34호</b><div class="note">가미스와 14:11 → 고후 14:54</div></div></div>
+    <div class="item" data-group="seat" data-rank="9" data-key="azusa50" data-travel="12/28" data-order="2" data-legacy="suwa28-seats"><div class="when">12/28<small>suis</small></div><div><b>아즈사 50호</b><div class="note">오쓰키 19:05 → 지바 20:50</div></div></div>
+    <div class="item" data-group="seat" data-rank="10" data-key="seats30-out" data-travel="12/30" data-order="0"><div class="when">12/30<small>suis</small></div><div><b>다니가와 403호</b><div class="note">오미야 08:29 → 에치고유자와 09:33</div></div></div>
+    <div class="item" data-group="seat" data-rank="11" data-optional="1" data-key="niigata321" data-travel="12/30" data-order="1"><div class="when">12/30<small>suis · PLAN 1만</small></div><div><b>도키 321호</b><div class="note">에치고유자와 13:57 → 니이가타 14:42</div></div></div>
+    <div class="item" data-group="seat" data-rank="12" data-key="niigata-back" data-travel="12/30" data-order="2"><div class="when">12/30<small>suis</small></div><div><b>귀로 도키 한 편만 선택</b><div class="note">오미야행 · PLAN 1 니이가타 20:31 → 22:03 (344호) 또는 21:40 → 23:14 (346호) / PLAN 2 에치고유자와 18:32 → 19:27 (336호) 또는 19:05 → 19:47 (338호)</div></div></div>
+    <div class="item" data-group="seat" data-rank="13" data-key="asama603" data-travel="12/31" data-order="0" data-legacy="nagano31-seats"><div class="when">12/31<small>suis</small></div><div><b>아사마 603호</b><div class="note">오미야 07:49 → 나가노 09:13</div></div></div>
+    <div class="item" data-group="seat" data-rank="14" data-key="nagano31-seats" data-travel="12/31" data-order="1"><div class="when">12/31<small>suis</small></div><div><b>가가야키 514호</b><div class="note">나가노 19:05 → 오미야 20:00 · 전석 지정</div></div></div>
+    <div class="item" data-group="extra" data-optional="1" data-key="nex19" data-travel="12/19" data-order="0"><div class="when">12/19<small>A만</small></div><div><b>N’EX 24호 이용 시 좌석 확보</b><div class="note">공항 제2빌딩 13:17 → 시부야 14:34 · 입국 지연 시 다음 편</div></div></div>
+    <div class="item" data-group="extra" data-optional="1" data-key="seats22" data-travel="12/22" data-order="0"><div class="when">12/22 선택</div><div><b>낮 이동 · 자유석 또는 지정석 선택</b><div class="note">PLAN 1 나스시오바라 15:03 / PLAN 2 우쓰노미야 15:21 야마비코 214호 → 도쿄 16:16 · PLAN 3 우쓰노미야 08:33 나스노 268호 → 오야마 08:44</div></div></div>
+    <div class="item" data-group="extra" data-optional="1" data-key="seats22-night" data-travel="12/22" data-order="1" data-legacy="seats22"><div class="when">12/22 귀로</div><div><b>tayori 관람 시 나스노 277호 좌석 확인</b><div class="note">도쿄 22:00 → 우쓰노미야 22:53 · 자유석 가능, 막차 22:24 나스노 279호</div></div></div>
+    <div class="item" data-group="extra" data-optional="1" data-key="komachi3" data-travel="12/23" data-order="2" data-legacy="seats23-back"><div class="when">12/23<small>PLAN 3만</small></div><div><b>고마치 3호 · 가쿠노다테에 짐 맡길 때</b><div class="note">가쿠노다테 10:40 → 아키타 11:25 · 2명</div></div></div>
+    <div class="item" data-group="extra" data-optional="1" data-key="saza27" data-travel="12/27" data-order="0"><div class="when">12/27<small>PLAN 3만</small></div><div><b>신주쿠 사자나미 1호</b><div class="note">지바 08:38 → 하마카나야 09:40 · 전석 지정 · 탑승 인원 확인</div></div></div>
+    <div class="item" data-group="extra" data-optional="1" data-due="2026-12-27" data-key="seat27-other" data-travel="12/27" data-order="1"><div class="when">12/27 예비편</div><div><b>기미쓰 환승 실패 시 N’EX 30호 좌석 확보</b><div class="note">PLAN 1·3만 · 지바 15:20 → 시부야 16:05 신주쿠행 차량</div></div></div>
+    <div class="item" data-group="extra" data-optional="1" data-due="2026-12-27" data-key="seat27-back" data-travel="12/27" data-order="2"><div class="when">12/27 공연 후</div><div><b>19:45 탑승 가능할 때만 N’EX 53호 지정석 확인</b><div class="note">시부야 → 지바 20:35 · 늦으면 20:12 또는 21:08 시나가와 경유</div></div></div>
+    <div class="item" data-group="extra" data-key="sky11" data-travel="1/1" data-order="0"><div class="when">1/1 공항행</div><div><b>귀국 항공 시각 확인 후 <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/kr/" target="_blank" rel="noopener">스카이라이너 119호</a> 좌석 확보</b> · 닛포리 08:25 → 나리타 09:09 · JR 패스 종료 후 별도 구매</div></div>
     <div class="item" data-group="pre" data-due="2026-12-18" data-key="flight-info"><div class="when">12/18까지</div><div><b>suis·B 에어부산 e티켓 시각 대조</b><div class="note">12/19 김해 08:20 → 나리타 10:25 · B 12/22, suis 1/1 귀국 11:25는 조사 기준</div></div></div>
     <div class="item" data-group="pre" data-due="2026-12-18" data-key="a-return" data-legacy="flight-info"><div class="when">12/18까지</div><div><b>A RF321 귀국일 확인</b><div class="note">12/28은 가정 · 발권 내역 우선</div></div></div>
     <div class="item" data-group="pre" data-due="2026-12-18" data-key="stay24-branch"><div class="when">12/18까지</div><div><b>하치노헤 호텔 지점과 늦은 체크인 확인</b><div class="note">12/24 역 도착 21:07 · 예약서의 지점명·체크인 마감 확인</div></div></div>
@@ -4553,6 +4568,55 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     try {localStorage.setItem(KEY,JSON.stringify(checks));} catch {}
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const BOX = { extra:'todo-extra', trainSkip:'todo-train-skip', seat:'todo-seat', skip:'todo-skip', pre: 'todo-pre', trip: 'todo-trip', opt: 'todo-opt' };
+    const trainView = document.getElementById('train-view');
+    const calendar = document.getElementById('train-calendar');
+    const daily = document.getElementById('train-daily');
+    const dates = DAYS.map(day => day.d);
+    let selectedDate = '';
+    try { selectedDate = sessionStorage.getItem('winter-train-view') || ''; } catch {}
+    if (selectedDate !== 'all' && !dates.includes(selectedDate)) selectedDate = '';
+    calendar.innerHTML = ['all',...dates].map(d =>
+      `<button type="button" data-date="${d}">${d==='all' ? '전체 날짜' : d}</button>`).join('');
+    function showTrainDates() {
+      document.getElementById('train-priority').hidden = !!selectedDate;
+      document.getElementById('train-dates').hidden = !selectedDate;
+      for (const b of trainView.children) b.setAttribute('aria-pressed',String((b.dataset.view==='dates')===!!selectedDate));
+      daily.replaceChildren();
+      if (!selectedDate) return;
+      for (const b of calendar.children) b.setAttribute('aria-pressed', String(b.dataset.date===selectedDate));
+      // 예약 상태와 예비편은 기존 체크리스트에서 가져오고 탑승 순서만 바꾼다.
+      const rows = [...document.querySelectorAll('#train-priority .item')].sort((a,b) => a.dataset.order-b.dataset.order);
+      for (const date of selectedDate==='all' ? dates : [selectedDate]) {
+        const dayRows = rows.filter(row => row.dataset.travel===date);
+        const title = document.createElement('h3');
+        const active = dayRows.filter(row => checks[row.dataset.key]!=='skip');
+        const done = active.filter(row => checks[row.dataset.key]).length;
+        title.textContent = date + (dayRows.length ? ` · ${done}/${active.length} 완료` : ' · 사전 예약할 열차 없음');
+        daily.append(title);
+        if (!dayRows.length) continue;
+        const list = document.createElement('div');
+        list.className = 'todo';
+        for (const row of dayRows) {
+          const copy = row.cloneNode(true);
+          if (checks[row.dataset.key]==='skip') copy.classList.add('done');
+          list.append(copy);
+        }
+        daily.append(list);
+      }
+    }
+    function chooseView(date) {
+      selectedDate = date;
+      try { sessionStorage.setItem('winter-train-view',date); } catch {}
+      showTrainDates();
+    }
+    trainView.onclick = e => {
+      const b = e.target.closest('button');
+      if (b) chooseView(b.dataset.view==='dates' ? selectedDate || 'all' : '');
+    };
+    calendar.onclick = e => {
+      const b = e.target.closest('button');
+      if (b) chooseView(b.dataset.date);
+    };
     const dueChip = el => {
       if (!el.dataset.due) return '';
       const left = Math.round((new Date(el.dataset.due + 'T00:00:00') - today) / 864e5);
@@ -4601,6 +4665,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
         }
         document.getElementById(BOX[group]).appendChild(c);
       });
+      showTrainDates();
       document.getElementById('seat-progress').textContent = `우선 예약 ${booked} / 14 완료` + (passed ? ` · 제외 ${passed}` : '');
       document.getElementById('todo-count').textContent = `미체크 · 열차 ${trains} / 준비·여행 ${remaining}`;
       [...urgent,...homeList].slice(0,3).forEach(c => document.getElementById('home-todo').appendChild(c));
