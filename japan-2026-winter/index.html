@@ -546,7 +546,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
       <tr><td class="num"><a href="#settle">정산</a></td><td>suis 몫 <b id="home-settle"></b> <span class="note">(예정 포함, 식비 제외)</span></td></tr>
     </tbody>
   </table></div>
-  <p class="note"><a href="#todo-pack">짐 싸기 체크리스트</a> · suis·A JR EAST PASS 구매 완료 · 우선 지정석 13건 예약 · <a href="#todo-counter">JR 창구 요청 목록</a> · 12/22 tayori A석 2명 예매 완료</p>
+  <p class="note"><a href="#todo-pack">짐 싸기 체크리스트</a> · suis·A JR EAST PASS 구매 완료 · suis 지정석 14건 · A 9건 예약 · <a href="#todo-counter">JR 창구 요청 목록</a> · 12/22 tayori A석 2명 예매 완료</p>
 
   <h2>내가 고른 곳 <span class="note" id="picked-count"></span></h2>
   <div id="picked-box" class="picked"></div>
@@ -577,7 +577,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     </div>
     <p><a href="https://www.eki-net.com/ko/jreast-train-reservation/Top/Index" target="_blank" rel="noopener">JR 동일본 지정석 예약 ↗</a> · suis·A 패스 구매 완료</p>
     <div id="train-priority">
-    <p><b>12/17 메일 확인 · 우선 14건 중 13건 예약. 30일 다니가와 403호는 자유석 예정.</b> <a href="https://media.jreast.co.jp/articles/7110">JR 연말 혼잡 예보</a></p>
+    <p><b>12/17 suis 우선 13건 + 나스노 277호 예약 · 패스 포함 온라인 15건 도달. 수령 후 추가 예약. 30일 다니가와 403호는 자유석 예정.</b> <a href="https://media.jreast.co.jp/articles/7110">JR 연말 혼잡 예보</a></p>
     <p>★ suis 우선 14건은 날짜순 · 23일 오가, 27일 일주, 30일 니이가타 기준. 동행 구간은 각자 예약 후 두 자리 모두 확인하면 체크.</p>
     <p>온라인 미수령은 패스 포함 15건까지. 수령 후 다시 온라인 예약하거나 창구·지정석 발매기에서 추가 발권 가능. 같은 시간대 중복 예약 불가. <a href="https://www.eki-net.com/top/tr/guide/reserve/seat_ticket.html">JR 안내 ↗</a></p>
     <h3 id="seat-progress" aria-live="polite"></h3>
@@ -595,9 +595,9 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
       <h3>JR 창구 · みどりの窓口</h3>
       <p>여권 원본과 각자 수령 QR 준비 · 탑승할 항목만 펼쳐서 보여주기</p>
       <p lang="ja">JR EAST PASSを利用します。予約済みの指定席券の受け取りと、追加の予約をお願いします。2人の場合は、できれば並び席で、荷物を置きやすい席を希望します。離れた席でも大丈夫です。</p>
-      <p>두 패스와 기존 표 수령 후 12/22 낮 한 편과 나스노 277호 각 2명, 12/27 N’EX 53호 suis 1명, 12/30 다니가와 403호 취소표 1명 순으로 요청. 이미 확보한 표는 제외. <a href="https://www.jreast.co.jp/multi/faq/">JR 공식 FAQ ↗</a></p>
+      <p>두 패스와 기존 표 수령 후 12/22 낮 한 편 2명, 12/27 N’EX 53호 suis 1명, 12/30 다니가와 403호 취소표 1명 순으로 요청. 이미 확보한 표는 제외. <a href="https://www.jreast.co.jp/multi/faq/">JR 공식 FAQ ↗</a></p>
       <div id="counter-list"></div>
-      <p>1/1 닛포리 08:25 → 나리타 T1 09:09 · <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/kr/">스카이라이너 119호</a>는 게이세이에서 별도 구매</p>
+      <p>1/1 닛포리 08:25 → 나리타 T1 09:09 · <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/ko/ticket/skyliner-ticket/index.php">스카이라이너 119호</a>는 게이세이에서 별도 구매</p>
     </div>
   </div>
   <div id="pack-pane" hidden>
@@ -632,16 +632,18 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     <div class="item" data-group="seat" data-rank="12" data-key="niigata-back" data-travel="12/30" data-order="2"><div class="when">12/30<small>suis</small></div><div><b>도키 346호 · 니이가타 21:40 → 오미야 23:14 예약 완료</b><div class="note">오미야행 · PLAN 1 니이가타 20:31 → 22:03 (344호) 또는 21:40 → 23:14 (346호) / PLAN 2 에치고유자와 18:32 → 19:27 (336호) 또는 19:05 → 19:47 (338호)</div></div></div>
     <div class="item" data-group="seat" data-rank="13" data-key="kagayaki523" data-travel="12/31" data-order="0"><div class="when">12/31<small>suis</small></div><div><b>가가야키 523호 · 예약 완료</b><div class="note">오미야 07:53 → 나가노 08:58 · 전석 지정 · 나가노 12번 도착</div></div></div>
     <div class="item" data-group="seat" data-rank="14" data-key="nagano31-seats" data-travel="12/31" data-order="1"><div class="when">12/31<small>suis</small></div><div><b>가가야키 514호</b><div class="note">나가노 19:05 → 오미야 20:00 · 전석 지정</div></div></div>
-    <div class="item" data-group="extra" data-optional="1" data-key="nex19" data-travel="12/19" data-order="0"><div class="when">12/19<small>A만</small></div><div><b>N’EX 24호 이용 시 좌석 확보</b><div class="note">공항 제2빌딩 13:17 → 시부야 14:34 · 입국 지연 시 다음 편</div></div></div>
+    <div class="item" data-group="extra" data-optional="1" data-key="nex19" data-travel="12/19" data-order="0"><div class="when">12/19<small>A만</small></div><div><b>N’EX 24호 예약 완료</b><div class="note">공항 제2빌딩 13:17 → 시부야 14:34 · 입국 지연 시 다음 편</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-key="seats22" data-travel="12/22" data-order="0"><div class="when">12/22 선택</div><div><b>낮 이동 · 선택한 코스 한 편 지정석 예약</b><div class="note">PLAN 1 나스시오바라 15:03 / PLAN 2 우쓰노미야 15:21 야마비코 214호 → 도쿄 16:16 · PLAN 3 우쓰노미야 08:33 나스노 268호 → 오야마 08:44</div></div></div>
-    <div class="item" data-group="extra" data-optional="1" data-key="seats22-night" data-travel="12/22" data-order="1"><div class="when">12/22 귀로</div><div><b>tayori 공연 후 나스노 277호 지정석 예약</b><div class="note">도쿄 22:00 → 우쓰노미야 22:53 · 자유석 가능, 막차 22:24 나스노 279호</div></div></div>
+    <div class="item" data-group="extra" data-optional="1" data-key="seats22-night" data-travel="12/22" data-order="1"><div class="when">12/22 귀로</div><div><b>tayori 공연 후 나스노 277호 · 2명 예약 완료</b><div class="note">도쿄 22:00 → 우쓰노미야 22:53 · 자유석 가능, 막차 22:24 나스노 279호</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-key="komachi3" data-travel="12/23" data-order="2"><div class="when">12/23<small>PLAN 3만</small></div><div><b>고마치 3호 · 가쿠노다테에 짐 맡길 때</b><div class="note">가쿠노다테 10:40 → 아키타 11:25 · 2명</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-key="saza27" data-travel="12/27" data-order="0"><div class="when">12/27<small>PLAN 3만</small></div><div><b>신주쿠 사자나미 1호</b><div class="note">지바 08:38 → 하마카나야 09:40 · 전석 지정 · 탑승 인원 확인</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-due="2026-12-27" data-key="seat27-other" data-travel="12/27" data-order="1"><div class="when">12/27 예비편</div><div><b>기미쓰 환승 실패 시 N’EX 30호 좌석 확보</b><div class="note">PLAN 1·3만 · 지바 15:20 → 시부야 16:05 신주쿠행 차량</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-due="2026-12-27" data-key="seat27-back" data-travel="12/27" data-order="2"><div class="when">12/27 공연 후</div><div><b>suis 1명 · N’EX 53호 지정석 예약</b><div class="note">시부야 → 지바 20:35 · 늦으면 20:12 또는 21:08 시나가와 경유</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-key="snow-out" data-travel="12/31" data-order="1"><div class="when">12/31 PLAN 2</div><div><b><a href="https://nagaden-reserve.jp/">나가노 전철 특급 지정석 ↗</a> · 나가노 09:53 → 유다나카 10:37</b><div class="note">JR 외 · 쿠폰 자유석 포함, 지정석 선택 시 300엔 추가</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-key="snow-back" data-travel="12/31" data-order="2"><div class="when">12/31 PLAN 2</div><div><b><a href="https://nagaden-reserve.jp/">나가노 전철 특급 지정석 ↗</a> · 유다나카 16:45 → 나가노 17:34</b><div class="note">JR 외 · 쿠폰 자유석 포함, 지정석 선택 시 300엔 추가</div></div></div>
-    <div class="item" data-group="extra" data-key="sky11" data-travel="1/1" data-order="0"><div class="when">1/1 공항행</div><div><b><a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/kr/" target="_blank" rel="noopener">스카이라이너 119호</a> 좌석 확보</b> · 닛포리 08:25 → 나리타 09:09 · JR 패스 종료 후 별도 구매</div></div>
+    <div class="item" data-group="extra" data-key="nex22b" data-travel="12/22" data-order="0"><div class="when">12/22 B</div><div><b>N’EX 5호 · 별도 구매</b><div class="note">무사시코스기 07:08 → 나리타 T1 08:36 · 승차권 포함 3,520엔 + 도큐 297엔 · 미구매 시 신바시 경유 가능</div></div></div>
+    <div class="item" data-group="extra" data-key="nex28" data-travel="12/28" data-order="0"><div class="when">12/28 A</div><div><b>N’EX 7호 예약 완료</b> · 지바 08:30 → 공항 제2빌딩 08:58 → T3</div></div>
+    <div class="item" data-group="extra" data-key="sky11" data-travel="1/1" data-order="0"><div class="when">1/1 공항행</div><div><b><a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/ko/ticket/skyliner-ticket/index.php" target="_blank" rel="noopener">스카이라이너 119호</a> 좌석 확보</b> · 닛포리 08:25 → 나리타 09:09 · 할인권 2,310엔 · 별도 구매 후 열차·좌석 지정</div></div>
     <div class="item" data-group="pre" data-due="2026-12-18" data-key="prep"><div class="when">12/18까지</div><div><b>여권 원본·항공권·숙소 예약 자료 챙기기</b><div class="note">JR 수령 QR과 공연 입장 자료를 폰에 저장</div></div></div>
     <div class="item" data-group="pre" data-due="2026-12-18" data-key="entry" data-legacy="prep"><div class="when">12/18까지</div><div><b>입국·세관 신고 준비 · <a href="https://www.vjw.digital.go.jp/">Visit Japan Web</a> 또는 종이 신고</b></div></div>
     <div class="item" data-group="pre" data-due="2026-12-18" data-key="sim" data-legacy="prep"><div class="when">12/18까지</div><div><b>eSIM 또는 로밍 준비</b></div></div>
@@ -655,7 +657,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     <div class="item" data-group="trip" data-due="2026-12-20" data-key="tuki20"><div class="when">12/20 공연 전</div><div><b>tuki. × 星街すいせい 입장권 열기</b><div class="note">K아레나 요코하마 16:00 개장 · 17:30 시작</div></div></div>
     <div class="item" data-group="trip" data-due="2026-12-21" data-key="t-21"><div class="when">12/21 아침</div><div><b>우쓰노미야 이동용 IC 잔액 확인</b><div class="note">08:49 신요코하마 → 시부야 09:17 / 09:32 → 우쓰노미야 11:39 · suis·B 편도 2,448엔, A 도큐 358엔. B는 18:02 복귀</div></div></div>
     <div class="item" data-group="trip" data-optional="1" data-due="2026-12-21" data-key="suwa-call"><div class="when">12/21 11:20</div><div><b>스와 버스 전화 예약 시작 · 온라인 이용 시 건너뛰기</b><div class="note"><a href="tel:+815020302655">050-2030-2655</a> · 12/28 11:20 片倉館前 → 立石町 · 1인 500엔</div></div></div>
-    <div class="item" data-group="trip" data-due="2026-12-22" data-key="t-22"><div class="when">12/22 (화) 아침</div><div><b>B 귀국</b> · BX718 나리타 T1 11:25 → 김해 13:55 · 신요코하마 06:17 → 무사시코스기 06:45 → 신바시 07:10 → 나리타 T1 08:32</div></div>
+    <div class="item" data-group="trip" data-due="2026-12-22" data-key="t-22"><div class="when">12/22 (화) 아침</div><div><b>B 귀국</b> · BX718 나리타 T1 11:25 → 김해 13:55 · 신요코하마 06:17 → 무사시코스기 07:08 N’EX 5호 → 나리타 T1 08:36 · 별도 구매</div></div>
     <div class="item" data-group="trip" data-optional="1" data-key="shio-pass22" data-due="2026-12-22"><div class="when">12/22 첫 승차 전<small>① 07:45 / ② 09:35</small></div><div><b>니시나스노역 서쪽 출구 · JR EAST PASS 10일권으로 시오바라선 이용 가능한지 확인</b><div class="note">기사님께 패스를 보여주고 「このJR EAST PASSで塩原温泉まで行けますか？途中で降りて、また乗れますか？」 · 미적용 시 IC 1인 ① 2,390엔 / ② 2,270엔</div></div></div>
     <div class="item" data-group="trip" data-key="oga-plan" data-due="2026-12-22"><div class="when">12/22 17:00<small>후나카와 예약 마감</small></div><div><b><a href="#weather">오가 예보</a> 보고 16시까지 한 코스 선택 · PLAN 1·2 선택 시 택시 배차 확정</b><div class="note">맑음 PLAN 1 · <a href="tel:+81185232211">후나카와 0185-23-2211</a> GAO 15:35 픽업 2시간 2명 · <a href="https://www.akita-chuoukotsu.co.jp/funakawa/" target="_blank" rel="noopener">7,200엔 · 연장 30분당 3,360엔</a><br>흐림·시야 양호 PLAN 2 · 오가역 11:45 서해안편 2명 <a href="tel:+81185477011">우키타 산코 0185-47-7011</a> 별도 문의<br>강풍·시야 불량 PLAN 3 · 내륙선 운행 확인, 택시·셔틀 불필요</div></div></div>
     <div class="item" data-group="trip" data-due="2026-12-22" data-key="seats23-review"><div class="when">12/22 코스 확정 후</div><div><b>23일 고마치 예약 구간·귀로 최종 대조</b><div class="note">PLAN 1 아키타 19:10 / PLAN 2 아키타 18:16 / PLAN 3 가쿠노다테 17:18 · 바뀌면 기존 예약 변경</div></div></div>
@@ -2948,7 +2950,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
         { k: "A", tag: "", title: "우쓰노미야 구경 (셋이)", steps: [["08:49","신요코하마 → 시부야 09:17 → 09:32 쇼난신주쿠선 우쓰노미야행"],["11:39","우쓰노미야 도착 · 숙소에 짐 · 교자 점심"],["오후","우쓰노미야 구경"],["18:02","B는 이케부쿠로·히요시 경유 신요코하마 20:43 (2,657엔)"]], spots: ["ashikagaillum"], cost: "", note: "저녁에 아시카가 플라워 파크 일루미네이션도 가능 (오야마 경유 약 1시간 · 입장 약 1,500엔)" }
       ] },
     { d: "12/22", w: "화", h: "B 귀국 · PLAN 1 시오바라 계곡 · PLAN 2 닛코 · PLAN 3 구라노마치", pass: 1, note: "B 귀국 · PLAN 1 시오바라 계곡 · PLAN 2 닛코 · PLAN 3 구라노마치 + tayori · suis 패스 1일차", stay: "토요코인 우쓰노미야 에키마에1 (결제 완료)",
-      fixed: [["✈","B 귀국: BX718 나리타 T1 11:25 → 김해 13:55 · 신요코하마 06:17 → 무사시코스기·신바시 경유 → T1 08:32 (1,964엔)","발권 완료"],["🚄","세 코스 공통 · 유라쿠초 16:39 → 도요스 16:46 (메트로 178엔 별도) → 도요스 PIT 도보 약 12분",""],["🎤","tayori LIVE “Mirage” · 도요스 PIT · 18:00 개장 / 19:00 시작 · 끝 21:00쯤 · 드링크 1인 600엔 별도","A석 2명 예매 완료 · 17,000엔"],["🚄","돌아오기: 도쿄 22:00 なすの277 → 우쓰노미야 22:53 (막차 22:24 なすの279 → 23:14, 패스) · 막차 놓치면 도쿄 근처 1박 (약 1만 엔, 추정)","좌석 아직"]],
+      fixed: [["✈","B 귀국: BX718 나리타 T1 11:25 → 김해 13:55 · 신요코하마 06:17 → 무사시코스기 07:08 N’EX 5호 → T1 08:36 (별도 구매)","발권 완료"],["🚄","세 코스 공통 · 유라쿠초 16:39 → 도요스 16:46 (메트로 178엔 별도) → 도요스 PIT 도보 약 12분",""],["🎤","tayori LIVE “Mirage” · 도요스 PIT · 18:00 개장 / 19:00 시작 · 끝 21:00쯤 · 드링크 1인 600엔 별도","A석 2명 예매 완료 · 17,000엔"],["🚄","돌아오기: 도쿄 22:00 なすの277 → 우쓰노미야 22:53 (막차 22:24 なすの279 → 23:14, 패스) · 막차 놓치면 도쿄 근처 1박 (약 1만 엔, 추정)","2명 예약 완료"]],
       cands: [
         { k: "shio", plan: "PLAN 1", tag: "", title: "시오바라 계곡 → tayori · 짐 보관 없음", steps: [
           ["① 06:57","풀체류 · 우쓰노미야 → 니시나스노 07:37 · 서쪽 출구 07:45 버스까지 8분. 놓치면 ②로 전환"],
@@ -3034,7 +3036,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
         ],cost:"로프웨이 1,200 + 니혼지 700 = 1,900엔",note:"강풍 운휴 확인. PLAN 1·3 모두 하마카나야 13:13 필수. 기미쓰 환승 실패 시 14:13 → 지바 14:58 / 15:20 N’EX 30호 신주쿠행 차량 → 시부야 16:05(지정석 확인)."}
       ] },
     { d:"12/28", w:"월", h:"스와호와 가쓰누마", pass:1, note:"유람선 → 다테이시 공원 → 온천 → 와인 시음", stay:"토요코 인 지바에키마에 (결제 완료 · 48,795원)",
-      fixed:[["🧳","호텔 에버홈 지바 체크아웃 → 토요코 인 지바에키마에에 캐리어 맡기기 → 저녁 체크인·짐 수령","체크인 전 보관"],["✈","A 귀국 · 지바 08:51 → 공항 제2빌딩 09:39 → T3 · RF321 12:55 → 청주 15:25","12/28 확정"]],
+      fixed:[["🧳","호텔 에버홈 지바 체크아웃 → 토요코 인 지바에키마에에 캐리어 맡기기 → 저녁 체크인·짐 수령","체크인 전 보관"],["✈","A 귀국 · N’EX 7호 지바 08:30 → 공항 제2빌딩 08:58 → T3 · RF321 12:55 → 청주 15:25","12/28 확정"]],
       cands:[{k:"A",title:"스와호 전망과 부도노오카 와인 저장고",steps:[
         ["06:38","지바 8번 아즈사 3호 마쓰모토행 → 가미스와 09:57"],
         ["10:30","스와호 관광기선 30분 · 결항 시 호반 산책"],
@@ -3289,9 +3291,12 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     ],
     '12/22': () => [
       ...(b ? [
-      leg('공항 이동','도큐','신요코하마선','신요코하마','06:17','무사시코스기','06:28',297,null,'우라와미소노행 · JR까지 도보 포함 17분',297),
+      leg('공항 이동','도큐','신요코하마선','신요코하마','06:17','무사시코스기','06:28',297,null,'우라와미소노행 · JR 환승',297),
+      leg('공항행','JR 특급','N’EX 5호','무사시코스기','07:08','나리타 T1','08:36',1790,1730,'승차권 포함 · JR 패스 외',3520),
+      'N’EX 대신 · 06:45 신바시 경유',
       leg('환승','JR','요코스카선','무사시코스기','06:45','신바시','06:59',253,null,'쓰다누마행 · 지하에서 아사쿠사선까지 11분',253),
       leg('공항행','도에이 아사쿠사선','액세스 특급','신바시','07:10','나리타 T1','08:32',1414,null,'T1 남쪽 4층 · IC 총 1,964엔',1414),
+      '계속',
       leg('귀국','항공','에어부산','나리타 T1','11:25','김해','13:55',null,null,'BX718')
       ] : []),
       ...(plan === 1 && !variant ? [
@@ -3482,7 +3487,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     ],
     '12/28': () => [
       ...(a ? [
-      rail('공항 이동','나리타선 쾌속','지바','08:51','공항 제2빌딩','09:39',715,'10번 · T3로 이동'),
+      leg('공항 이동','JR 특급','N’EX 7호','지바','08:30','공항 제2빌딩','08:58',715,1290,'10번 · T3로 이동','A 패스'),
       leg('귀국','항공','RF321','나리타 T3','12:55','청주','15:25',null,null,'12/28 귀국')
       ] : []),
       ...(!a ? [
@@ -3588,7 +3593,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     "신요코하마선": "東急新横浜線",
     "무사시코스기": "武蔵小杉",
     "신바시": "新橋",
-    "우라와미소노행 · JR까지 도보 포함 17분": "浦和美園行・JRまで徒歩を含め17分",
+    "우라와미소노행 · JR 환승": "浦和美園行・JR乗換",
     "쓰다누마행 · 지하에서 아사쿠사선까지 11분": "津田沼行・地下から浅草線まで11分",
     "도에이 아사쿠사선": "都営浅草線",
     "T1 남쪽 4층 · IC 총 1,964엔": "第1ターミナル南ウイング4階・IC計1,964円",
@@ -3810,6 +3815,8 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     "3번 도착": "3番線着",
     "A 합류": "Aと合流",
     "JR 특급": "JR特急",
+    "N’EX 5호":"成田エクスプレス5号","N’EX 7호":"成田エクスプレス7号",
+    "승차권 포함 · JR 패스 외":"乗車券込み・パス対象外","N’EX 대신 · 06:45 신바시 경유":"別案・06:45 新橋経由",
     "N’EX 24호": "成田エクスプレス24号",
     "공항 제2빌딩": "空港第2ビル",
     "시부야": "渋谷",
@@ -4324,7 +4331,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
   }
   // 출발역·출발 시각·도착역 기준. 환승역 안에서의 이동 번호와 구분한다.
   const platforms = {
-    '신요코하마 06:17 무사시코스기':['3·4',3], '무사시코스기 06:45 신바시':[4,'지하 2'], '신바시 07:10 나리타 T1':[2,null],
+    '무사시코스기 07:08 나리타 T1':[4,null], '신요코하마 06:17 무사시코스기':['3·4',3], '무사시코스기 06:45 신바시':[4,'지하 2'], '신바시 07:10 나리타 T1':[2,null],
     '도쿄 09:46 지바':['소부 4',5], '지바 10:41 지바미나토':[3,null], '지바미나토 10:54 가이힌마쿠하리':[3,4],
     '지바 06:21 도쿄':[9,'소부 2'], '도쿄 07:24 나가노':[23,11],
     '도다코엔 07:12 오미야':[2,21], '오미야 07:53 나가노':[18,12],
@@ -4357,7 +4364,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     '지바 08:38 하마카나야':[4,null], '하마카나야 13:13 기미쓰':[null,2], '기미쓰 13:50 시나가와':[3,15],
     '시나가와 15:41 시부야':[3,1], '기미쓰 14:13 지바':[3,4], '지바 15:20 시부야':[7,3],
     '시부야 19:45 지바':[4,10], '시부야 20:12 시나가와':[2,1], '시나가와 20:32 지바':[13,8],
-    '지바 08:51 공항 제2빌딩':[10,null], '지바 07:10 도쿄':[4,'소부 1'],
+    '지바 08:30 공항 제2빌딩':[10,null], '지바 07:10 도쿄':[4,'소부 1'],
     '도쿄 08:11 나가노':[23,12], '도다코엔 07:53 오미야':[2,19],
     '오미야 08:36 나가노':[18,12], '나가노 19:05 도쿄':[13,20],
     '도쿄 20:51 지바':['소부 4',7], '나가노 19:05 오미야':[13,13],
@@ -4402,7 +4409,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     '아즈사 3호':'suwa28-seats','아즈사 34호':'azusa34','아즈사 50호':'azusa50',
     '다니가와 403호':'seats30-out','도키 321호':'niigata321','도키 346호':'niigata-back',
     '가가야키 523호':'kagayaki523','가가야키 514호':'nagano31-seats',
-    'N’EX 24호':'nex19','나스노 277호':'seats22-night','고마치 3호':'komachi3',
+    'N’EX 7호':'nex28','N’EX 5호':'nex22b','N’EX 24호':'nex19','나스노 277호':'seats22-night','고마치 3호':'komachi3',
     '신주쿠 사자나미 1호':'saza27','나리타 익스프레스 30호':'seat27-other',
     '나리타 익스프레스 53호':'seat27-back','스카이라이너 119호':'sky11','고마치 42호':'counter23-2'
   };
@@ -4494,7 +4501,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
         stay = b ? 'R&B호텔 신요코하마에키마에' : '토요코인 우쓰노미야 에키마에1';
         if (b) title += ' → 신요코하마';
       }
-      if (i===3 && b) {title='나리타 → 김해';stay='—';tip='공항까지 IC 1,964엔 · BX718 11:25 → 13:55';}
+      if (i===3 && b) {title='나리타 → 김해';stay='—';tip='N’EX 5호 이용 시 도큐 포함 3,817엔 · BX718 11:25 → 13:55';}
       if (i===3 && !b) {
         title+=' → tayori';
         if(plan===1) tip+=' · 13:05 온천 BT 집결';
@@ -4719,6 +4726,10 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     }
     // 기존 묶음 체크를 편별로 한 번만 이관한다.
     // 확인 메일 기준 초기값. 이후 직접 바꾼 체크 상태는 유지한다.
+    if (!checks['airport-1217']) {
+      for (const key of ['nex19','seats22-night','nex28']) checks[key]=1;
+      checks['airport-1217']=1;
+    }
     if (!checks['receipt-1217']) {
       for (const el of src) if (el.dataset.rank && el.dataset.rank!=='10') checks[el.dataset.key] = 1;
       checks['receipt-1217'] = 1;
@@ -4786,13 +4797,14 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
       ['t-pass','12/19 · A 공항 제2빌딩역','12月19日からの10日間用パスと、予約済みの指定席券を受け取りたいです。'],
       ['pass-suis','12/19 · suis 나리타 T1 사전 수령 문의','12月22日からの10日間用パスと、予約済みの指定席券を今日受け取れますか？'],
       ['pass-seat','발권 후 두 사람 날짜·구간·좌석 대조','予約済みの指定席券がすべて発券されているか、確認をお願いします。'],
+      ['nex19','12/19 · A N’EX 24호 예약 완료','空港第2ビル 13:17 → 渋谷 14:34 成田エクスプレス24号は予約済みです。'],
+      ['seats22-night','12/22 · 나스노 277호 2명 예약 완료','東京 22:00 → 宇都宮 22:53 なすの277号は2名分予約済みです。'],
+      ['nex28','12/28 · A N’EX 7호 예약 완료','千葉 08:30 → 空港第2ビル 08:58 成田エクスプレス7号は予約済みです。'],
       ['먼저 문의 · 빈자리가 있을 때만'],
       ['counter26','12/26 · 하야부사 8호 → 4호 변경 문의 · 2명','12月26日 八戸 06:42 → 東京 09:23 はやぶさ4号に2名分の空席があれば変更したいです。席は離れても構いません。2名分を確保できない場合は、予約済みのはやぶさ8号（07:17発）を取り消さず、そのままにしてください。','8호 두 자리 유지 · 4호로 둘 다 변경했을 때만 체크'],
       ['seats30-out','12/30 · 다니가와 403호 · 1명','12月30日 大宮 08:29 → 越後湯沢 09:33 たにがわ403号の普通車指定席を1名分お願いします。満席なら同じ列車の自由席を利用します。','매진이면 같은 열차 자유석 · 지정석 확보 시에만 체크'],
       ['추가 예약 · 이용할 편만'],
-      ['nex19','12/19 · A만 · N’EX 24호','12月19日 空港第2ビル 13:17 → 渋谷 14:34 成田エクスプレス24号を1名分お願いします。間に合わなければ次の渋谷に停まる列車をお願いします。'],
       ['seats22','12/22 · PLAN 1 시오바라 · 야마비코 214호','12月22日 那須塩原 15:03 → 東京 16:16 やまびこ214号を2名分お願いします。','낮 이동은 PLAN 1·2·3 중 하나만 선택'],
-      ['seats22-night','12/22 · tayori 공연 후 나스노 277호','12月22日 東京 22:00 → 宇都宮 22:53 なすの277号を2名分お願いします。','자유석 가능 · 늦으면 22:24 나스노 279호'],
       ['seat27-back','12/27 · suis 공연 후 N’EX 53호 · 1명','12月27日 渋谷 19:45 → 千葉 20:35 成田エクスプレス53号を1名分お願いします。','탑승이 어려우면 출발 전 취소 · 시나가와 경유'],
       ['코스 변경·환승 실패 시에만'],
       ['seats22-p2','12/22 · PLAN 2 닛코 · 야마비코 214호','12月22日 宇都宮 15:21 → 東京 16:16 やまびこ214号を2名分お願いします。','PLAN 1 대신 우쓰노미야에서 승차'],
