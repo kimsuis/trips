@@ -671,8 +671,8 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     <div class="item" data-group="trip" data-key="suwa-boat" data-due="2026-12-28"><div class="when">12/28 10:30<small>suis 1명</small></div><div><b><a href="https://www.suwako-kanko.com/cruise/">스와호 유람선</a> · 현장 발권 1,100엔</b><div class="note"><a href="https://www.suwako-kanko.com/faq/">10명 미만 사전 예약 불가</a> · 09:57 가미스와 도착 후 선착장으로. 결빙·지연이면 승선 생략, 11:15 가타쿠라칸 앞 버스 대기 우선.</div></div></div>
     <div class="item" data-group="trip" data-key="canal22" data-optional="1" data-due="2026-12-22"><div class="when">12/22 10:00<small>PLAN 3만</small></div><div><b><a href="https://www.k-yuransen.com/">구라노마치 유람선</a> · 현장 운항 확인</b><div class="note">공식 예약 안내는 단체 대상. 겨울 10~15시 · 1인 1,000엔 / 둘 2,000엔. 대기 길거나 결항이면 운하 산책.</div></div></div>
     <div class="item" data-group="pre" data-due="2026-12-18" data-key="prep"><div class="when">12/18까지</div><div><b>여권 원본·항공권·숙소 예약 자료 챙기기</b><div class="note">JR 수령 QR과 공연 입장 자료를 폰에 저장</div></div></div>
-    <div class="item" data-group="pre" data-due="2026-12-18" data-key="entry" data-legacy="prep"><div class="when">12/18까지</div><div><b>입국·세관 신고 준비 · <a href="https://www.vjw.digital.go.jp/">Visit Japan Web</a> 또는 종이 신고</b></div></div>
-    <div class="item" data-group="pre" data-due="2026-12-18" data-key="sim" data-legacy="prep"><div class="when">12/18까지</div><div><b>eSIM 또는 로밍 준비</b></div></div>
+    <div class="item" data-group="done" data-done="1" data-key="entry"><div class="when">12/19 입국</div><div><b><a href="https://www.vjw.digital.go.jp/">Visit Japan Web</a> 신고 완료</b></div></div>
+    <div class="item" data-group="done" data-done="1" data-key="sim"><div class="when">12/19 통신</div><div><b>일본 eSIM 구매 완료 · 23,852원</b></div></div>
     <div class="item" data-group="pre" data-due="2026-12-18" data-key="insurance" data-legacy="prep"><div class="when">12/18까지</div><div><b>여행자보험 가입 여부 확인</b></div></div>
     <div class="item" data-group="done" data-done="1" data-key="cash"><div class="when">12/17 확인</div><div><b>엔화 현금 준비 완료 · 지방 버스와 온천용</b></div></div>
     <div class="item" data-group="done" data-done="1" data-key="tayori-gen"><div class="when">12/17 확인</div><div><b>12/22 tayori A석 2명 예매 완료</b> · 합계 17,000엔 (1인 8,500엔)</div></div>
@@ -1343,6 +1343,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     { cat: '패스', what: 'JR EAST PASS 10일권 (A · 12/19~28)', cur: 'JPY', amt: 50000, payer: 'front', for: { front: 1 }, st: 'paid', note: 'A 본인 구매 · 원화 청구액 미확인' },
     { cat: '교통', what: '패스 밖 교통 (12/19~21 공항·요코하마·우쓰노미야, 지하철, 1/1 나리타) · 추정', cur: 'JPY', amt: 15000, payer: null, for: { suis: 1 }, st: 'plan', note: '교통 탭 표 합계 약 1.1만~1.8만 엔의 중간쯤' },
     { cat: '교통', what: '12/24 핫코다 4호 예약료', cur: 'JPY', amt: 600, payer: 'suis', for: { suis: 1, front: 1 }, st: 'paid', note: 'WILLER · suis 카드 선결제' },
+    { cat: '통신', what: '일본 eSIM', cur: 'KRW', amt: 23852, payer: 'suis', for: { suis: 1 }, st: 'paid', note: 'suis 개인 결제' },
     { cat: '영화', what: '12/19 마법사의 밤 · 미나토미라이', cur: 'JPY', amt: 1500, payer: 'suis', for: { suis: 1 }, st: 'paid', note: '대학생 1매 · 카드 원화 청구액 확인 전' },
     { cat: '공연', what: 'COUNTDOWN JAPAN 12/26 + 12/29', cur: 'JPY', amt: 28550, payer: 'suis', for: { suis: 1 }, st: 'paid' },
     { cat: '공연', what: 'tuki.×星街すいせい', cur: 'JPY', amt: 9900, payer: 'suis', for: { suis: 1 }, st: 'paid' },
