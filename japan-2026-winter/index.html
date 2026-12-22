@@ -652,7 +652,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
     <div class="item" data-group="extra" data-optional="1" data-key="nex19" data-travel="12/19" data-order="0"><div class="when">12/19<small>A만</small></div><div><b>N’EX 24호 예약 완료</b><div class="note">공항 제2빌딩 13:17 → 시나가와 14:23 하차 예정 · 예약은 시부야까지</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-key="seats22" data-due="2026-12-22" data-travel="12/22" data-order="0"><div class="when">12/22 선택</div><div><b>suis·A 2명 · 야마비코 214호 또는 나스노 268호</b><div class="note">PLAN 1 나스시오바라 15:03 / PLAN 2 우쓰노미야 15:21 야마비코 214호 → 도쿄 16:16 · PLAN 3 우쓰노미야 08:33 나스노 268호 → 오야마 08:44</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-key="seats22-night" data-travel="12/22" data-order="1"><div class="when">12/22 귀로</div><div><b>tayori 공연 후 나스노 277호 · 2명 예약 완료</b><div class="note">도쿄 22:00 → 우쓰노미야 22:53 · 자유석 가능, 막차 22:24 나스노 279호</div></div></div>
-    <div class="item" data-group="extra" data-key="yama141" data-travel="12/23" data-order="1" data-due="2026-12-23"><div class="when">12/23 suis·A</div><div><b>야마비코 141호 · 2명</b><div class="note">우쓰노미야 14:49 → 센다이 16:05 · 짐 회수 후 승차. 지정석 확인 필요</div></div></div>
+    <div class="item" data-group="extra" data-key="yama141" data-travel="12/23" data-order="1" data-due="2026-12-23"><div class="when">12/23 suis·A</div><div><b>야마비코 141호 · 2명 미예약</b><div class="note">우쓰노미야 14:49 → 센다이 16:05 · 아침에 예약 내역 확인 후 미예약이면 역 지정석 발매기에서 나란히 2석 요청. <a href="https://timetables.jreast.co.jp/2701/train/030/030091.html">1번 승강장 · 야마비코 자유석 가능</a></div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-key="counter26" data-travel="12/26" data-order="0"><div class="when">12/26<small>suis·A</small></div><div><b>하야부사 4호 · 2자리 취소표</b><div class="note">하치노헤 06:42 → 도쿄 09:23 · 12/25 밤까지 재확인. 떨어져도 가능 · 2명 모두 변경하기 전 8호 취소 금지</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-key="change28" data-travel="12/28" data-order="1"><div class="when">12/28 A</div><div><b>N’EX 7호 → 11호 변경 문의</b><div class="note">지바 09:29 → 공항 제2빌딩 09:54 · 온라인 변경 오류. 창구에서 변경 안 되면 08:30 7호 유지</div></div></div>
     <div class="item" data-group="extra" data-optional="1" data-key="saza27" data-due="2026-12-27" data-travel="12/27" data-order="0"><div class="when">12/27<small>PLAN 3만</small></div><div><b>신주쿠 사자나미 1호</b><div class="note">지바 08:38 → 하마카나야 09:40 · 전석 지정 · 탑승 인원 확인</div></div></div>
@@ -3002,7 +3002,7 @@ main.wrap > .panel:not(#plan,#settle,#move), #plan-days { max-width:948px; margi
         { k: "B", plan: "PLAN 3", tag: "", title: "도치기시 구라노마치 · 운하 산책", steps: [["08:33","우쓰노미야 나스노 268호 → 오야마 08:44 → 08:56 료모선 → 도치기 09:07"],["10:00","역에서 도보 10분 · 우즈마강 유람선 약 30분 → 창고 거리와 점심"],["14:13","도치기 → 오야마 14:24 → 14:43 우에노도쿄선 → 아카바네 15:59 → 16:03 게이힌토호쿠선 → 유라쿠초"]], spots: [], cost: "JR 패스 · 유람선 선택 시 1인 1,000엔", note: "겨울 10~15시 · 날씨와 수위에 따라 결항" }
       ] },
     { d: "12/23", w: "수", h: "시오바라 계곡 → 센다이 규탕 → AER 야경 → 낙원추방", pass: 1, confirmed: true, note: "06:57 출발 · 12:25 온천 BT 집결", stay: "토요코인 센다이 니시구치 히로세 도오리",
-      fixed: [["🚄","우쓰노미야 14:49 야마비코 141호 2인","예약 확인 필요"],["🎬","이온시네마 신리후 19:10 낙원추방","구매 확인 필요"]],
+      fixed: [["🚄","우쓰노미야 14:49 야마비코 141호 2인","지정석 미예약 · 자유석 가능"],["🎬","이온시네마 신리후 19:10 낙원추방","구매 확인 필요"]],
       cands: [{k:"A",title:"시오바라와 센다이",steps:[["06:57","우쓰노미야에 짐 맡기고 니시나스노 이동"],["07:45","니시나스노 → 모미지다니 → 류카노타키 → 몬젠"],["12:35","온천 BT → 니시나스노 → 우쓰노미야 짐 회수"],["14:49","야마비코 141호 → 센다이 16:05"],["16:25","규탕 → AER 야경"],["18:07","신리후행 → 19:10 낙원추방 → 22:16 센다이"]],spots:[],cost:"버스 패스 적용·로커·식사·영화 별도 확인",note:"가마히코·코바야 휴무"}] },
     { d: "12/24", w: "목", h: "핫코다 · 스카유 또는 조가쿠라 · 아오모리", pass: 1, confirmed: true, note: "온천 한 곳 선택 · 아스팜 19시경 불꽃놀이", stay: "토요코인 하치노헤 에키마에 (1박차 · 결제 완료)",
       fixed: [["🚌","핫코다 4호 · WILLER 예약번호 45243299 · 2명 600엔 · 전날 받은 메일과 JR EAST PASS 제시","예약·결제 완료"],["🎆","아오모리현 관광물산관 아스팜 · 크리스마스 마켓과 겨울 불꽃놀이","19시경"],["🚄","하야부사 95호·96호 D·E석 지정석 확인","2명"]],
@@ -3423,7 +3423,7 @@ leg('환승','JR','요코하마선 하치오지행','요코하마','15:15','신�
       leg('역행','JR버스','시오바라선','시오바라 온천 BT','12:35','니시나스노역 서쪽 출구','13:22',990,null,'12:25 집결 · 나스시오바라까지 가지 말 것','패스 확인'),
       rail('복귀','우쓰노미야선','니시나스노','13:32','우쓰노미야','14:14',803,'환승 10분 · 우쓰노미야 8번 도착'),
       visit('짐 회수','우쓰노미야','14:14','14:39','짐 회수 후 14:39까지 신칸센 개찰구 복귀'),
-      bullet('센다이행','야마비코 141호','우쓰노미야','14:49','센다이','16:05',4620,3530,'두 사람 지정석 확인'),
+      bullet('센다이행','야마비코 141호','우쓰노미야','14:49','센다이','16:05',4620,3530,'1번 승강장 · 두 사람 지정석 미예약 · 자유석은 센다이행 야마비코 쪽으로 승차(쓰바사는 후쿠시마에서 분리)'),
       visit('짐 보관','센다이역','16:05','16:25','영화 후 회수 가능한 역 로커 · 만석 시 호텔에 맡기고 야경 시간 조정','로커 별도'),
       visit('규탕','센다이역 3층 규탕거리','16:25','17:10','대기 짧은 곳 우선 · 17:20을 넘기면 야경 생략'),
       visit('야경','AER 31층 전망대','17:20','17:45','서쪽 도심 먼저 · 17:45 하행 엘리베이터 탑승'),
