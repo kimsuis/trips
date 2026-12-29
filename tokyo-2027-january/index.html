@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko" data-trip="tokyo-2027-january">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027년 1월 도쿄 · 여행 보드</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f5f2;--paper:white;--ink:#1d1c1a;--line:#dfddd6;--blue:#195a85;--soft:#eaf3fa;--muted:#65625e;--warn:#984315}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--paper:#20201e;--ink:#eeeae5;--line:#42413e;--blue:#90cafa;--soft:#19344c;--muted:#c0bdb6;--warn:#ffb88b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:auto;padding:24px 16px 80px}a{color:var(--blue);text-underline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.055em;margin-top:24px}h2{font-size:21px;margin:28px 0 10px}h3{font-size:17px}p,small{color:var(--muted)}small{display:block;font-size:14px}
+nav,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{margin-top:15px;gap:22px;border-bottom:1px solid var(--line);padding-bottom:10px}nav a{font-weight:700;text-decoration:none}
+select,button,article,details{background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:14px;padding:16px}
+button,select{font:inherit;cursor:pointer}select{max-width:100%;padding:8px}button{text-align:left}button:hover,button[aria-pressed=true]{border-color:var(--blue);background:var(--soft)}button strong{font-size:21px;display:block;color:var(--blue)}
+.grid,.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}label{min-width:0;font-weight:700}label select{width:100%;margin-top:6px;font-weight:400}
+.bill{background:#143d5b;color:#fff;border:none;padding:20px}.bill small,.bill p{color:#d4e8f6}.bill b{font-size:clamp(21px,4vw,29px)}.bill a{color:white}.bill .links{margin-top:12px}
+.warn{color:var(--warn);font-weight:650;margin:10px 0}.row{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:none}.row span:last-child{text-align:right}.active{color:var(--blue);font-weight:700}
+details{margin-top:12px}summary{font-weight:700;cursor:pointer}.table{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:9px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+@media(max-width:670px){.grid,.pair:not(.totals){grid-template-columns:1fr}.grid button{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px}.grid small{grid-column:1/-1}.row{grid-template-columns:65px 1fr;gap:4px}.row span:last-child{grid-column:2;text-align:left}article,details{padding:13px}nav{gap:16px}.bill{padding:14px}.bill b{font-size:19px}}
+</style>
+<main>
+<div class="links"><a href="../index.html">← 여행 목록</a>
+<select aria-label="여행 바꾸기" onchange="location.href=this.value">
+<option value="../japan-2026-winter/index.html">🇯🇵 2026 겨울 일본</option>
+<option selected value="./index.html">🇯🇵 2027년 1월 도쿄</option>
+<option value="../europe-2027-summer/index.html">🇪🇺 2027 여름 유럽</option>
+</select></div>
+<h1>도쿄 · 아리아케</h1>
+<p>2027년 1월 26일·27일 즛토마요 공연 중심 · 성인 6명 · 일정 검토 중</p>
+<nav><a href="#flight">항공</a><a href="#stay">숙소</a><a href="#live">공연</a><a href="#move">공항 이동</a></nav>
+<h2 id="flight">어떤 비행기로 갈까?</h2>
+<p>12/29 트립닷컴 조회 · 직항 편도 두 장을 합친 1인 왕복 요금 · 실시간 가격 아님</p>
+<div class="grid" id="presets"></div>
+<article>
+<div class="pair"><label>가는 편<select id="out"></select></label><label>오는 편<select id="back"></select></label></div>
+<div id="route"></div>
+<div id="notice" class="warn"></div>
+<article class="bill" id="bill" aria-live="polite"></article>
+</article>
+<details><summary>날짜별 항공료 비교 · 김해 출발, 1인 왕복</summary>
+<p>각 날짜에 조사한 주간편 중 최저가 조합. 새벽 5시 출발과 심야 도착은 제외했습니다. 1/27 출발은 첫날 공연을 볼 수 없습니다.</p>
+<div class="table" id="matrix"></div></details>
+<details><summary>인천 출발과 왕복 묶음 요금 비교</summary>
+<p>1/26 인천 15:05 → 나리타 17:30 트리니티 165,100원 + 1/30 나리타 12:05 → 인천 15:10 제주항공 250,300원. 1인 415,400원, 6명 2,492,400원입니다. 부산에서 왕복 이동비를 약 13만 원씩 더하면 1인 약 54.5만 원이고 26일 공연은 어렵습니다.</p>
+<p>김해 1/26 → 30 왕복 검색에는 제주항공 10:45 출발이 553,100원부터로 표시됐습니다. 귀국 시간이 확정되지 않은 최저가라 아래 편도 합산과 구분합니다.</p>
+<div class="links" id="more"></div></details>
+<h2 id="stay">가마타에서 함께 묵기</h2>
+<article id="rooms"></article>
+<h2 id="live">1/24 → 31 공연 달력</h2>
+<p>선택한 항공편과 저녁 공연 시간 기준입니다. 당일 입국은 지연·입국 심사에 따라 달라지며, 표 확보 여부는 별도입니다.</p>
+<article id="shows"></article>
+<h2 id="move">공항에서 공연장까지</h2>
+<article>
+<h3>나리타 도착 · 공연 당일</h3>
+<p>공항에서 도쿄역으로 이동한 뒤 JR 게이요선으로 신키바, 린카이선으로 국제전시장역에 갑니다. 숙소에 들르기보다 짐 보관 장소를 미리 정하세요.</p>
+<h3>가마타 숙박 · 공연장 이동</h3>
+<p>JR 가마타 → 오이마치 → 린카이선 국제전시장. 역 간 약 27분, 편도 540엔 기준으로 6명 왕복 6,480엔입니다. 숙소와 공연장까지 걷는 시간은 별도입니다.</p>
+<h3>하네다 심야편</h3>
+<p>자정 이후 도착하면 출발일 밤부터 방을 잡고 새벽 입실 승인을 받아야 합니다. 전철 막차 이후에는 짐 포함 6인 차량이나 택시 2대가 필요할 수 있습니다. 05:00 출발편은 전날 밤 공항 이동을 전제로 비교하세요.</p>
+<div class="links"><a href="https://tokyo-haneda.com/access/">하네다 교통</a><a href="https://www.narita-airport.jp/ja/access/">나리타 교통</a><a href="https://ekitan.com/transit/fare/sf-1868/st-2109">가마타 환승</a><a href="https://zutomayo.net/apicula/">공연 공식 안내</a></div>
+</article>
+</main>
+<script>
+const el=id=>document.getElementById(id), won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+// 2월 1·2일은 1월부터 이어지는 일수로 기록한다.
+const day=d=>d>31?'2/'+(d-31):'1/'+d;
+const iso=d=>'2027-'+(d>31?'02-0'+(d-31):'01-'+d);
+const trip=(a,b,d,end)=>`https://kr.trip.com/flights/showfarefirst?dcity=${a}&acity=${b}&ddate=${iso(d)}&${end?'rdate='+iso(end)+'&triptype=rt':'triptype=ow'}&class=y&quantity=6&nonstoponly=on&locale=ko-KR&curr=KRW`;
+const link=(url,title)=>`<a href="${url}" target="_blank" rel="noopener">${title} ↗</a>`;
+const names={T:'트리니티',J:'제주항공',L:'진에어',B:'에어부산',K:'대한항공'};
+function flight([d,c,start,end,price]){
+ return {d,c,start,end,price,air:names[c],airport:c==='T'?'하네다 T3':c==='J'?'나리타 T3':'나리타 T1',bag:c==='K'?23:15};
+}
+const outgoing=[
+[24,'J','07:10','09:15',287600],[24,'B','08:20','10:25',311700],[24,'L','13:30','15:35',318300],[24,'T','22:10','00:30',196900],
+[25,'J','07:10','09:15',303200],[25,'J','10:45','12:55',303200],[25,'K','16:20','18:30',345900],[25,'T','22:20','01:00',176400],
+[26,'J','10:45','12:55',283800],[26,'L','13:30','15:35',279700],[26,'K','16:20','18:30',312000],[26,'T','22:10','00:30',176600],
+[27,'J','07:10','09:15',342200],[27,'L','09:30','12:00',335500],[27,'J','10:45','12:55',322700],[27,'L','13:30','15:35',279300]
+].map(flight);
+const incoming=[
+[28,'T','05:00','07:30',229900],[28,'J','10:15','13:00',304800],[28,'J','14:05','16:45',321800],
+[29,'T','05:00','07:30',312900],[29,'J','10:15','13:00',359200],[29,'J','14:05','16:45',359200],
+[30,'T','05:00','07:30',354400],[30,'J','10:15','13:00',402200],[30,'J','14:05','16:45',308000],
+[31,'T','05:00','07:30',260800],[31,'J','10:15','13:00',359200],[31,'L','11:45','14:05',434900],[31,'J','14:05','16:45',449900],
+[32,'T','05:00','07:30',219600],[32,'J','10:15','13:00',304800],[32,'L','11:45','14:05',327300],
+[33,'T','05:00','07:30',219400],[33,'J','10:15','13:00',275300],[33,'J','14:05','16:45',321800],[33,'L','16:35','18:50',351900]
+].map(flight);
+const shows=[
+['마쿠하리 · Hype Like it! 11:00','1일권 11,000엔 · 1/7 접수 마감 예정','https://eplus.jp/sf/detail/4569750001'],
+['Rodrigo y Gabriela · Zepp DiverCity','19:35 · Reol은 매진','https://eplus.jp/sf/detail/0217410001'],
+['즛토마요 DAY 1 · SGC HALL ARIAKE','일반 판매 매진 · 공식 리셀 확인','https://zutomayo.net/apicula/'],
+['즛토마요 DAY 2 · SGC HALL ARIAKE','19:00 · 일반 판매 매진','https://zutomayo.net/apicula/'],
+['Bruno Mars · 도쿄돔','18:00 · 추가석 18,800엔부터, 1/18 접수 마감 예정','https://t.pia.jp/pia/event/event.do?eventBundleCd=b2669339'],
+['Daoko · 에비스 / 春野 · 요코하마','Daoko 19:00 · 春野 17:30 / 20:30','https://eplus.jp/sf/detail/3624640002'],
+['Roselia · 도요타 아레나 도쿄','18:00 · 9,900엔부터 · 잔여석 확인 필요','https://www.eventernote.com/events/490971'],
+['ハク。 · Zepp 신주쿠','18:00 · Maroon 5는 주말 매진','https://eplus.jp/sf/detail/3547470001']
+];
+const plans=[[8,8,'양일 · 주간 이동','1/26 오전 → 30 오후'],[7,8,'양일 · 비용 우선','1/25 밤 → 30 오후'],[11,8,'27일 공연 중심','1/26 밤 → 30 오후']];
+for(const [id,list] of [['out',outgoing],['back',incoming]]){
+ list.forEach(f=>el(id).add(new Option(`${day(f.d)} ${f.start} ${f.air} · ${won(f.price)}`)));
+ el(id).onchange=render;
+}
+plans.forEach(([a,b,title,when])=>{
+ const btn=document.createElement('button');
+ btn.innerHTML=`<b>${title}</b><strong>${won(outgoing[a].price+incoming[b].price)}</strong><small>${when}</small>`;
+ btn.onclick=()=>{el('out').selectedIndex=a;el('back').selectedIndex=b;render()};
+ el('presets').append(btn);
+});
+function row(left,center,right){return `<div class="row"><b>${left}</b><span>${center}</span><span>${right}</span></div>`}
+function render(){
+ const i=el('out').selectedIndex,j=el('back').selectedIndex,a=outgoing[i],b=incoming[j],fare=a.price+b.price;
+ plans.forEach(([x,y],k)=>el('presets').children[k].setAttribute('aria-pressed',i===x&&j===y));
+ const late=a.c==='T',early=b.c==='T',arrival=a.d+Number(late);
+ const leg=(f,go)=>row(day(f.d),`${go?'김해':f.airport} ${f.start} → ${go?f.airport:'김해'} ${f.end}${go&&late?' (+1일)':''}<small>${f.air} · 위탁 ${f.bag}kg 표시</small>`,won(f.price));
+ el('route').innerHTML=leg(a,true)+leg(b,false);
+ const status=d=>d<arrival||d>=b.d?'일정 밖':d===arrival&&d===24?'11시 도착 어려움':d===arrival&&a.end>='17:00'?'관람 어려움':d===arrival&&a.end>='15:00'?'이동 촉박':'일정 내';
+ el('notice').textContent=`26일 ${status(26)} · 27일 ${status(27)}${late?' / 다음 날 새벽 입실 미확인':''}${early?' / 귀국 전날 밤 공항 이동 필요':''}`;
+ const totals=(label,n)=>`<div class="pair totals"><div><small>${label} · 1인</small><b>${won(n/6)}</b></div><div><small>6명 합계</small><b>${won(n)}</b></div></div>`;
+ const checkout=b.d-Number(early);
+ const room={'25-30':665829,'26-30':532663,'26-29':407263}[`${a.d}-${checkout}`];
+ el('bill').innerHTML=totals('항공',fare*6)+(room?totals('항공 + PRISM',fare*6+room):'<p>선택한 날짜의 숙박비 미조회 · 항공만 합산</p>')+
+ `<p>${day(a.d)} 입실 → ${day(checkout)} 퇴실 기준${early?' · 마지막 밤 공항 대기':''}. 교통·식비·공연비 별도.</p><div class="links">${link(trip('pus','tyo',a.d),'가는 편')}${link(trip('tyo','pus',b.d),'오는 편')}${link(trip('pus','tyo',a.d,b.d),'왕복 재검색')}</div>`;
+ const hotel=(slug,r,title)=>link(`https://www.booking.com/hotel/jp/${slug}.ko.html?checkin=${iso(a.d)}&checkout=${iso(checkout)}&group_adults=6&no_rooms=${r}&group_children=0&selected_currency=KRW`,title);
+ const opus=a.d===26&&checkout===30?1029597:a.d===26&&checkout===29?732398:null;
+ const cost=n=>n?`${won(n)}<small>1인 ${won(n/6)}</small>`:'요금 재조회';
+ el('rooms').innerHTML=`<p>Booking.com · ${day(a.d)}부터 ${checkout-a.d}박 · 6인 숙박 총액</p>`+
+ row('한 집',hotel('prism-inn-kamata',1,'PRISM Inn 가마타')+'<small>싱글 5 + 소파베드 1 · 욕실 1 · 환불 제한</small>',cost(room))+
+ row('트윈 3실',hotel('opus2',3,'Kamata Opus2')+`<small>싱글 6 · 욕실 3 · ${opus?'회원가, 1/19 전 무료 취소 · ':''}입실 23:30까지</small>`,cost(opus))+
+ (late?'<p class="warn">Opus2 입실 마감 이후 도착합니다. PRISM도 다음 날 새벽 입실을 확인한 뒤 예약하세요.</p>':'');
+ el('shows').innerHTML=shows.map(([title,info,url],k)=>row(day(k+24),link(url,title)+`<small>${info}</small>`,`<span class="${status(k+24)==='일정 내'?'active':''}">${status(k+24)}</span>`)).join('');
+}
+const dates=[28,29,30,31,32,33];
+const min=(list,d)=>Math.min(...list.filter(f=>f.d===d&&f.c!=='T').map(f=>f.price));
+el('matrix').innerHTML='<table><tr><th>출발 ↓ 귀국 →</th>'+dates.map(d=>`<th>${day(d)}</th>`).join('')+'</tr>'+[24,25,26,27].map(d=>`<tr><th>${day(d)}</th>`+dates.map(e=>`<td>${won(min(outgoing,d)+min(incoming,e))}</td>`).join('')+'</tr>').join('')+'</table>';
+el('more').innerHTML=link(trip('sel','tyo',26),'서울 출발')+link(trip('tyo','sel',30),'서울 귀국')+link(trip('pus','tyo',26,30),'김해 왕복');
+el('presets').firstElementChild.click();
+</script>
+</html>
